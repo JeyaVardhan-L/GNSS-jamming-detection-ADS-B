@@ -9,7 +9,7 @@ START of the next is at least 17 minutes. Commits use the real clock time.
 | 0 | Plan | This file, first commit | 3 min | 01:00 | 01:00 | Done |
 | 1 | Data source research (Phase 0) | Compare ADS-B Exchange, OpenSky, others; pick primary + fallback; `docs/DATA_SOURCES.md` | 20 min | 01:05 | 01:02 | Done |
 | 2 | Project scaffold (Phase 1a) | `src/` layout, `pyproject.toml`, `.gitignore`, README skeleton, config module | 20 min | 01:25 | 01:25 | Done |
-| 3 | Download + parse one day (Phase 1b) | Downloader, parser to a clean table, Parquet output via DuckDB/Polars | 25 min | 01:50 | | Pending |
+| 3 | Download + parse one day (Phase 1b) | Downloader, parser to a clean table, Parquet output via DuckDB/Polars | 25 min | 01:50 | 01:50 | Done |
 | 4 | Sanity checks + sample data (Phase 1c) | Sanity plots (NIC/NACp distributions, coverage), small sample Parquet committed | 25 min | 02:15 | | Pending |
 | 5 | H3 hex aggregation (Phase 2a) | Bin into H3 res 4-5; per hex/day aircraft count and % degraded (gpsjam-style thresholds) | 25 min | 02:40 | | Pending |
 | 6 | Baseline map + validation (Phase 2b) | pydeck/Folium map, screenshots in `docs/`, check Baltic / E. Med / Middle East | 30 min | 03:10 | | Pending |

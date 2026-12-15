@@ -41,3 +41,26 @@ and the "degraded" cut-off (NACp below 8), which Phase 2 will revisit.
 1. Why keep `data/raw` out of git but commit `data/sample`?
 2. What does NACp = 0 tell you about the aircraft's navigation solution?
 3. Why can this project say "GNSS-band interference" but not "GPS jamming"?
+
+## Chunk 3: Download and parse one day
+
+**What it does.** `download.py` fetches one day of the adsb.lol archive (about 3 GB, two tar
+parts). `parse.py` streams the tar, decodes each aircraft's trace file and writes a Parquet
+table: timestamp, aircraft id, lat, lon, altitudes, ground speed, NIC, NACp, NIC-baro, SIL,
+ADS-B version, source. First day processed: 2025-06-15 (10.8 M rows, 59,644 aircraft, 200 MB).
+
+**Key concepts.**
+- *Carry-forward*: the integrity fields (`nic`, `nac_p`) appear only on some trace points, but
+  the aircraft keeps broadcasting the last value, so we copy it onto the points in between.
+- *Downsampling*: one point per aircraft per minute. Jamming lasts hours and spans many aircraft,
+  so this loses nothing useful and cuts the data about 20x.
+- *Data hygiene*: trace files can start before the UTC day, and a few NACp values are impossible
+  (12 when the maximum is 11). Both are removed so one file equals exactly one UTC day.
+- *Streaming*: the tar is never unpacked to disk; worker processes decode the JSON in parallel.
+
+**Read.** `src/gnssjam/download.py`, `src/gnssjam/parse.py`, `tests/test_parse.py`
+
+**Questions.**
+1. Why do we copy NACp forward from the last message instead of leaving gaps?
+2. What would go wrong if we kept trace points from the previous day in a "day" file?
+3. Why is one-minute sampling enough for hex-level jamming statistics?
