@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large raw/processed data stays out of git (small samples live in data/sample/)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.tar
+*.tar.*
+*.json.gz
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
