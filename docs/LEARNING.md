@@ -247,3 +247,47 @@ detector, and events flagged by both are the high-confidence ones.
 1. Why did the ML detector miss almost everything at a 0.3% threshold but do well at 2%?
 2. What can injection tests prove, and what can't they?
 3. Why is "flagged by both detectors" a reasonable confidence signal even without ground truth?
+
+## Chunk 10: Jammer localization
+
+**What it does.** `locate.py` estimates where a ground jammer is from the positions and altitudes of
+degraded and healthy aircraft, and gives a 95% uncertainty radius. A weighted centroid of the degraded
+reports is kept as a naive baseline.
+
+**Key concepts (the GNSS part).**
+- *Radio horizon.* A ground transmitter is only seen by an aircraft in line of sight; the distance grows with
+  the square root of the aircraft's height (about 3.57 x sqrt(h in metres) km). So a jammer hits high aircraft
+  from far away but low aircraft only when close. This **altitude onset** is the extra clue that a plain
+  centroid ignores: aircraft that are fine at 3,000 m but bad at 10,000 m bracket the distance.
+- *Model.* P(degraded) = background + (max - background) x sigmoid((k sqrt(h) - distance) / 15 km).
+  We search a grid of (lat, lon, k) for the maximum likelihood. The uncertainty region is every grid point
+  within 3.0 log-likelihood units of the best (a 95% likelihood-ratio region); we report the radius of the
+  circle with the same area.
+- *Each aircraft counts once* in the likelihood (reports from one aircraft are correlated), otherwise the
+  confidence region would be absurdly small.
+
+**Assumptions (all can be wrong).** One stationary isotropic ground jammer; flat earth, no terrain; line of
+sight scaling with sqrt(altitude); a binary "degraded" flag; a fixed soft edge of 15 km and 2% background.
+
+**Validation (simulation on real Baltic flight geometry, 10 random jammers each).**
+- Model matches the world: median error 1.8 km, 95% region covered the truth 10/10. The centroid baseline
+  was off by 114 km, because it is dragged toward air corridors.
+- Misspecified world (3x softer edge, 5% background): median error 11.9 km, covered 10/10, but the errors
+  (10-17 km) are close to the radii (13-22 km). Treat the circle as a lower bound on real uncertainty.
+- An earlier version of the test centred the search box on the truth and got 0 km errors. That leaked
+  the answer, so the box is now randomly offset. Worth remembering when you read any "perfect" result.
+- Simulation says the code works, not that the physics is right: the simulated world follows the same model.
+
+**Real examples (2025-06-15, all day, one source assumed; locations NOT verified against known jammers).**
+- Kaliningrad box (53-57 N, 17-25 E): estimate (55.15 N, 20.85 E), radius 17.6 km. Kaliningrad city is at
+  about 54.7 N, 20.5 E, so the estimate is roughly 50 km off, over the sea, and the circle does not cover it.
+  Several emitters in that area violate the single-source assumption.
+- Gulf of Finland box (59-61 N, 23-31 E): estimate (60.10 N, 27.60 E), radius 33 km.
+In both cases the centroid is a few tenths of a degree away from the fit, so the two methods agree only roughly.
+
+**Read.** `src/gnssjam/locate.py`, `tests/test_locate.py`.
+
+**Questions.**
+1. Why does the altitude at which aircraft become affected help locate the jammer?
+2. Why do we count each aircraft once in the likelihood?
+3. The simulation reported 1.8 km median error but the real Kaliningrad estimate looks ~50 km off. What explains the gap?
