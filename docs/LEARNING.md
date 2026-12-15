@@ -222,3 +222,28 @@ no ground truth. Chunk 9 adds an ML model and compares both on synthetic injecte
 1. Why use median/MAD instead of mean/standard deviation for the baseline?
 2. Why is persistent jamming not reported as an event, and where would it show up instead?
 3. What would you lose by detecting at day resolution instead of hour resolution?
+
+## Chunk 9: ML event detection and an honest comparison
+
+**What it does.** `detect_ml.py` trains an Isolation Forest on features of each hex-day (level, change
+versus the hex's own past, variability, aircraft count, neighbour level). `benchmark.py` compares it with the
+chunk 8 statistic by injecting simulated events into quiet areas and by measuring overlap on real data.
+Full tables: [DETECTOR_COMPARISON.md](DETECTOR_COMPARISON.md).
+
+**Key concepts.**
+- *Isolation Forest*: random trees isolate unusual rows in few splits; score = how quickly. It learns
+  "unusual", not "jamming", and needs an alert threshold you choose.
+- *No ground truth.* Without labelled events we cannot compute precision or recall on real data. Injection
+  gives recall on simulated events only; false alarms on real data cannot be told from true events.
+- *Fair comparison* means equal alert volume. At 0.3% the ML model looked terrible; at 2% it matched the
+  statistic. Quoting only the first would be unfair, quoting only the second would hide the tuning.
+
+**Result.** ML did not beat the statistical baseline. Both are shown, the statistic is the primary
+detector, and events flagged by both are the high-confidence ones.
+
+**Read.** `src/gnssjam/detect_ml.py`, `src/gnssjam/benchmark.py`, `docs/DETECTOR_COMPARISON.md`
+
+**Questions.**
+1. Why did the ML detector miss almost everything at a 0.3% threshold but do well at 2%?
+2. What can injection tests prove, and what can't they?
+3. Why is "flagged by both detectors" a reasonable confidence signal even without ground truth?
