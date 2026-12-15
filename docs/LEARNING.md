@@ -92,3 +92,32 @@ receivers exist.
 1. Why is NACp = 0 a different kind of value from NACp = 5?
 2. Why can't we say "no jamming" over the Atlantic from this data?
 3. Why did we draw degraded points at a higher sampling rate than good ones, and what's the catch?
+
+## Chunk 5: H3 hexagon baseline (no ML)
+
+**What it does.** `hexbin.py` assigns every report to an H3 hexagon (resolution 4, about 22 km
+edge) and, per hexagon and day, counts aircraft and the percentage with degraded integrity
+(NACp below 8 for at least half of that aircraft's reports in the hex). Output:
+`hex_day_<date>.parquet`; a copy for 2025-06-15 is committed in `data/sample/`.
+It also supports hourly windows, which the event detector will use.
+
+**Key concepts.**
+- *H3* is a global hexagonal grid. Hexagons are good for maps and statistics: every neighbour is
+  the same distance away, and one hex has a stable id you can join on.
+- *Why count aircraft, not reports.* A slow or circling aircraft sends many reports. We count each
+  aircraft once per hex so one bad transponder circling an airport cannot fake a hotspot.
+- *gpsjam-style classes*: green (up to 2% bad), yellow (2-10%), red (over 10%). Hexes with fewer than
+  5 aircraft are "unknown": percentages from 2 or 3 aircraft are meaningless.
+- *Our choices, not gpsjam's:* the NACp < 8 threshold, the 50% share rule and the 5-aircraft minimum.
+  Chunk 6 checks them against known jamming regions.
+
+**First result (2025-06-15).** 47,183 hexes; 1,796 red. The worst ones sit near the Gulf of Finland /
+Saint Petersburg (59-60 N, 28-33 E), near Moscow, and on the Black Sea coast of Turkey (42.2 N, 36.3 E).
+All are areas widely reported to have GNSS interference.
+
+**Read.** `src/gnssjam/hexbin.py`, `src/gnssjam/config.py` (Hex baseline section), `tests/test_hexbin.py`
+
+**Questions.**
+1. Why use "share of an aircraft's reports" instead of "any bad report"?
+2. Why can a hexagon with 100% degraded aircraft still be "unknown"?
+3. What does a larger H3 resolution number do to hex size, and what trade-off does that bring?

@@ -24,3 +24,12 @@ DOCS_DIR = ROOT / "docs"
 # gpsjam-style: NACp < 8 means worse than ~0.05 NM (93 m) accuracy.
 # Revisited in Phase 2 when the baseline is built.
 DEGRADED_NACP_BELOW = 8
+
+# --- Hex baseline (Phase 2) ---
+H3_RESOLUTION = 4          # res 4 hexagons are ~22 km edge, ~1,800 km2 (gpsjam uses a similar size)
+MIN_AIRCRAFT_PER_HEX = 5   # hexes with fewer aircraft are too noisy to colour (our choice)
+# An aircraft counts as "degraded" in a hex if at least this share of its reports there
+# had NACp < DEGRADED_NACP_BELOW. Requiring a share (not a single report) ignores one-off glitches.
+MIN_BAD_SHARE = 0.5
+# gpsjam-style colour classes by % degraded aircraft: <=2 green, 2-10 yellow, >10 red
+YELLOW_PCT, RED_PCT = 2.0, 10.0
