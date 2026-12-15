@@ -159,3 +159,35 @@ It is a sanity check, not a proof, because we have no ground truth for jammer lo
 1. Why include control regions in a validation, and what does "worst hex 77.8%" in the US tell you?
 2. Why does the Persian Gulf show a lower red percentage even though jamming is common there?
 3. What can a hex map NOT tell you about where the jammer actually is?
+
+## Chunk 7: Noise filtering (faulty transponders)
+
+**What it does.** `noise.py` labels every aircraft for a day by comparing its own NACp reports with its
+*peers*: the other aircraft in the same hex and hour (leave-one-out, so it never votes on itself).
+- `faulty`: bad in at least 60% of its reports while peers are bad in at most 10%.
+- `regional`: equally bad, but peers are bad too, so this is real interference.
+- also `ok`, `too_few_reports` and `bad_unverifiable` (no peers to compare with).
+`python -m gnssjam.hexbin <date> --clean` then rebuilds the hex map without the faulty aircraft.
+
+**Result, 2025-06-15.** Of 55,482 aircraft: 765 faulty (1.4%; average 96% bad, peers 3.7%, 30% use the old
+ADS-B version 0), 432 regional, 42,689 fine. Dropping the faulty ones cut red hexes worldwide from
+1,796 to 1,426 (-21%) and yellow from 4,416 to 3,024. In the quiet US control red fell from 90 to 77
+and in Iberia + France from 11 to 6, while the Baltic only fell from 417 to 394 hexes. So the filter
+removes mostly noise and keeps the real hotspots.
+
+**Honest limits.**
+- Faulty is inferred, not known. An aircraft that only flies inside a small jammed pocket where its few
+  neighbours are fine could be mislabelled. The `MIN_PEERS` rule and the thresholds are hand-picked.
+- The US "worst hex" of 78% is still there: several aircraft are bad together, so it passes as regional.
+  Possible causes are a local ground interferer or a group of aircraft of one type. We cannot tell.
+- Version-0 transponders (ADS-B DO-260) report NACp with older semantics; a clean treatment would exclude them.
+
+**Key concept.** Use spatial consistency as the signal: noise is aircraft-specific, interference is
+place-specific. Leave-one-out stops the aircraft from contaminating its own reference.
+
+**Read.** `src/gnssjam/noise.py`, `tests/test_noise.py`, the `clean` option in `src/gnssjam/hexbin.py`.
+
+**Questions.**
+1. Why compare an aircraft with its peers instead of just thresholding its own NACp?
+2. Why is leave-one-out important when a hex has only 4 or 5 aircraft?
+3. Give one real case where this filter would wrongly call an aircraft faulty.

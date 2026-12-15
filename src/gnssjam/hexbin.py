@@ -77,9 +77,15 @@ def classify(pct_bad, n_aircraft):
     return "red" if pct_bad > RED_PCT else "yellow" if pct_bad > YELLOW_PCT else "green"
 
 
-def day_table(day: date, **kw):
-    """Daily hex table for one processed day, as a pyarrow Table with a 'cls' column."""
+def day_table(day: date, clean=False, **kw):
+    """Daily hex table for one processed day, as a pyarrow Table with a 'cls' column.
+
+    clean=True drops aircraft that gnssjam.noise judged 'faulty' (bad even when their neighbours are fine).
+    """
     f = (PROCESSED_DIR / f"adsb_{day:%Y-%m-%d}.parquet").as_posix()
+    if clean:
+        ac = (PROCESSED_DIR / f"aircraft_{day:%Y-%m-%d}.parquet").as_posix()
+        kw["extra_where"] = f"icao not in (select icao from read_parquet('{ac}') where verdict = 'faulty')"
     df = aggregate(f, grain="day", **kw)
     df["cls"] = np.array([classify(p, n) for p, n in zip(df["pct_bad"], df["n_aircraft"])])
     return pa.table(df)
@@ -87,8 +93,9 @@ def day_table(day: date, **kw):
 
 if __name__ == "__main__":
     d = date.fromisoformat(sys.argv[1])
-    tbl = day_table(d)
-    out = PROCESSED_DIR / f"hex_day_{d:%Y-%m-%d}.parquet"
+    clean = "--clean" in sys.argv  # needs `python -m gnssjam.noise <date>` first
+    tbl = day_table(d, clean=clean)
+    out = PROCESSED_DIR / f"hex_day{'_clean' if clean else ''}_{d:%Y-%m-%d}.parquet"
     import pyarrow.parquet as pq
     pq.write_table(tbl, out)
     df = tbl.to_pandas() if False else tbl.to_pydict()
