@@ -7,7 +7,7 @@ START of the next is at least 17 minutes. Commits use the real clock time.
 | # | Chunk | What gets built | Est. time | Planned start (IST) | Actual start | Status |
 |---|-------|-----------------|-----------|---------------------|--------------|--------|
 | 0 | Plan | This file, first commit | 3 min | 01:00 | 01:00 | Done |
-| 1 | Data source research (Phase 0) | Compare ADS-B Exchange, OpenSky, others; pick primary + fallback; `docs/DATA_SOURCES.md` | 20 min | 01:05 | | Pending |
+| 1 | Data source research (Phase 0) | Compare ADS-B Exchange, OpenSky, others; pick primary + fallback; `docs/DATA_SOURCES.md` | 20 min | 01:05 | 01:02 | Done |
 | 2 | Project scaffold (Phase 1a) | `src/` layout, `pyproject.toml`, `.gitignore`, README skeleton, config module | 20 min | 01:25 | | Pending |
 | 3 | Download + parse one day (Phase 1b) | Downloader, parser to a clean table, Parquet output via DuckDB/Polars | 25 min | 01:50 | | Pending |
 | 4 | Sanity checks + sample data (Phase 1c) | Sanity plots (NIC/NACp distributions, coverage), small sample Parquet committed | 25 min | 02:15 | | Pending |
