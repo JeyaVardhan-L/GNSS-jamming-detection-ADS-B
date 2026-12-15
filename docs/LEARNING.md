@@ -191,3 +191,34 @@ place-specific. Leave-one-out stops the aircraft from contaminating its own refe
 1. Why compare an aircraft with its peers instead of just thresholding its own NACp?
 2. Why is leave-one-out important when a hex has only 4 or 5 aircraft?
 3. Give one real case where this filter would wrongly call an aircraft faulty.
+
+## Chunk 8: Event detection, statistical baseline
+
+**What it does.** `pipeline.py` builds a noise-filtered hex table for every parsed day. `detect_stat.py`
+compares each hex-day with the same hex's previous 7 days using a robust z-score, then merges flagged
+neighbouring hex-days into events (connected components in space and across consecutive days).
+
+**Key concepts.**
+- *Anomaly vs hotspot.* A hex that is jammed every day is a hotspot, not an event. An event is "much worse
+  than usual for this hex". That is why the Baltic is mostly NOT flagged: it is always bad.
+- *Robust statistics.* Median and MAD (median absolute deviation) ignore past outliers; mean and standard
+  deviation would be dragged by them. `SIGMA_FLOOR = 3` points avoids dividing by ~0 for flat histories.
+- *Three gates, all required:* z >= 4, level >= 10% degraded, and at least 10 points above the hex's own
+  median, on at least 5 aircraft. Hand-picked; chunk 9 tests how sensitive they are.
+- *Events need size.* Lone hex-days are mostly chance. Of 294 flagged hex-days only 8 events span 3+ hexes.
+
+**Result (12-17 June 2025, only 3-5 days of history per day, so early days have little baseline).**
+8 events with 3+ hexes. The biggest, from 15 to 17 June, is over the Gulf of Finland (about 60 N, 24.6 E),
+8 hexes, peak 45% degraded. Others include the south-east Gulf region (25 N, 54 E, 16 June), mainland
+South-East Asia near the Thailand-Cambodia area (13 N, 102 E; 15-16 June) and Western Australia. I did not verify these
+against news or NOTAM sources, so they are *candidates*, not confirmed jamming events.
+
+**Limits.** Short history, daily resolution (can't see an event that starts and stops within hours), and
+no ground truth. Chunk 9 adds an ML model and compares both on synthetic injected events.
+
+**Read.** `src/gnssjam/detect_stat.py`, `src/gnssjam/pipeline.py`, `tests/test_detect_stat.py`
+
+**Questions.**
+1. Why use median/MAD instead of mean/standard deviation for the baseline?
+2. Why is persistent jamming not reported as an event, and where would it show up instead?
+3. What would you lose by detecting at day resolution instead of hour resolution?

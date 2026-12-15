@@ -14,7 +14,7 @@ START of the next is at least 17 minutes. Commits use the real clock time.
 | 5 | H3 hex aggregation (Phase 2a) | Bin into H3 res 4-5; per hex/day aircraft count and % degraded (gpsjam-style thresholds) | 25 min | 02:40 | 02:40 | Done |
 | 6 | Baseline map + validation (Phase 2b) | pydeck/Folium map, screenshots in `docs/`, check Baltic / E. Med / Middle East | 30 min | 03:10 | 03:10 | Done |
 | 7 | Noise filtering (Phase 3.1) | Separate faulty transponders (bad everywhere) from regional interference | 25 min | 03:40 | 03:40 | Done |
-| 8 | Event detection, statistical (Phase 3.2a) | Per-hex time series, robust z-score / CUSUM baseline detector | 25 min | 04:05 | | Pending |
+| 8 | Event detection, statistical (Phase 3.2a) | Per-hex time series, robust z-score / CUSUM baseline detector | 25 min | 04:05 | 04:05 | Done |
 | 9 | Event detection, ML + comparison (Phase 3.2b) | Isolation Forest on hex features, honest comparison with the statistical baseline | 30 min | 04:35 | | Pending |
 | 10 | Jammer localization (Phase 3.3) | Weighted centroid + altitude-onset geometry, uncertainty ellipse, stated assumptions | 30 min | 05:05 | | Pending |
 | 11 | Demo dataset (Phase 4a) | Small pre-processed dataset for the app (hexes, events, jammer estimates) | 20 min | 05:35 | | Pending |
