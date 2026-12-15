@@ -121,3 +121,41 @@ All are areas widely reported to have GNSS interference.
 1. Why use "share of an aircraft's reports" instead of "any bad report"?
 2. Why can a hexagon with 100% degraded aircraft still be "unknown"?
 3. What does a larger H3 resolution number do to hex size, and what trade-off does that bring?
+
+## Chunk 6: Baseline map and validation
+
+**What it does.** `render.py` draws the hex table as static PNGs (`docs/img/baseline_world_*.png`,
+`docs/img/baseline_regions_*.png`) and an interactive Folium map (kept out of git, 6 MB), and prints a
+validation table: share of red/yellow hexes in known jamming regions versus quiet control regions.
+
+**Validation, 2025-06-15 (hexes with at least 5 aircraft):**
+
+| Region | Hexes | Red % | Yellow % | Worst hex % |
+|---|---|---|---|---|
+| Baltic / Kaliningrad / Gulf of Finland | 799 | 52.2 | 19.1 | 100 |
+| Eastern Mediterranean / Levant | 431 | 33.4 | 34.3 | 60 |
+| Persian Gulf / Iraq / Iran | 284 | 3.5 | 45.1 | 35.7 |
+| Black Sea | 266 | 53.8 | 28.6 | 100 |
+| Control: contiguous US | 11,126 | 0.8 | 4.9 | 77.8 |
+| Control: Iberia + France | 2,245 | 0.5 | 7.2 | 20.0 |
+
+Known regions light up (a large red area from the Baltic Sea into Poland and Sweden, the Levant coast,
+the Turkish Black Sea coast); controls are almost entirely green, which supports the thresholds.
+
+**Honest caveats.**
+- Persian Gulf looks mild mainly because there is little data: Iranian, Iraqi and Israeli airspace was
+  largely closed that week (conflict began 13 June 2025) and receiver coverage there is thin. Few aircraft
+  means unknown hexes, not clean air.
+- The US control has a "worst" hex at 77.8% bad. That is a single hex with few aircraft, probably a faulty
+  or old transponder. This is exactly the noise that Chunk 7 (noise filtering) has to remove.
+- Straight stripes across the map are flight corridors, where hexes are only crossed at one altitude/line.
+
+**Key concept.** Validation by known cases and controls: show positives light up and negatives stay quiet.
+It is a sanity check, not a proof, because we have no ground truth for jammer locations.
+
+**Read.** `src/gnssjam/render.py` (validate and draw), the two PNGs in `docs/img/`.
+
+**Questions.**
+1. Why include control regions in a validation, and what does "worst hex 77.8%" in the US tell you?
+2. Why does the Persian Gulf show a lower red percentage even though jamming is common there?
+3. What can a hex map NOT tell you about where the jammer actually is?
