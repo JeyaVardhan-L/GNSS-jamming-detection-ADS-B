@@ -19,3 +19,6 @@ data/processed/*
 .vscode/
 .idea/
 .DS_Store
+
+# Private build spec (never commit)
+.prompts/

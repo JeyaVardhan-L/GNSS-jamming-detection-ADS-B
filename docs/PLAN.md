@@ -1,5 +1,7 @@
 # Build plan
 
+<!-- Phase reports and "what I need to do" go here, newest first. -->
+
 Project: GNSS jamming detection from ADS-B (NIC / NACp integrity fields).
 Times are IST (Asia/Kolkata). Rule: the gap between the START of one chunk and the
 START of the next is at least 17 minutes. Commits use the real clock time.
@@ -28,3 +30,40 @@ START of the next is at least 17 minutes. Commits use the real clock time.
 - Each chunk appends to `docs/LEARNING.md`.
 - Stop and ask if: sign-up/login/terms are needed, anything costs money, or a result looks wrong and cannot be resolved.
 - If interrupted: read this file and continue from the first unfinished chunk.
+
+## Validation & field guide upgrade
+
+Full spec is kept privately in `.prompts/gnss-upgrade.md` (not in git). Three phases, one per session.
+Times are IST. Gaps between chunk starts are at least 21 minutes. Phase 2 and 3 times are placeholders and
+are recalculated when those sessions start.
+
+| # | Phase | Start | What gets built | Files touched | What to study | Commits | Done |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | 2026-12-17 01:15 | This plan, `docs/DESIGN.md`, pinned versions, ruff + pytest CI, MIT licence | `docs/`, `pyproject.toml`, `requirements*.txt`, `.github/`, `LICENSE` | Why pin versions; what CI checks | 2 | [ ] |
+| 2 | 1 | 2026-12-17 01:52 | Coverage states on every map: no coverage, too few aircraft, clean, degraded, suspected spoofing | `coverage.py`, `render.py`, `app/`, `make_gif.py`, tests | Why "no data" is not "clean" | 2 | [ ] |
+| 3 | 1 | 2026-12-17 02:34 | `scripts/backfill.py`: resumable streaming aggregation, disk guard, log, raw deletion | `extract.py`, `scripts/`, tests | What each per-day table holds and why raw files can be deleted | 2 | [ ] |
+| 4 | 1 | 2026-12-17 03:47 | Run backfill on 2 days, record size and time, India coverage, background command | `scripts/`, `docs/PLAN.md`, `docs/INDIA_COVERAGE.md` | How the sampling plan follows from the measurements | 1-2 | [ ] |
+| 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [ ] |
+| 6 | 1 | 2026-12-17 05:38 | Isolation Forest as a comparison: overlap and what the forest flags instead | `compare_ml.py`, `docs/DETECTOR_COMPARISON.md` | Why the simple detector held up | 1 | [ ] |
+| 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [ ] |
+| 8 | 1 | 2026-12-17 07:13 | Field guide chapters 03-05, browser check at 1440px and 400px, phase 1 report | `docs/*.html`, `docs/assets/` | Chapters 03-05 | 2 | [ ] |
+| 9 | 2 | 2026-12-18 10:05 | Labelled incidents with verified sources, quiet control regions | `data/labels/`, `labels.py`, tests | Where each label comes from and how far to trust it | 2-3 | [ ] |
+| 10 | 2 | 2026-12-18 11:14 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [ ] |
+| 11 | 2 | 2026-12-18 12:21 | Spoofing layer on real data, check against documented reports | pipeline, app, `docs/` | What was and was not found | 2 | [ ] |
+| 12 | 2 | 2026-12-18 13:09 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [ ] |
+| 13 | 2 | 2026-12-18 14:21 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [ ] |
+| 14 | 2 | 2026-12-18 15:33 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [ ] |
+| 15 | 2 | 2026-12-18 16:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [ ] |
+| 16 | 3 | 2026-12-19 10:02 | Case studies: Baltic, Eastern Mediterranean / Hormuz | `case_studies.py`, `docs/` | What the sources say versus our data | 2 | [ ] |
+| 17 | 3 | 2026-12-19 11:11 | Case studies: Black Sea, India; trends and calendar heatmap | `trends.py`, `docs/` | Limits of aggregate labels | 2-3 | [ ] |
+| 18 | 3 | 2026-12-19 12:23 | Chapters 13-16, 19, 20 | `docs/` | Those chapters | 2 | [ ] |
+| 19 | 3 | 2026-12-19 13:31 | Demo data, app with case-study picker, deploy steps, README | `app/`, `data/demo/`, `README.md`, `docs/DEPLOY.md` | The deploy steps | 2 | [ ] |
+| 20 | 3 | 2026-12-19 14:24 | `tools/guide/build.py`, source reader, questions, glossary, chapters 21-22, final checks | `tools/`, `docs/`, CI | `questions.html` | 3 | [ ] |
+
+## Decisions
+
+- **Plan file location.** The spec says `PLAN.md`; the existing one is `docs/PLAN.md`, so it stays there.
+- **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
+  change the licence before anyone else reuses the code.
+- **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.
+- **Guide check in CI.** `tools/guide/build.py --check` is added in phase 3, when the script exists.
