@@ -291,3 +291,34 @@ In both cases the centroid is a few tenths of a degree away from the fit, so the
 1. Why does the altitude at which aircraft become affected help locate the jammer?
 2. Why do we count each aircraft once in the likelihood?
 3. The simulation reported 1.8 km median error but the real Kaliningrad estimate looks ~50 km off. What explains the gap?
+
+## Chunk 11: Demo dataset
+
+**What it does.** `build_demo.py` turns the heavy pipeline output into four tiny committed files in `data/demo/`
+(about 0.35 MB total) so the app starts instantly and can be hosted free, without the 3 GB downloads:
+- `hexes.parquet`: yellow/red hexes with at least 5 aircraft, per day (11 days, 12-22 June 2025).
+- `events.parquet`: 66 events of 3+ hexes from the statistical detector; 54 are also flagged by the ML
+  model (`confirmed_by_ml`).
+- `jammers.parquet`: 13 jammer estimates with uncertainty radius: the 8 largest events at their peak day plus
+  five known regions on 15 June.
+- `meta.json`: coverage, thresholds, licence note.
+
+**Key concept.** Separate *compute* from *serve*. The expensive steps run offline; the app only reads
+precomputed aggregates. Aggregation is also a privacy and licensing win: the demo contains no per-aircraft
+tracks, only hex statistics.
+
+**What the data shows (candidates, not verified against outside sources).**
+- Event 5: Strait of Hormuz / southern Persian Gulf, 16-21 June, 14 hexes, 3,580 aircraft, peak 38% degraded.
+  This is the largest event and fits the regional escalation at that time.
+- Event 23: Caucasus / eastern Black Sea, 19-22 June, 6 hexes with 100% degraded.
+- Event 1: Gulf of Finland, 15-17 June.
+- Location estimates: Black Sea (44.5 N, 37.0 E, radius 11 km) and Eastern Mediterranean (31.8 N, 35.0 E,
+  radius 11 km) look tight; the Persian Gulf fit has a 119 km radius, meaning the data do not pin down a single
+  source there. The app shows these radii, so wide circles are visible, not hidden.
+
+**Read.** `src/gnssjam/build_demo.py`, `data/demo/meta.json`.
+
+**Questions.**
+1. Why ship precomputed aggregates instead of the raw data for a demo?
+2. What does a 119 km uncertainty radius tell you about a location estimate?
+3. Why mark events "confirmed by ML" instead of dropping the ones only the statistic found?

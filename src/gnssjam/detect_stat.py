@@ -93,6 +93,7 @@ def group_events(flags, pos):
             "start": min(f["day"] for f in g), "end": max(f["day"] for f in g),
             "n_hexes": len({f["hex"] for f in g}), "n_hex_days": len(g),
             "peak_pct": max(f["pct_bad"] for f in g), "max_z": max(f["z"] for f in g),
+            "peak_day": max({f["day"] for f in g}, key=lambda dd: sum(f["day"] == dd for f in g)),
             "aircraft": int(w.sum()), "lat": float(lat), "lon": float(lon),
             "hexes": sorted({f["hex"] for f in g}),
         })
