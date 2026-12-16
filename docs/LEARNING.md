@@ -1,7 +1,45 @@
 # Learning log
 
-Each chunk of the build adds a section here: what it does, the key concept, files to
-read, and questions you should be able to answer.
+Start here, then read the chunk sections in order. Each section says what a build step does, the key concept,
+which files to read, and 2-3 questions you should be able to answer.
+
+## Big picture: GNSS, ADS-B and what this project can and cannot say
+
+**GNSS vs GPS.** GNSS (Global Navigation Satellite System) is the general term. GPS is the US system; Galileo
+(EU), BeiDou (China) and GLONASS (Russia) are others. A phone or aircraft receiver typically listens to several.
+
+**Why jammers hit them all.** Civil signals sit in a few shared frequency bands. The most used is L1/E1/B1
+around 1575.42 MHz: GPS L1 C/A, Galileo E1 and BeiDou B1C share it exactly, and GLONASS G1 sits nearby
+(about 1602 MHz). GNSS signals arrive extremely weak (roughly 1e-16 W at the antenna), so a cheap jammer of a few
+watts can drown them over tens of kilometres. A jammer aimed at "GPS" in practice blocks the whole L1 region.
+That is why this project says **GNSS-band interference**.
+
+**Why ADS-B cannot separate individual constellations.**
+1. *One number per aircraft.* An ADS-B message carries a single NACp and a single NIC. The aircraft's GNSS
+   receiver has already fused whatever satellites it tracks into one position solution and one accuracy estimate.
+2. *No constellation field.* The message does not say which systems or satellites were used.
+3. *Same band, same effect.* Because GPS L1, Galileo E1 and BeiDou B1C overlap, a wideband L1 jammer degrades them
+   together, so there is nothing to tell them apart even in principle.
+4. *Other causes look the same.* A low NACp can also come from a faulty receiver, a bad antenna install, poor
+   satellite geometry or loss of the augmentation system. We filter some of these (the peer test) but cannot prove
+   interference from ADS-B alone.
+5. *Spoofing is different.* Spoofing (fake signals) can leave NACp *high* while position is wrong, so this method
+   mainly sees jamming-like loss of accuracy, not spoofing.
+To separate constellations you would need receiver-level data (per-satellite signal strength, C/N0) or a
+spectrum monitor, not ADS-B.
+
+**The two ADS-B fields.**
+- *NACp* (Navigation Accuracy Category, Position): 11 means better than 3 m; 8 is about 93 m (0.05 NM); 0 is
+  unknown or worse than 10 NM. We call an aircraft *degraded* when NACp < 8.
+- *NIC* (Navigation Integrity Category): the radius within which the aircraft is confident its true position lies.
+
+**Glossary.** *H3*: hexagonal global grid (we use resolution 4, ~22 km edge). *Hotspot*: a hex that is persistently
+bad. *Event*: a hex that is much worse than its own recent past. *Peer test*: comparing one aircraft with the
+others in the same hex and hour. *Likelihood region*: the set of locations the data cannot rule out.
+
+**Suggested reading order.** DATA_SOURCES, then chunks 3 (parse), 5 (hexbin), 6 (maps), 7 (noise), 8-9
+(detectors), 10 (localisation), then the app. The three questions per chunk make a good self-test; answer them
+without looking.
 
 ## Chunk 1: Data source research
 
