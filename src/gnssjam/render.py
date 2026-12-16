@@ -65,9 +65,11 @@ def draw(ax, tbl, bbox=None, show_unknown=True):
     ax.set_facecolor("#10151c")
     ax.set_aspect(1 / 0.7)  # crude: compensate longitude shrink at mid-latitudes
     if bbox:
-        ax.set_xlim(bbox[0], bbox[2]); ax.set_ylim(bbox[1], bbox[3])
+        ax.set_xlim(bbox[0], bbox[2])
+        ax.set_ylim(bbox[1], bbox[3])
     else:
-        ax.set_xlim(-180, 180); ax.set_ylim(-58, 80)
+        ax.set_xlim(-180, 180)
+        ax.set_ylim(-58, 80)
 
 
 def save_pngs(day, tbl):
@@ -78,7 +80,8 @@ def save_pngs(day, tbl):
     ax.set_title(f"GNSS-band interference baseline, {day}: % of aircraft with degraded NACp per H3 hex "
                  "(green <=2%, yellow 2-10%, red >10%, grey = too few aircraft)", color="white", fontsize=9)
     ax.tick_params(colors="#888")
-    fig.tight_layout(); fig.savefig(out / f"baseline_world_{day}.png", dpi=110, facecolor=fig.get_facecolor())
+    fig.tight_layout()
+    fig.savefig(out / f"baseline_world_{day}.png", dpi=110, facecolor=fig.get_facecolor())
     plt.close(fig)
 
     fig, axes = plt.subplots(2, 2, figsize=(13, 10), facecolor="#10151c")
@@ -87,7 +90,8 @@ def save_pngs(day, tbl):
         ax.set_title(name, color="white", fontsize=10)
         ax.tick_params(colors="#888", labelsize=7)
     fig.suptitle(f"Known jamming regions, {day}", color="white")
-    fig.tight_layout(); fig.savefig(out / f"baseline_regions_{day}.png", dpi=110, facecolor=fig.get_facecolor())
+    fig.tight_layout()
+    fig.savefig(out / f"baseline_regions_{day}.png", dpi=110, facecolor=fig.get_facecolor())
     plt.close(fig)
     print("saved PNGs in", out)
 

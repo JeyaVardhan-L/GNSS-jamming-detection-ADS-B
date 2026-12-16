@@ -87,4 +87,4 @@ Raw and processed data stay out of git (`data/raw`, `data/processed`); small sam
 - **Data:** [adsb.lol](https://www.adsb.lol/docs/open-data/historical/) historical archive, Open Database Licence (ODbL) 1.0. Derived tables in `data/sample/` and `data/demo/` are aggregates of that data and remain under ODbL; please credit adsb.lol contributors.
 - **Fallback source (not used for results):** ADS-B Exchange free first-of-month samples, for evaluation only.
 - **Libraries:** DuckDB, PyArrow, H3, scikit-learn, Streamlit, pydeck, matplotlib.
-- **Code licence:** not chosen yet; add a `LICENSE` file before publishing.
+- **Code licence:** MIT, see [LICENSE](LICENSE). The licence does not cover the data.

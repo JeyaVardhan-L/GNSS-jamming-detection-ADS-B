@@ -76,7 +76,8 @@ def main():
     # 3. jammer estimates: top events by aircraft count + the fixed regions
     jobs = []
     for e in sorted(events, key=lambda e: -e["aircraft"])[:MAX_EVENT_FITS]:
-        lats = [pos[h][0] for h in e["hexes"]]; lons = [pos[h][1] for h in e["hexes"]]
+        lats = [pos[h][0] for h in e["hexes"]]
+        lons = [pos[h][1] for h in e["hexes"]]
         bbox = (max(min(lats) - 1.5, -85), min(max(lats) + 1.5, 85), min(lons) - 2.0, max(lons) + 2.0)
         jobs.append((f"Event {e['id']}", e["peak_day"], bbox, "event"))
     jobs += [(name, REGION_DAY, bbox, "hotspot") for name, bbox in REGIONS.items()]

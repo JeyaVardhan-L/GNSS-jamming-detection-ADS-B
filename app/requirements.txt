@@ -1,6 +1,8 @@
-# Minimal dependencies for deploying the demo app (Streamlit Community Cloud / Hugging Face Spaces).
-# The app only reads the small precomputed files in data/demo/.
-streamlit>=1.40
-pandas
-pyarrow
-pydeck
+# Minimal dependencies for the demo app (Streamlit Community Cloud / Hugging Face Spaces).
+# The app only reads the small precomputed files in data/demo/. Needs Python 3.12 or newer.
+streamlit==1.68.0
+pandas==3.1.2
+pyarrow==26.0.1
+pydeck==0.9.4
+numpy==2.5.5
+h3==4.5.1

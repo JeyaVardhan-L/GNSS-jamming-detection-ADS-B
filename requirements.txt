@@ -1,2 +1,2 @@
-# Simple install:  pip install -r requirements.txt
+# Full development install with exact versions (same pins as pyproject.toml).
 -e .[map,ml,app,dev]

@@ -22,7 +22,6 @@ import sys
 from datetime import date
 
 import duckdb
-import pyarrow as pa
 import pyarrow.parquet as pq
 
 from gnssjam.config import DEGRADED_NACP_BELOW, H3_RESOLUTION, PROCESSED_DIR

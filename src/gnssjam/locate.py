@@ -121,7 +121,7 @@ def validate(trials=10, seed=1, misspecified=False):
     bbox = (50.0, 58.0, 8.0, 24.0)
     base = load_reports(day, bbox, hours=(6, 12), max_n=12000)
     errs, cover, cen_errs = [], 0, []
-    for t in range(trials):
+    for _ in range(trials):
         # keep the jammer well inside the box so the whole influence area is observed
         tl, tn = rng.uniform(52, 56), rng.uniform(11, 20)
         k = float(rng.choice([2.5, 3.5, 5]))
@@ -134,7 +134,8 @@ def validate(trials=10, seed=1, misspecified=False):
         est = fit(rep, (tl + oy - 2.0, tl + oy + 2.0, tn + ox - 3.0, tn + ox + 3.0), coarse=0.25)
         err = float(_dist_km(est["lat"], est["lon"], tl, tn))
         cla, clo = weighted_centroid(rep)
-        errs.append(err); cen_errs.append(float(_dist_km(cla, clo, tl, tn)))
+        errs.append(err)
+        cen_errs.append(float(_dist_km(cla, clo, tl, tn)))
         cover += err <= est["radius_km"]
         print(f"truth=({tl:.2f},{tn:.2f}) k={k}  est=({est['lat']:.2f},{est['lon']:.2f}) k={est['k']}  "
               f"err={err:5.1f} km  radius95={est['radius_km']:5.1f} km  centroid_err={cen_errs[-1]:6.1f} km")

@@ -17,7 +17,7 @@ import random
 import h3
 
 from gnssjam.config import MIN_AIRCRAFT_PER_HEX
-from gnssjam.detect_ml import MLDetector, features
+from gnssjam.detect_ml import MLDetector
 from gnssjam.detect_stat import flag_hex_days, load_hex_days
 
 SEVERITIES = [20, 35, 60]  # % of aircraft degraded inside the injected cluster

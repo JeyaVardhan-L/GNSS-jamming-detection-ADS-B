@@ -10,6 +10,7 @@ Usage:  python -m gnssjam.hexbin 2025-06-15
 """
 
 import sys
+from collections import Counter
 from datetime import date
 
 import duckdb
@@ -17,11 +18,15 @@ import h3
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
-from collections import Counter
 
 from gnssjam.config import (
-    DEGRADED_NACP_BELOW, H3_RESOLUTION, MIN_AIRCRAFT_PER_HEX, MIN_BAD_SHARE,
-    PROCESSED_DIR, RED_PCT, YELLOW_PCT,
+    DEGRADED_NACP_BELOW,
+    H3_RESOLUTION,
+    MIN_AIRCRAFT_PER_HEX,
+    MIN_BAD_SHARE,
+    PROCESSED_DIR,
+    RED_PCT,
+    YELLOW_PCT,
 )
 
 
