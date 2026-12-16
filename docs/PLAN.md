@@ -40,7 +40,7 @@ are recalculated when those sessions start.
 | # | Phase | Start | What gets built | Files touched | What to study | Commits | Done |
 |---|---|---|---|---|---|---|---|
 | 1 | 1 | 2026-12-17 01:15 | This plan, `docs/DESIGN.md`, pinned versions, ruff + pytest CI, MIT licence | `docs/`, `pyproject.toml`, `requirements*.txt`, `.github/`, `LICENSE` | Why pin versions; what CI checks | 2 | [ ] |
-| 2 | 1 | 2026-12-17 01:52 | Coverage states on every map: no coverage, too few aircraft, clean, degraded, suspected spoofing | `coverage.py`, `render.py`, `app/`, `make_gif.py`, tests | Why "no data" is not "clean" | 2 | [ ] |
+| 2 | 1 | 2026-12-17 01:52 | Coverage states on every map: no coverage, too few aircraft, clean, degraded, suspected spoofing | `coverage.py`, `render.py`, `app/`, `make_gif.py`, tests | Why "no data" is not "clean" | 2 | [x] |
 | 3 | 1 | 2026-12-17 02:34 | `scripts/backfill.py`: resumable streaming aggregation, disk guard, log, raw deletion | `extract.py`, `scripts/`, tests | What each per-day table holds and why raw files can be deleted | 2 | [ ] |
 | 4 | 1 | 2026-12-17 03:47 | Run backfill on 2 days, record size and time, India coverage, background command | `scripts/`, `docs/PLAN.md`, `docs/INDIA_COVERAGE.md` | How the sampling plan follows from the measurements | 1-2 | [ ] |
 | 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [ ] |

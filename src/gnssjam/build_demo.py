@@ -2,6 +2,7 @@
 
 Outputs
   hexes.parquet    hotspot hexes per day (yellow/red, >= 5 aircraft): day, hex, lat, lon, n_aircraft, pct_bad, cls
+  coverage.parquet measured hexes that are not degraded, per day: day, hex (compacted, mixed res), state
   events.parquet   detected events: id, start, end, n_hexes, peak_pct, lat, lon, aircraft, confirmed_by_ml, hexes (json)
   jammers.parquet  jammer location estimates: label, day, lat, lon, radius_km, k, n_aircraft, source
   meta.json        days covered, thresholds, data licence note
@@ -16,7 +17,7 @@ from multiprocessing import Pool
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from gnssjam import config, detect_ml, detect_stat, locate
+from gnssjam import config, coverage, detect_ml, detect_stat, locate
 
 DEMO = config.DATA_DIR / "demo"
 MIN_EVENT_HEXES = 3
@@ -61,6 +62,22 @@ def main():
                              "lon": pa.array(cols[3], pa.float32()), "n_aircraft": pa.array(cols[4], pa.int16()),
                              "pct_bad": pa.array(cols[5], pa.float32()), "cls": cols[6]}),
                    DEMO / "hexes.parquet", compression="zstd")
+
+    # 1b. where we measured something that was not degraded (clean or too few aircraft)
+    cov = {"day": [], "hex": [], "state": []}
+    for d in days:
+        by_state = {"clean": [], "too_few": []}
+        for h, v in series.items():
+            if d in v:
+                st = coverage.state(v[d][1], v[d][0])
+                if st in by_state:
+                    by_state[st].append(h)
+        for st, cells in by_state.items():
+            for c in coverage.compact(cells):
+                cov["day"].append(d)
+                cov["hex"].append(c)
+                cov["state"].append(st)
+    pq.write_table(pa.table(cov), DEMO / "coverage.parquet", compression="zstd")
 
     # 2. events (statistical detector), marked if the ML detector also flagged one of their hex-days
     flags = detect_stat.flag_hex_days(series)

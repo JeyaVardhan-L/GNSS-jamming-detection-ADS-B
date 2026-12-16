@@ -14,6 +14,11 @@ Aircraft broadcast ADS-B messages that include how much they trust their own GNS
 
 > **GNSS, not GPS.** Jammers usually hit the shared L1 band (GPS L1, Galileo E1, BeiDou B1C, nearby GLONASS), so this detects *GNSS-band interference*. ADS-B carries one integrity value per aircraft and no constellation information, so it cannot say which constellation is affected. See [docs/LEARNING.md](docs/LEARNING.md).
 
+## Reading the maps
+An empty area is not a clean area. Every map uses these states: **no coverage** (hatched grey, or blank: nobody
+heard any aircraft), **too few aircraft** to judge (light grey), **clean** (green), **degraded** (yellow 2-10%,
+red over 10% of aircraft) and **suspected spoofing** (violet, not computed yet).
+
 ## Try it
 ```bash
 pip install -r app/requirements.txt

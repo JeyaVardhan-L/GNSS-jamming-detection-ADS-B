@@ -5,12 +5,17 @@ Run:  streamlit run app/streamlit_app.py
 """
 
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
+import h3
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))  # gnssjam is not installed on the host
+from gnssjam import coverage  # noqa: E402  (needs only h3)
 
 DEMO = Path(__file__).resolve().parents[1] / "data" / "demo"
 st.set_page_config(page_title="GNSS jamming from ADS-B", page_icon="📡", layout="wide")
@@ -21,11 +26,24 @@ def load():
     hexes = pd.read_parquet(DEMO / "hexes.parquet")
     events = pd.read_parquet(DEMO / "events.parquet")
     jam = pd.read_parquet(DEMO / "jammers.parquet")
+    cov = pd.read_parquet(DEMO / "coverage.parquet")
     meta = json.loads((DEMO / "meta.json").read_text())
-    return hexes, events, jam, meta
+    return hexes, events, jam, meta, cov
 
 
-hexes, events, jam, meta = load()
+@st.cache_data
+def no_coverage_lines(day):
+    """Hatch lines for areas where nothing at all was heard on this day."""
+    hexes, _, _, _, cov = load()
+    data = set(hexes.loc[hexes["day"] == day, "hex"])
+    data.update(cov.loc[cov["day"] == day, "hex"])
+    # very large compacted cells are split again so the hatching keeps an even density
+    cells = [k for c in coverage.uncovered_cells(data)
+             for k in (h3.cell_to_children(c, 2) if h3.get_resolution(c) < 2 else [c])]
+    return pd.DataFrame([{"a": a, "b": b} for c in cells for a, b in coverage.hatch_segments(c)])
+
+
+hexes, events, jam, meta, cov = load()
 days = sorted(hexes["day"].unique())
 
 st.title("📡 Where is satellite navigation being jammed?")
@@ -35,15 +53,29 @@ st.markdown(
     "the likely cause. ADS-B cannot tell which constellation is affected."
 )
 
+def swatch(css, text):
+    return f'<div style="margin:2px 0"><span style="display:inline-block;width:14px;height:14px;margin-right:8px;'\
+           f'vertical-align:-2px;background:{css}"></span>{text}</div>'
+
+
+LEGEND = "".join([
+    swatch("repeating-linear-gradient(45deg,#6b737d 0 2px,#1b2027 2px 5px)", "No coverage (hatched, or blank)"),
+    swatch("#a9b0b8", "Too few aircraft to judge"),
+    swatch("#2e8b57", "Clean: at most 2% degraded"),
+    swatch("#e0a81e", "Degraded: 2-10% of aircraft"),
+    swatch("#d9483b", "Degraded: over 10%"),
+    swatch("#8e5bd0", "Suspected spoofing: not computed yet"),
+])
+
 with st.sidebar:
     st.header("Controls")
     day = st.select_slider("Day (UTC)", options=days, value=date(2025, 6, 15), format_func=lambda d: d.strftime("%d %b %Y"))
-    show_hex = st.checkbox("Hotspot hexes", True)
+    show_cov = st.checkbox("Coverage (where we could judge at all)", True)
+    show_hex = st.checkbox("Degraded hexes", True)
     show_events = st.checkbox("Detected new events (outlined)", True)
     show_jam = st.checkbox("Jammer estimates + uncertainty", True)
     only_confirmed = st.checkbox("Only events confirmed by ML too", False)
-    st.caption("Colour: yellow = 2-10% of aircraft degraded, red = over 10% (gpsjam-style classes). "
-               "Hexes with fewer than 5 aircraft are hidden.")
+    st.markdown(LEGEND, unsafe_allow_html=True)
 
 # ---- data for the chosen day
 day_hex = hexes[hexes["day"] == day]
@@ -52,12 +84,19 @@ if only_confirmed:
     ev = ev[ev["confirmed_by_ml"]]
 ev_hexes = {h for s in ev["hexes"] for h in json.loads(s)}
 day_hex = day_hex.assign(is_event=day_hex["hex"].isin(ev_hexes))
-colour = {"red": [231, 76, 60, 190], "yellow": [241, 196, 15, 170]}
+colour = {"red": [217, 72, 59, 210], "yellow": [224, 168, 30, 200]}
 day_hex["fill"] = day_hex["cls"].map(colour)
 day_hex["line"] = day_hex["is_event"].map({True: [255, 255, 255, 255], False: [0, 0, 0, 0]})
 day_hex["pct_txt"] = day_hex["pct_bad"].round(1).astype(str)
 
 layers = []
+if show_cov:
+    layers.append(pdk.Layer("LineLayer", no_coverage_lines(day), get_source_position="a", get_target_position="b",
+                            get_color=[120, 128, 138, 130], get_width=1, width_min_pixels=1))
+    day_cov = cov[cov["day"] == day]
+    for name, fill in (("too_few", [169, 176, 184, 110]), ("clean", [46, 139, 87, 110])):
+        layers.append(pdk.Layer("H3HexagonLayer", day_cov[day_cov["state"] == name][["hex"]], get_hexagon="hex",
+                                get_fill_color=fill, stroked=False, extruded=False))
 if show_hex:
     layers.append(pdk.Layer(
         "H3HexagonLayer", day_hex[["hex", "fill", "line", "pct_txt", "n_aircraft", "is_event"]],
