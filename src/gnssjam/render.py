@@ -13,10 +13,28 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pyarrow.parquet as pq
 from matplotlib.collections import PolyCollection
+from matplotlib.patches import Patch, Rectangle
 
+from gnssjam import coverage
 from gnssjam.config import DOCS_DIR, PROCESSED_DIR
 
-COLORS = {"green": "#2ecc71", "yellow": "#f1c40f", "red": "#e74c3c", "unknown": "#555555"}
+COLORS = {"green": coverage.COLOURS["clean"], "yellow": coverage.COLOURS["degraded"],
+          "red": coverage.COLOURS["degraded_high"], "unknown": coverage.COLOURS["too_few"]}
+
+
+def hatch_background(ax):
+    """Hatch the whole plot: anywhere no hexagon is drawn is "no coverage", never "clean"."""
+    ax.add_patch(Rectangle((-180, -90), 360, 180, facecolor="#161b22", edgecolor=coverage.COLOURS["no_coverage"],
+                           hatch="////", linewidth=0, zorder=0))
+
+
+def legend(ax, **kw):
+    handles = [Patch(facecolor="#161b22", edgecolor="#7a828c", hatch="////", label="no coverage"),
+               Patch(color=COLORS["unknown"], label="too few aircraft"),
+               Patch(color=COLORS["green"], label="clean (<=2% degraded)"),
+               Patch(color=COLORS["yellow"], label="2-10% degraded"),
+               Patch(color=COLORS["red"], label=">10% degraded")]
+    ax.legend(handles=handles, fontsize=7, labelcolor="white", facecolor="#10151c", edgecolor="#333", **kw)
 
 # Regions with well-documented GNSS interference, plus quiet control regions.
 # (lon_min, lat_min, lon_max, lat_max)
@@ -59,10 +77,10 @@ def draw(ax, tbl, bbox=None, show_unknown=True):
     pc = PolyCollection(
         polys,
         facecolors=[COLORS[cols["cls"][i]] for i in idx],
-        edgecolors="none", linewidths=0, alpha=0.9,
+        edgecolors="none", linewidths=0, zorder=2,
     )
     ax.add_collection(pc)
-    ax.set_facecolor("#10151c")
+    hatch_background(ax)
     ax.set_aspect(1 / 0.7)  # crude: compensate longitude shrink at mid-latitudes
     if bbox:
         ax.set_xlim(bbox[0], bbox[2])
@@ -78,7 +96,8 @@ def save_pngs(day, tbl):
     fig, ax = plt.subplots(figsize=(14, 6.5), facecolor="#10151c")
     draw(ax, tbl)
     ax.set_title(f"GNSS-band interference baseline, {day}: % of aircraft with degraded NACp per H3 hex "
-                 "(green <=2%, yellow 2-10%, red >10%, grey = too few aircraft)", color="white", fontsize=9)
+                 "(hatched = no coverage)", color="white", fontsize=9)
+    legend(ax, loc="lower left")
     ax.tick_params(colors="#888")
     fig.tight_layout()
     fig.savefig(out / f"baseline_world_{day}.png", dpi=110, facecolor=fig.get_facecolor())
@@ -89,6 +108,7 @@ def save_pngs(day, tbl):
         draw(ax, tbl, bbox)
         ax.set_title(name, color="white", fontsize=10)
         ax.tick_params(colors="#888", labelsize=7)
+    legend(axes.flat[0], loc="upper left")
     fig.suptitle(f"Known jamming regions, {day}", color="white")
     fig.tight_layout()
     fig.savefig(out / f"baseline_regions_{day}.png", dpi=110, facecolor=fig.get_facecolor())
