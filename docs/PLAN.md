@@ -2,6 +2,25 @@
 
 <!-- Phase reports and "what I need to do" go here, newest first. -->
 
+## Run the backfill (from your own PowerShell window)
+
+It downloads about 3.4 GB per day and takes about 11 minutes per day on this connection. The full list in
+`scripts/backfill_days.txt` is 156 days: roughly 28 hours and up to 500 GB of downloads, so trim the file if that
+is too much. Stop with Ctrl+C at any time; run it again to continue. Keep the PC awake while it runs.
+
+Use a normal folder (the session's copy of the repo may not be visible to your terminal):
+
+```powershell
+git clone https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B.git "$HOME\gnss-backfill"
+cd "$HOME\gnss-backfill"
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -u scripts\backfill.py
+```
+
+Progress is printed in the window and logged to `data\backfill_log.csv`. Next time only the last line is
+needed (after `cd "$HOME\gnss-backfill"` and `git pull`).
+
 Project: GNSS jamming detection from ADS-B (NIC / NACp integrity fields).
 Times are IST (Asia/Kolkata). Rule: the gap between the START of one chunk and the
 START of the next is at least 17 minutes. Commits use the real clock time.
@@ -42,7 +61,7 @@ are recalculated when those sessions start.
 | 1 | 1 | 2026-12-17 01:15 | This plan, `docs/DESIGN.md`, pinned versions, ruff + pytest CI, MIT licence | `docs/`, `pyproject.toml`, `requirements*.txt`, `.github/`, `LICENSE` | Why pin versions; what CI checks | 2 | [ ] |
 | 2 | 1 | 2026-12-17 01:52 | Coverage states on every map: no coverage, too few aircraft, clean, degraded, suspected spoofing | `coverage.py`, `render.py`, `app/`, `make_gif.py`, tests | Why "no data" is not "clean" | 2 | [x] |
 | 3 | 1 | 2026-12-17 02:34 | `scripts/backfill.py`: resumable streaming aggregation, disk guard, log, raw deletion | `extract.py`, `scripts/`, tests | What each per-day table holds and why raw files can be deleted | 2 | [x] |
-| 4 | 1 | 2026-12-17 03:47 | Run backfill on 2 days, record size and time, India coverage, background command | `scripts/`, `docs/PLAN.md`, `docs/INDIA_COVERAGE.md` | How the sampling plan follows from the measurements | 1-2 | [ ] |
+| 4 | 1 | 2026-12-17 03:47 | Run backfill on 2 days, record size and time, India coverage, background command | `scripts/`, `docs/PLAN.md`, `docs/INDIA_COVERAGE.md` | How the sampling plan follows from the measurements | 1-2 | [x] |
 | 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [ ] |
 | 6 | 1 | 2026-12-17 05:38 | Isolation Forest as a comparison: overlap and what the forest flags instead | `compare_ml.py`, `docs/DETECTOR_COMPARISON.md` | Why the simple detector held up | 1 | [ ] |
 | 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [ ] |
@@ -68,6 +87,14 @@ are recalculated when those sessions start.
   transition points and impossible jumps. One-minute positions are not kept.
 - **The 11 existing days** are folded in from their one-minute tables (status `from_points`, no transitions or
   jumps) and are listed first in `scripts/backfill_days.txt` so a real backfill replaces them.
+- **Measured backfill cost** (17 Dec 2026, this PC): 2025-11-05: 3,348 MB raw, 616 s, 21 MB kept.
+  2025-06-12: 3,483 MB raw, 640 s, 24 MB kept. About 2.8 to 3.3 million rows of per-aircraft data per day.
+- **Sampling plan.** 9-to-10-day contiguous blocks spread over January 2025 to October 2026 (about 1.6 days per
+  week), plus the June 2025 and November 2025 incident blocks and one March 2024 block. Contiguous blocks keep
+  the 7-day baseline valid, so no alternative baseline definition is needed for them; the first days of each
+  block have a shorter baseline.
+- **India.** No coverage at all around Amritsar/Jammu on the two days checked (`docs/INDIA_COVERAGE.md`), so only
+  one India-period block is kept besides the Delhi one.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.

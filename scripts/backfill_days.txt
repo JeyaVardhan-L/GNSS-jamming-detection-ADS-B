@@ -7,13 +7,13 @@
 # 2. Delhi IGI interference reports, November 2025
 2025-11-01..2025-11-10
 
-# 3. Period covered by India's parliamentary figures (Nov 2023 to Feb 2025)
+# 3. Period covered by India's parliamentary figures (Nov 2023 to Feb 2025). One block only: the first
+#    measurements found no coverage at all around Amritsar and Jammu, so more India days may add little.
 2024-03-04..2024-03-12
-2024-09-02..2024-09-10
-2025-02-03..2025-02-11
 
 # 4. Spaced 9-day blocks across 2025 and 2026 (long-term trend)
 2025-01-06..2025-01-14
+2025-02-03..2025-02-11
 2025-04-07..2025-04-15
 2025-05-05..2025-05-13
 2025-07-07..2025-07-15

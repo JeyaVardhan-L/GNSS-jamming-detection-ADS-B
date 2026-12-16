@@ -39,7 +39,7 @@ def download_day(day: date, raw_dir: Path = RAW_DIR, instance: str = "prod") -> 
         with requests.get(asset["browser_download_url"], stream=True, timeout=60) as r:
             r.raise_for_status()
             with open(target, "wb") as f, tqdm(
-                total=asset["size"], unit="B", unit_scale=True, desc=asset["name"]
+                total=asset["size"], unit="B", unit_scale=True, desc=asset["name"], disable=None
             ) as bar:
                 for chunk in r.iter_content(1 << 20):
                     f.write(chunk)

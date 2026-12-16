@@ -82,6 +82,12 @@ pytest
 ```
 Raw and processed data stay out of git (`data/raw`, `data/processed`); small samples are in `data/sample/`. Not every day exists in the archive (8-11 June 2025 returned 404).
 
+## More days (backfill)
+`python scripts/backfill.py` processes the days in `scripts/backfill_days.txt` one at a time, keeps about 20 MB per
+day and deletes each 3.4 GB download. It resumes where it stopped and refuses to start a day with under 15 GB free.
+Details and the PowerShell commands: [docs/PLAN.md](docs/PLAN.md). Coverage check for India:
+[docs/INDIA_COVERAGE.md](docs/INDIA_COVERAGE.md).
+
 ## Learn more
 - [docs/LEARNING.md](docs/LEARNING.md): GNSS and ADS-B concepts, one section per build step, with review questions
 - [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md): source comparison and why adsb.lol
