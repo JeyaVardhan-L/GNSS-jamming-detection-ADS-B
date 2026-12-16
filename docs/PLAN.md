@@ -19,7 +19,7 @@ START of the next is at least 17 minutes. Commits use the real clock time.
 | 10 | Jammer localization (Phase 3.3) | Weighted centroid + altitude-onset geometry, uncertainty ellipse, stated assumptions | 30 min | 05:05 | 05:05 | Done |
 | 11 | Demo dataset (Phase 4a) | Small pre-processed dataset for the app (hexes, events, jammer estimates) | 20 min | 05:35 | 05:35 | Done |
 | 12 | Streamlit app (Phase 4b) | World map, date picker, hotspot hexes, events list, uncertainty circles | 30 min | 05:55 | 05:55 | Done |
-| 13 | Deploy config + GIF (Phase 4c/5a) | Streamlit Cloud / HF Spaces config, animated GIF of the map | 25 min | 06:25 | | Pending |
+| 13 | Deploy config + GIF (Phase 4c/5a) | Streamlit Cloud / HF Spaces config, animated GIF of the map | 25 min | 06:25 | 06:25 | Done (deploy needs your login, see docs/DEPLOY.md) |
 | 14 | README + diagram (Phase 5b) | Pitch, how-it-works diagram, results, limitations, how to run, credits and licences | 25 min | 06:50 | | Pending |
 | 15 | Final polish (Phase 5c) | Finish `docs/LEARNING.md`, write `docs/POST_DRAFT.md`, last checks | 20 min | 07:15 | | Pending |
 

@@ -344,3 +344,24 @@ states the caveats. It reads only `data/demo/`, so it starts in about a second. 
 1. Why does the app read precomputed parquet instead of running the detector itself?
 2. Why are persistently jammed areas shown as hexes but not listed as "events"?
 3. What would you add to make a 2-minute demo more convincing (think: a story for 15 vs 20 June)?
+
+## Chunk 13: Deployment config and animated GIF
+
+**What it does.** `make_gif.py` renders one frame per day (12-22 June 2025) over Europe, the Middle East and
+the Caucasus into `docs/img/hotspots.gif` (0.37 MB, 11 frames): red/yellow hexes, white outlines for new
+events, blue circles for jammer estimates. `.streamlit/config.toml` sets the dark theme and
+`docs/DEPLOY.md` gives the free-hosting steps for Streamlit Community Cloud and Hugging Face Spaces.
+
+**Key concept.** An animation shows what a static map cannot: **change over time**. Watching hexes near the
+Gulf light up from 16 June is the "automatic detection of new events" story in 10 seconds. The GIF is small enough
+for a README because it uses a 64-colour palette and only 11 frames.
+
+**Not done by me.** Deployment itself needs your login on the host (I do not sign in or create accounts), so
+the app is deploy-ready but not live. Do the 3 steps in `docs/DEPLOY.md` and add the URL to the README.
+
+**Read.** `src/gnssjam/make_gif.py`, `docs/DEPLOY.md`, `.streamlit/config.toml`.
+
+**Questions.**
+1. Why is the faint grey layer in the GIF drawn, and what would the map look like without it?
+2. What does the app need at runtime, and why does that keep deployment free and fast?
+3. What would you check before sharing the live URL publicly?
