@@ -22,3 +22,6 @@ data/processed/*
 
 # Private build spec (never commit)
 .prompts/
+
+# backfill progress is local state
+data/backfill_log.csv

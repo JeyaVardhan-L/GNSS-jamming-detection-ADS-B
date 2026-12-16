@@ -41,7 +41,7 @@ are recalculated when those sessions start.
 |---|---|---|---|---|---|---|---|
 | 1 | 1 | 2026-12-17 01:15 | This plan, `docs/DESIGN.md`, pinned versions, ruff + pytest CI, MIT licence | `docs/`, `pyproject.toml`, `requirements*.txt`, `.github/`, `LICENSE` | Why pin versions; what CI checks | 2 | [ ] |
 | 2 | 1 | 2026-12-17 01:52 | Coverage states on every map: no coverage, too few aircraft, clean, degraded, suspected spoofing | `coverage.py`, `render.py`, `app/`, `make_gif.py`, tests | Why "no data" is not "clean" | 2 | [x] |
-| 3 | 1 | 2026-12-17 02:34 | `scripts/backfill.py`: resumable streaming aggregation, disk guard, log, raw deletion | `extract.py`, `scripts/`, tests | What each per-day table holds and why raw files can be deleted | 2 | [ ] |
+| 3 | 1 | 2026-12-17 02:34 | `scripts/backfill.py`: resumable streaming aggregation, disk guard, log, raw deletion | `extract.py`, `scripts/`, tests | What each per-day table holds and why raw files can be deleted | 2 | [x] |
 | 4 | 1 | 2026-12-17 03:47 | Run backfill on 2 days, record size and time, India coverage, background command | `scripts/`, `docs/PLAN.md`, `docs/INDIA_COVERAGE.md` | How the sampling plan follows from the measurements | 1-2 | [ ] |
 | 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [ ] |
 | 6 | 1 | 2026-12-17 05:38 | Isolation Forest as a comparison: overlap and what the forest flags instead | `compare_ml.py`, `docs/DETECTOR_COMPARISON.md` | Why the simple detector held up | 1 | [ ] |
@@ -63,6 +63,11 @@ are recalculated when those sessions start.
 ## Decisions
 
 - **Plan file location.** The spec says `PLAN.md`; the existing one is `docs/PLAN.md`, so it stays there.
+- **What the backfill keeps.** Raw files are deleted, so the per-day tables already hold what phases 2 and 3
+  need: per aircraft, hex and hour counts at every NACp cutoff (6-10), GNSS-minus-barometric altitude, integrity
+  transition points and impossible jumps. One-minute positions are not kept.
+- **The 11 existing days** are folded in from their one-minute tables (status `from_points`, no transitions or
+  jumps) and are listed first in `scripts/backfill_days.txt` so a real backfill replaces them.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.
