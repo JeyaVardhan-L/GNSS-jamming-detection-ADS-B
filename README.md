@@ -2,25 +2,89 @@
 
 > Finding where satellite navigation (GPS, Galileo and others) is being jammed around the world, using signals broadcast by airplanes.
 
-**Status: work in progress.** See [docs/PLAN.md](docs/PLAN.md) for the build plan and
-[docs/LEARNING.md](docs/LEARNING.md) for the concepts behind each step.
+![Daily hotspot map, 12-22 June 2025](docs/img/hotspots.gif)
 
-## Idea
-Aircraft broadcast ADS-B messages with navigation integrity fields (NIC, NACp). When many
-aircraft in one area report degraded integrity at the same time, GNSS-band interference
-is the likely cause. This project goes beyond a simple map with ML to filter noise,
-detect new events automatically, and estimate where the jammer is, with uncertainty.
+*Red = more than 10% of aircraft in the hexagon report degraded navigation accuracy; yellow = 2-10%; white outline = a newly detected event; blue circle = estimated jammer location with its 95% uncertainty.*
 
-## Quick start
+Aircraft broadcast ADS-B messages that include how much they trust their own GNSS position (the **NIC** and **NACp** fields). When many aircraft in the same area report degraded integrity at the same time, interference in the GNSS band is the likely cause. [GPSJAM](https://gpsjam.org) pioneered this kind of map. This project adds three things on top of that baseline:
+
+1. **Noise filtering**: ignore single faulty transponders.
+2. **Automatic detection of new events**: a statistical detector and an Isolation Forest, compared honestly.
+3. **Jammer localisation with uncertainty**: a line-of-sight model that uses the altitude at which aircraft become affected.
+
+> **GNSS, not GPS.** Jammers usually hit the shared L1 band (GPS L1, Galileo E1, BeiDou B1C, nearby GLONASS), so this detects *GNSS-band interference*. ADS-B carries one integrity value per aircraft and no constellation information, so it cannot say which constellation is affected. See [docs/LEARNING.md](docs/LEARNING.md).
+
+## Try it
 ```bash
-python -m venv .venv
-.venv\Scripts\activate        # Windows (Linux/macOS: source .venv/bin/activate)
-pip install -r requirements.txt
-pytest
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py
+```
+The app reads only the 0.35 MB of precomputed files in `data/demo/`. Hosting it for free takes three steps, see [docs/DEPLOY.md](docs/DEPLOY.md) (live URL: *not deployed yet*).
+
+## How it works
+```mermaid
+flowchart LR
+    A[adsb.lol daily archive<br/>ODbL, ~3 GB/day] --> B[Parse traces<br/>1 report/aircraft/min<br/>Parquet, 10.8M rows/day]
+    B --> C[Noise filter<br/>faulty transponder =<br/>bad while peers are fine]
+    C --> D[H3 hexagons res 4<br/>% aircraft with NACp &lt; 8]
+    D --> E[Baseline map<br/>gpsjam-style classes]
+    D --> F[Event detection<br/>robust z-score vs own past<br/>+ Isolation Forest]
+    F --> G[Localisation<br/>likelihood over lat, lon,<br/>strength; altitude onset]
+    E --> H[Streamlit demo<br/>data/demo/ 0.35 MB]
+    F --> H
+    G --> H
 ```
 
-## Credits
-- [GPSJAM](https://gpsjam.org) by John Wiseman pioneered this kind of map; this project reuses its idea and thresholds as a baseline.
-- Data: see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+| Step | Code | Detail |
+|---|---|---|
+| Data | `download.py`, `parse.py` | Streams the daily tar, carries NIC/NACp forward between messages, keeps one point per aircraft per minute |
+| Baseline | `hexbin.py`, `render.py` | Aircraft per H3 hex and the share with NACp below 8 (at least half of its reports in that hex) |
+| Noise | `noise.py` | Leave-one-out comparison of each aircraft with the other aircraft in its hex and hour |
+| Events | `detect_stat.py`, `detect_ml.py`, `benchmark.py` | Robust z-score against the hex's own previous 7 days; Isolation Forest as second opinion |
+| Location | `locate.py` | Max-likelihood over (lat, lon, strength) using radio horizon ~ sqrt(altitude) |
+| Demo | `build_demo.py`, `app/` | Precomputes small files and serves them |
 
-*(Full README with results, diagram and limitations comes in the final chunks.)*
+## Results (adsb.lol data, 12-22 June 2025)
+- **Baseline map, 15 June.** The Baltic / Kaliningrad / Gulf of Finland area is 52% red hexes and the Black Sea 54%, against 0.8% for the contiguous US and 0.5% for Iberia + France (hexes with at least 5 aircraft). ![Regions](docs/img/baseline_regions_2025-06-15.png)
+- **Noise filter.** On 15 June 765 of 55,482 aircraft were labelled faulty transponders. Removing them cut red hexes worldwide by 21% but the Baltic by only 5%, so it removes mostly noise and keeps real hotspots.
+- **Event detection.** 66 candidate events of 3 or more hexes over 11 days; 54 were also flagged by the Isolation Forest. The largest is 16-21 June over the Strait of Hormuz / southern Persian Gulf (14 hexes, 3,580 aircraft, peak 38% degraded).
+- **ML vs statistics: the ML model did not win.** At a similar alert volume it matches the statistical detector on simulated events, and the two overlap on only 18% of real flags. Details in [docs/DETECTOR_COMPARISON.md](docs/DETECTOR_COMPARISON.md).
+- **Localisation.** On simulated jammers over real Baltic flight geometry: median error 1.8 km (11.9 km when the model is deliberately wrong) against 114 km for a plain centroid. On the real Kaliningrad area the estimate is roughly 50 km from the city and its uncertainty circle does not cover it, because several emitters break the one-source assumption.
+
+## Limitations (please read)
+- **No ground truth.** I have no verified list of jammer events or positions. "Events" and "locations" are model output; the real-world examples above were not checked against official sources.
+- **Coverage is uneven.** Data comes from volunteer receivers and only from aircraft that fly. No data over oceans, much of Africa, or closed airspace (Iran, Iraq and Israel were largely closed in mid-June 2025). No data is not "no jamming".
+- **Hand-picked thresholds** (NACp < 8, 50% share, 5 aircraft, z >= 4). They were checked against known regions, not tuned on labelled data.
+- **Short history.** 11 days. Both detectors would improve with months of baseline.
+- **One value per aircraft.** NACp cannot separate constellations, jamming from spoofing, or interference from receiver faults beyond the peer test.
+- **Idealised localisation model.** One stationary ground jammer, line of sight, no terrain; reports from one aircraft are correlated, so intervals are optimistic.
+
+## Run the full pipeline
+```bash
+python -m venv .venv && .venv\Scripts\activate         # Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python -m gnssjam.download 2025-06-15                   # ~3 GB, ODbL
+python -m gnssjam.parse 2025-06-15                      # -> data/processed/adsb_2025-06-15.parquet
+python -m gnssjam.noise 2025-06-15
+python -m gnssjam.hexbin 2025-06-15 --clean
+python -m gnssjam.render 2025-06-15                     # maps and region validation table
+python -m gnssjam.pipeline                              # hex tables for every parsed day
+python -m gnssjam.detect_stat                           # event list
+python -m gnssjam.benchmark 0.02                        # statistical vs ML
+python -m gnssjam.locate 2025-06-15 53 57 17 25         # lat_min lat_max lon_min lon_max
+python -m gnssjam.build_demo                            # data/demo/
+pytest
+```
+Raw and processed data stay out of git (`data/raw`, `data/processed`); small samples are in `data/sample/`. Not every day exists in the archive (8-11 June 2025 returned 404).
+
+## Learn more
+- [docs/LEARNING.md](docs/LEARNING.md): GNSS and ADS-B concepts, one section per build step, with review questions
+- [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md): source comparison and why adsb.lol
+- [docs/DETECTOR_COMPARISON.md](docs/DETECTOR_COMPARISON.md), [docs/PLAN.md](docs/PLAN.md), [docs/POST_DRAFT.md](docs/POST_DRAFT.md)
+
+## Credits and licences
+- **Idea and baseline thresholds:** [GPSJAM](https://gpsjam.org) by John Wiseman, which also uses ADS-B and hexagons.
+- **Data:** [adsb.lol](https://www.adsb.lol/docs/open-data/historical/) historical archive, Open Database Licence (ODbL) 1.0. Derived tables in `data/sample/` and `data/demo/` are aggregates of that data and remain under ODbL; please credit adsb.lol contributors.
+- **Fallback source (not used for results):** ADS-B Exchange free first-of-month samples, for evaluation only.
+- **Libraries:** DuckDB, PyArrow, H3, scikit-learn, Streamlit, pydeck, matplotlib.
+- **Code licence:** not chosen yet; add a `LICENSE` file before publishing.

@@ -365,3 +365,20 @@ the app is deploy-ready but not live. Do the 3 steps in `docs/DEPLOY.md` and add
 1. Why is the faint grey layer in the GIF drawn, and what would the map look like without it?
 2. What does the app need at runtime, and why does that keep deployment free and fast?
 3. What would you check before sharing the live URL publicly?
+
+## Chunk 14: README and diagram
+
+**What it does.** The README now opens with the one-line pitch and the animated map, explains the idea, shows a
+flow diagram (Mermaid, rendered by GitHub), a step-to-code table, results with numbers, an honest limitations
+section, run instructions, and credits with the ODbL data licence.
+
+**Key concept.** For founders and interviewers the README is the product page: pitch, picture, numbers,
+then limits. Stating limits up front (no ground truth, uneven coverage, ML did not win) is what makes the
+numbers credible. ODbL is a share-alike data licence: derived databases must credit the source and keep the licence.
+
+**Read.** `README.md`.
+
+**Questions.**
+1. Which results in the README would you lead with in a 2-minute demo, and which limitation would you volunteer first?
+2. What does ODbL require of the derived files in `data/demo/`?
+3. Why is "ML did not beat the statistical baseline" a useful result to show?
