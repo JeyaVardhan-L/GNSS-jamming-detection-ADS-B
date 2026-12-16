@@ -1,0 +1,734 @@
+{
+ "regions": {
+  "Amritsar / Jammu": [
+   31.0,
+   33.5,
+   73.8,
+   75.8
+  ],
+  "Delhi IGI": [
+   27.8,
+   29.4,
+   76.3,
+   77.9
+  ],
+  "Baltic": [
+   54.0,
+   60.0,
+   17.0,
+   28.0
+  ],
+  "Eastern Mediterranean": [
+   31.0,
+   36.0,
+   30.0,
+   36.0
+  ],
+  "Black Sea": [
+   41.0,
+   46.0,
+   29.0,
+   41.0
+  ],
+  "Strait of Hormuz": [
+   24.0,
+   28.0,
+   54.0,
+   58.0
+  ],
+  "Germany (comparison)": [
+   48.0,
+   54.0,
+   7.0,
+   14.0
+  ]
+ },
+ "days": {
+  "Amritsar / Jammu": {
+   "2025-06-12": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-13": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-14": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-15": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-16": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-17": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-18": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-19": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-20": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-21": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-06-22": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   },
+   "2025-11-05": {
+    "hexes": 27,
+    "no_coverage_pct": 100.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 0.0,
+    "reports": 0,
+    "median_aircraft_per_seen_hex": 0
+   }
+  },
+  "Delhi IGI": {
+   "2025-06-12": {
+    "hexes": 14,
+    "no_coverage_pct": 28.6,
+    "too_few_pct": 7.1,
+    "judged_pct": 64.3,
+    "reports": 6728,
+    "median_aircraft_per_seen_hex": 138
+   },
+   "2025-06-13": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 7.1,
+    "judged_pct": 71.4,
+    "reports": 6852,
+    "median_aircraft_per_seen_hex": 105
+   },
+   "2025-06-14": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 14.3,
+    "judged_pct": 64.3,
+    "reports": 6154,
+    "median_aircraft_per_seen_hex": 95
+   },
+   "2025-06-15": {
+    "hexes": 14,
+    "no_coverage_pct": 14.3,
+    "too_few_pct": 21.4,
+    "judged_pct": 64.3,
+    "reports": 7194,
+    "median_aircraft_per_seen_hex": 116
+   },
+   "2025-06-16": {
+    "hexes": 14,
+    "no_coverage_pct": 14.3,
+    "too_few_pct": 21.4,
+    "judged_pct": 64.3,
+    "reports": 6450,
+    "median_aircraft_per_seen_hex": 100
+   },
+   "2025-06-17": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 7.1,
+    "judged_pct": 71.4,
+    "reports": 7878,
+    "median_aircraft_per_seen_hex": 114
+   },
+   "2025-06-18": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 7.1,
+    "judged_pct": 71.4,
+    "reports": 6594,
+    "median_aircraft_per_seen_hex": 115
+   },
+   "2025-06-19": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 14.3,
+    "judged_pct": 64.3,
+    "reports": 5400,
+    "median_aircraft_per_seen_hex": 90
+   },
+   "2025-06-20": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 14.3,
+    "judged_pct": 64.3,
+    "reports": 5804,
+    "median_aircraft_per_seen_hex": 90
+   },
+   "2025-06-21": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 14.3,
+    "judged_pct": 64.3,
+    "reports": 5796,
+    "median_aircraft_per_seen_hex": 88
+   },
+   "2025-06-22": {
+    "hexes": 14,
+    "no_coverage_pct": 21.4,
+    "too_few_pct": 14.3,
+    "judged_pct": 64.3,
+    "reports": 5575,
+    "median_aircraft_per_seen_hex": 83
+   },
+   "2025-11-05": {
+    "hexes": 14,
+    "no_coverage_pct": 7.1,
+    "too_few_pct": 7.1,
+    "judged_pct": 85.7,
+    "reports": 11714,
+    "median_aircraft_per_seen_hex": 97
+   }
+  },
+  "Baltic": {
+   "2025-06-12": {
+    "hexes": 308,
+    "no_coverage_pct": 10.4,
+    "too_few_pct": 26.0,
+    "judged_pct": 63.6,
+    "reports": 28647,
+    "median_aircraft_per_seen_hex": 14
+   },
+   "2025-06-13": {
+    "hexes": 308,
+    "no_coverage_pct": 13.6,
+    "too_few_pct": 20.1,
+    "judged_pct": 66.2,
+    "reports": 29208,
+    "median_aircraft_per_seen_hex": 15
+   },
+   "2025-06-14": {
+    "hexes": 308,
+    "no_coverage_pct": 15.6,
+    "too_few_pct": 19.5,
+    "judged_pct": 64.9,
+    "reports": 24786,
+    "median_aircraft_per_seen_hex": 15
+   },
+   "2025-06-15": {
+    "hexes": 308,
+    "no_coverage_pct": 12.7,
+    "too_few_pct": 23.7,
+    "judged_pct": 63.6,
+    "reports": 25712,
+    "median_aircraft_per_seen_hex": 12
+   },
+   "2025-06-16": {
+    "hexes": 308,
+    "no_coverage_pct": 11.0,
+    "too_few_pct": 19.8,
+    "judged_pct": 69.2,
+    "reports": 30048,
+    "median_aircraft_per_seen_hex": 17
+   },
+   "2025-06-17": {
+    "hexes": 308,
+    "no_coverage_pct": 9.4,
+    "too_few_pct": 15.9,
+    "judged_pct": 74.7,
+    "reports": 32865,
+    "median_aircraft_per_seen_hex": 24
+   },
+   "2025-06-18": {
+    "hexes": 308,
+    "no_coverage_pct": 8.4,
+    "too_few_pct": 19.5,
+    "judged_pct": 72.1,
+    "reports": 30527,
+    "median_aircraft_per_seen_hex": 16
+   },
+   "2025-06-19": {
+    "hexes": 308,
+    "no_coverage_pct": 12.3,
+    "too_few_pct": 20.1,
+    "judged_pct": 67.5,
+    "reports": 25949,
+    "median_aircraft_per_seen_hex": 13
+   },
+   "2025-06-20": {
+    "hexes": 308,
+    "no_coverage_pct": 10.1,
+    "too_few_pct": 15.3,
+    "judged_pct": 74.7,
+    "reports": 29428,
+    "median_aircraft_per_seen_hex": 16
+   },
+   "2025-06-21": {
+    "hexes": 308,
+    "no_coverage_pct": 10.1,
+    "too_few_pct": 13.0,
+    "judged_pct": 76.9,
+    "reports": 32652,
+    "median_aircraft_per_seen_hex": 25
+   },
+   "2025-06-22": {
+    "hexes": 308,
+    "no_coverage_pct": 9.4,
+    "too_few_pct": 24.0,
+    "judged_pct": 66.6,
+    "reports": 28514,
+    "median_aircraft_per_seen_hex": 14
+   },
+   "2025-11-05": {
+    "hexes": 308,
+    "no_coverage_pct": 7.5,
+    "too_few_pct": 12.3,
+    "judged_pct": 80.2,
+    "reports": 39724,
+    "median_aircraft_per_seen_hex": 32
+   }
+  },
+  "Eastern Mediterranean": {
+   "2025-06-12": {
+    "hexes": 153,
+    "no_coverage_pct": 4.6,
+    "too_few_pct": 12.4,
+    "judged_pct": 83.0,
+    "reports": 54686,
+    "median_aircraft_per_seen_hex": 71
+   },
+   "2025-06-13": {
+    "hexes": 153,
+    "no_coverage_pct": 10.5,
+    "too_few_pct": 7.8,
+    "judged_pct": 81.7,
+    "reports": 42373,
+    "median_aircraft_per_seen_hex": 39
+   },
+   "2025-06-14": {
+    "hexes": 153,
+    "no_coverage_pct": 21.6,
+    "too_few_pct": 12.4,
+    "judged_pct": 66.0,
+    "reports": 43904,
+    "median_aircraft_per_seen_hex": 56
+   },
+   "2025-06-15": {
+    "hexes": 153,
+    "no_coverage_pct": 18.3,
+    "too_few_pct": 10.5,
+    "judged_pct": 71.2,
+    "reports": 44221,
+    "median_aircraft_per_seen_hex": 50
+   },
+   "2025-06-16": {
+    "hexes": 153,
+    "no_coverage_pct": 14.4,
+    "too_few_pct": 14.4,
+    "judged_pct": 71.2,
+    "reports": 41236,
+    "median_aircraft_per_seen_hex": 52
+   },
+   "2025-06-17": {
+    "hexes": 153,
+    "no_coverage_pct": 14.4,
+    "too_few_pct": 12.4,
+    "judged_pct": 73.2,
+    "reports": 41628,
+    "median_aircraft_per_seen_hex": 45
+   },
+   "2025-06-18": {
+    "hexes": 153,
+    "no_coverage_pct": 10.5,
+    "too_few_pct": 12.4,
+    "judged_pct": 77.1,
+    "reports": 46561,
+    "median_aircraft_per_seen_hex": 52
+   },
+   "2025-06-19": {
+    "hexes": 153,
+    "no_coverage_pct": 9.8,
+    "too_few_pct": 11.8,
+    "judged_pct": 78.4,
+    "reports": 41282,
+    "median_aircraft_per_seen_hex": 43
+   },
+   "2025-06-20": {
+    "hexes": 153,
+    "no_coverage_pct": 7.2,
+    "too_few_pct": 10.5,
+    "judged_pct": 82.4,
+    "reports": 44665,
+    "median_aircraft_per_seen_hex": 48
+   },
+   "2025-06-21": {
+    "hexes": 153,
+    "no_coverage_pct": 11.1,
+    "too_few_pct": 9.2,
+    "judged_pct": 79.7,
+    "reports": 48933,
+    "median_aircraft_per_seen_hex": 59
+   },
+   "2025-06-22": {
+    "hexes": 153,
+    "no_coverage_pct": 9.8,
+    "too_few_pct": 9.2,
+    "judged_pct": 81.0,
+    "reports": 46715,
+    "median_aircraft_per_seen_hex": 42
+   },
+   "2025-11-05": {
+    "hexes": 153,
+    "no_coverage_pct": 5.2,
+    "too_few_pct": 11.1,
+    "judged_pct": 83.7,
+    "reports": 48853,
+    "median_aircraft_per_seen_hex": 67
+   }
+  },
+  "Black Sea": {
+   "2025-06-12": {
+    "hexes": 287,
+    "no_coverage_pct": 67.2,
+    "too_few_pct": 13.9,
+    "judged_pct": 18.8,
+    "reports": 13918,
+    "median_aircraft_per_seen_hex": 12
+   },
+   "2025-06-13": {
+    "hexes": 287,
+    "no_coverage_pct": 62.4,
+    "too_few_pct": 19.9,
+    "judged_pct": 17.8,
+    "reports": 10272,
+    "median_aircraft_per_seen_hex": 4
+   },
+   "2025-06-14": {
+    "hexes": 287,
+    "no_coverage_pct": 62.7,
+    "too_few_pct": 20.6,
+    "judged_pct": 16.7,
+    "reports": 10207,
+    "median_aircraft_per_seen_hex": 2
+   },
+   "2025-06-15": {
+    "hexes": 287,
+    "no_coverage_pct": 65.5,
+    "too_few_pct": 16.4,
+    "judged_pct": 18.1,
+    "reports": 11665,
+    "median_aircraft_per_seen_hex": 7
+   },
+   "2025-06-16": {
+    "hexes": 287,
+    "no_coverage_pct": 66.6,
+    "too_few_pct": 15.3,
+    "judged_pct": 18.1,
+    "reports": 11459,
+    "median_aircraft_per_seen_hex": 6
+   },
+   "2025-06-17": {
+    "hexes": 287,
+    "no_coverage_pct": 66.6,
+    "too_few_pct": 15.3,
+    "judged_pct": 18.1,
+    "reports": 10312,
+    "median_aircraft_per_seen_hex": 6
+   },
+   "2025-06-18": {
+    "hexes": 287,
+    "no_coverage_pct": 71.4,
+    "too_few_pct": 11.5,
+    "judged_pct": 17.1,
+    "reports": 9604,
+    "median_aircraft_per_seen_hex": 7
+   },
+   "2025-06-19": {
+    "hexes": 287,
+    "no_coverage_pct": 59.2,
+    "too_few_pct": 22.0,
+    "judged_pct": 18.8,
+    "reports": 11947,
+    "median_aircraft_per_seen_hex": 2
+   },
+   "2025-06-20": {
+    "hexes": 287,
+    "no_coverage_pct": 59.9,
+    "too_few_pct": 19.5,
+    "judged_pct": 20.6,
+    "reports": 12497,
+    "median_aircraft_per_seen_hex": 5
+   },
+   "2025-06-21": {
+    "hexes": 287,
+    "no_coverage_pct": 73.9,
+    "too_few_pct": 11.8,
+    "judged_pct": 14.3,
+    "reports": 9622,
+    "median_aircraft_per_seen_hex": 6
+   },
+   "2025-06-22": {
+    "hexes": 287,
+    "no_coverage_pct": 74.2,
+    "too_few_pct": 10.8,
+    "judged_pct": 15.0,
+    "reports": 9350,
+    "median_aircraft_per_seen_hex": 8
+   },
+   "2025-11-05": {
+    "hexes": 287,
+    "no_coverage_pct": 69.0,
+    "too_few_pct": 15.7,
+    "judged_pct": 15.3,
+    "reports": 12487,
+    "median_aircraft_per_seen_hex": 4
+   }
+  },
+  "Strait of Hormuz": {
+   "2025-06-12": {
+    "hexes": 109,
+    "no_coverage_pct": 19.3,
+    "too_few_pct": 12.8,
+    "judged_pct": 67.9,
+    "reports": 56914,
+    "median_aircraft_per_seen_hex": 118
+   },
+   "2025-06-13": {
+    "hexes": 109,
+    "no_coverage_pct": 39.4,
+    "too_few_pct": 12.8,
+    "judged_pct": 47.7,
+    "reports": 53883,
+    "median_aircraft_per_seen_hex": 165
+   },
+   "2025-06-14": {
+    "hexes": 109,
+    "no_coverage_pct": 52.3,
+    "too_few_pct": 3.7,
+    "judged_pct": 44.0,
+    "reports": 47571,
+    "median_aircraft_per_seen_hex": 214
+   },
+   "2025-06-15": {
+    "hexes": 109,
+    "no_coverage_pct": 53.2,
+    "too_few_pct": 3.7,
+    "judged_pct": 43.1,
+    "reports": 49391,
+    "median_aircraft_per_seen_hex": 212
+   },
+   "2025-06-16": {
+    "hexes": 109,
+    "no_coverage_pct": 48.6,
+    "too_few_pct": 8.3,
+    "judged_pct": 43.1,
+    "reports": 49060,
+    "median_aircraft_per_seen_hex": 203
+   },
+   "2025-06-17": {
+    "hexes": 109,
+    "no_coverage_pct": 48.6,
+    "too_few_pct": 6.4,
+    "judged_pct": 45.0,
+    "reports": 51310,
+    "median_aircraft_per_seen_hex": 207
+   },
+   "2025-06-18": {
+    "hexes": 109,
+    "no_coverage_pct": 50.5,
+    "too_few_pct": 6.4,
+    "judged_pct": 43.1,
+    "reports": 40625,
+    "median_aircraft_per_seen_hex": 187
+   },
+   "2025-06-19": {
+    "hexes": 109,
+    "no_coverage_pct": 51.4,
+    "too_few_pct": 7.3,
+    "judged_pct": 41.3,
+    "reports": 41319,
+    "median_aircraft_per_seen_hex": 181
+   },
+   "2025-06-20": {
+    "hexes": 109,
+    "no_coverage_pct": 45.0,
+    "too_few_pct": 12.8,
+    "judged_pct": 42.2,
+    "reports": 40467,
+    "median_aircraft_per_seen_hex": 168
+   },
+   "2025-06-21": {
+    "hexes": 109,
+    "no_coverage_pct": 42.2,
+    "too_few_pct": 14.7,
+    "judged_pct": 43.1,
+    "reports": 37316,
+    "median_aircraft_per_seen_hex": 145
+   },
+   "2025-06-22": {
+    "hexes": 109,
+    "no_coverage_pct": 40.4,
+    "too_few_pct": 11.9,
+    "judged_pct": 47.7,
+    "reports": 35597,
+    "median_aircraft_per_seen_hex": 124
+   },
+   "2025-11-05": {
+    "hexes": 109,
+    "no_coverage_pct": 12.8,
+    "too_few_pct": 3.7,
+    "judged_pct": 83.5,
+    "reports": 80089,
+    "median_aircraft_per_seen_hex": 132
+   }
+  },
+  "Germany (comparison)": {
+   "2025-06-12": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 337405,
+    "median_aircraft_per_seen_hex": 323
+   },
+   "2025-06-13": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 335874,
+    "median_aircraft_per_seen_hex": 336
+   },
+   "2025-06-14": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 311342,
+    "median_aircraft_per_seen_hex": 310
+   },
+   "2025-06-15": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 276753,
+    "median_aircraft_per_seen_hex": 324
+   },
+   "2025-06-16": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 301712,
+    "median_aircraft_per_seen_hex": 322
+   },
+   "2025-06-17": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 311213,
+    "median_aircraft_per_seen_hex": 306
+   },
+   "2025-06-18": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 315981,
+    "median_aircraft_per_seen_hex": 322
+   },
+   "2025-06-19": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 327567,
+    "median_aircraft_per_seen_hex": 312
+   },
+   "2025-06-20": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 322026,
+    "median_aircraft_per_seen_hex": 326
+   },
+   "2025-06-21": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 321880,
+    "median_aircraft_per_seen_hex": 304
+   },
+   "2025-06-22": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 320055,
+    "median_aircraft_per_seen_hex": 326
+   },
+   "2025-11-05": {
+    "hexes": 204,
+    "no_coverage_pct": 0.0,
+    "too_few_pct": 0.0,
+    "judged_pct": 100.0,
+    "reports": 263601,
+    "median_aircraft_per_seen_hex": 262
+   }
+  }
+ }
+}
