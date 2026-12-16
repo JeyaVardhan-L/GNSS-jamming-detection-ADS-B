@@ -322,3 +322,25 @@ tracks, only hex statistics.
 1. Why ship precomputed aggregates instead of the raw data for a demo?
 2. What does a 119 km uncertainty radius tell you about a location estimate?
 3. Why mark events "confirmed by ML" instead of dropping the ones only the statistic found?
+
+## Chunk 12: Streamlit demo app
+
+**What it does.** `app/streamlit_app.py` is the demo: a world map of hotspot hexes (yellow/red), a day slider
+(12-22 June 2025), outlined hexes for newly detected events, blue uncertainty circles around jammer estimates,
+an event table (with "ML agrees") and a table of location estimates with their radii. A "How to read this, and limits" panel
+states the caveats. It reads only `data/demo/`, so it starts in about a second. Run: `streamlit run app/streamlit_app.py`.
+
+**Key concepts.**
+- *Streamlit* re-runs the script top to bottom on every widget change; `st.cache_data` keeps file loading
+  from repeating.
+- *pydeck* draws the H3 hexagons directly from their ids (`H3HexagonLayer`) and the circles in metres, so
+  a "95% radius in km" is shown at true scale.
+- *Honest UI*: uncertainty is drawn, not hidden. A 119 km circle looks big, as it should.
+- `tests/test_app.py` uses Streamlit's `AppTest` to run the app headlessly and fail on any exception.
+
+**Read.** `app/streamlit_app.py`, `app/requirements.txt`, `tests/test_app.py`.
+
+**Questions.**
+1. Why does the app read precomputed parquet instead of running the detector itself?
+2. Why are persistently jammed areas shown as hexes but not listed as "events"?
+3. What would you add to make a 2-minute demo more convincing (think: a story for 15 vs 20 June)?
