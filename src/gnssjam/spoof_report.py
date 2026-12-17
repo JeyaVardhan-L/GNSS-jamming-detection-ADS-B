@@ -68,8 +68,22 @@ def region_table(records):
     return rows
 
 
+def write_demo(records):
+    """data/demo/spoofing.parquet: one row per suspected hexagon-day, for the app's separate spoofing layer."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from gnssjam.config import ROOT
+
+    rows = [(d, h, r[2] + r[4], r[1]) for (d, h), r in sorted(records.items()) if suspected(r)]
+    cols = list(zip(*rows)) if rows else [[], [], [], []]
+    pq.write_table(pa.table({"day": pa.array(cols[0], pa.date32()), "hex": cols[1], "n_flagged": pa.array(cols[2], pa.int32()),
+                             "n_aircraft": pa.array(cols[3], pa.int32())}), ROOT / "data" / "demo" / "spoofing.parquet", compression="zstd")
+
+
 def main():
     rec = hex_days()
+    write_demo(rec)
     table = region_table(rec)
     total = sum(suspected(r) for r in rec.values())
     out = {"min_flagged": MIN_FLAGGED, "min_share": MIN_SHARE, "suspected_hex_days": total, "regions": table,

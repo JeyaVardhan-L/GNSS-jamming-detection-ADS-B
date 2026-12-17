@@ -2,6 +2,33 @@
 
 <!-- Phase reports and "what I need to do" go here, newest first. -->
 
+## Phase 2 done (17 December 2026)
+
+**Built.**
+- A1 labels: `data/labels/incidents.csv` (18 rows, each citing a source that was read), `controls.csv` (3 quiet regions), `src/gnssjam/labels.py` with schema checks. What each source says, and what could not be confirmed, is in `docs/LABELS.md`.
+- A5 spoofing: `spoofing.py` (jumps, altitude against neighbours, clusters, rings, "confident but wrong"), `spoof_scan.py` (runs on all 11 days), `spoof_report.py`, a separate violet layer in the Streamlit app (`data/demo/spoofing.parquet`). `docs/SPOOFING.md`.
+- A6 localisation: `locate_nls.py` (transition points, robust least squares, DBSCAN for several jammers, bootstrap region, calibration), `scripts/localisation_study.py`, `scripts/localise_real.py`. `docs/LOCALISATION.md` and `docs/LOCALISATION_LITERATURE.md`.
+- A4 and A7 rerun with labels: `label_metrics.py`, `docs/VALIDATION.md`, `docs/SENSITIVITY.md`, `docs/DETECTOR_COMPARISON.md`.
+- Guide chapters 06 to 12, 17 and 18, three new figures (threshold sweep, detector scoreboard, horizon circles). Every number on them is filled from the JSON outputs by `scripts/guide_data.py`. 68 tests pass.
+
+**Key results.**
+- Only 4 labels are dated and located inside 12 to 22 June 2025, all for the Gulf and Hormuz, and they cite ADS-B based maps. All detectors find all 4, so recall says little. Control false alarms do separate them: 0.046% for the statistical rule, 0.69% for a plain red threshold, 0.026% for the forest at equal alert count.
+- Spoofing flags: 84 hexagon-days in the Baltic (around Kaliningrad), 39 in the Eastern Mediterranean (off Lebanon and northern Israel), 9 near Hormuz, 0 in the US and Iberia/France controls. This is consistent with where EASA and the EU states report spoofing. No dated, located spoofing event exists in the sources for these days, so it is not a validation.
+- Localisation in simulation: median error 5.9 km for a strong jammer (old method 45.5 km), but 313 km when the jammer is weak unless the horizon share is fitted. Two jammers: 78 km. The 90% region held the truth in 22 of 24 trials. On the real Baltic day a single jammer fits badly (154 km residual) and the old method gave two answers far apart on two runs.
+
+**Surprises.**
+- The "465 incidents in India" figure from the upgrade message could not be traced to a primary text. It is one low-confidence row. The December 2025 Rajya Sabha reply has no counts.
+- The first spoofing scan was dominated by test addresses (123456, 999999) and 'jumps' over 3,000 km that are two aircraft sharing an address. Both are now excluded.
+- The altitude check fires far more in the US control than in any conflict region, so it is reported but not part of the suspected flag.
+- The old localisation method is not repeatable on real data because its subsample changes with database row order.
+- The Stanford NLLS paper was only read through section 2.3.2 and no EUROCONTROL document was opened. The transition-point method follows Schaefer et al. (read in full).
+- Chunks 13 and 15 started earlier than their planned times, after the 21-minute gap was met.
+
+**Read in the guide.** Chapters 06 to 12, 17, 18. Then `docs/LABELS.md`, `docs/VALIDATION.md`, `docs/SPOOFING.md`, `docs/LOCALISATION.md`.
+
+**Start phase 3 with this sentence:** `Start phase 3.`
+Run it in this same session, because `.prompts/gnss-upgrade.md` is in this session's folder and is not in git.
+
 ## Phase 1 done (17 December 2026)
 
 **Built.** CI (ruff and pytest, Python 3.14), exact version pins, MIT licence, coverage states on every map and in
@@ -104,7 +131,7 @@ are recalculated when those sessions start.
 | 12 | 2 | 2026-12-17 12:10 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [x] |
 | 13 | 2 | 2026-12-17 13:20 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [x] |
 | 14 | 2 | 2026-12-17 14:30 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [x] |
-| 15 | 2 | 2026-12-17 15:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [ ] |
+| 15 | 2 | 2026-12-17 15:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [x] |
 | 16 | 3 | 2026-12-19 10:02 | Case studies: Baltic, Eastern Mediterranean / Hormuz | `case_studies.py`, `docs/` | What the sources say versus our data | 2 | [ ] |
 | 17 | 3 | 2026-12-19 11:11 | Case studies: Black Sea, India; trends and calendar heatmap | `trends.py`, `docs/` | Limits of aggregate labels | 2-3 | [ ] |
 | 18 | 3 | 2026-12-19 12:23 | Chapters 13-16, 19, 20 | `docs/` | Those chapters | 2 | [ ] |

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Validation · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">17 · Validation</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 17</span>
+  <h2>Validation</h2>
+  <p class="lede">Checking the detector against what regulators and authorities have written down, and being clear about how little that can show.</p>
+</header>
+<div class="prose measure">
+<p>The project keeps a file of <span data-n="labels_n">18</span> labelled incidents, each citing a source that was read for this project: UKMTO and JMIC advisories, an EASA bulletin, a Council of the EU note, a CISA document and an Indian parliamentary answer. A few figures that appeared in news reports could not be traced to a primary text and are marked low confidence or left out. The full list is in <code>docs/LABELS.md</code>.</p>
+<p>Only <span data-n="labels_scored">4</span> are dated and located inside the 11 days. All are in the Gulf and Strait of Hormuz, dated by the advisories. <span data-n="labels_outside">8</span> are outside the window or have no start date. The Indian reports give counts and places but no dates, so they are context and never truth. The Gulf advisories include maps built from ADS-B, the same kind of data, so they are not independent of this method.</p>
+</div>
+<figure class="fig" data-fig="scoreboard">
+  <span class="fig-label">FIG_010</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Detectors against labels</b>Pick a row. Alerts in the quiet control regions are counted as false alarms.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>What it shows</h3>
+<ul>
+<li>Every detector found all <span data-n="labels_scored">4</span> labelled Gulf days, so recall does not separate them. The Gulf was among the worst areas in the data and the boxes are large.</li>
+<li>The false alarm rate does. The statistical rule raised <span data-n="ctl_flagged_stat">36</span> alerts in the control regions (<span data-n="ctl_fa_stat">0.046%</span> of <span data-n="ctl_measured">77,994</span> measured hexagon-days). A plain red threshold raised <span data-n="ctl_flagged_naive">536</span> (<span data-n="ctl_fa_naive">0.69%</span>), about fifteen times as many.</li>
+<li>The statistical detector's first flag in the Gulf boxes is on 15 June, the first day it can flag anything. The label dates are advisory dates, not onset dates, so this is not a lead time.</li>
+</ul>
+<h3>What it cannot show</h3>
+<p>Four labels from one region and one family of sources do not validate a method. Controls are regions where none of the sources read mention interference, which does not prove they were quiet. The detectors work on days, so hour-scale events cannot be scored. No dated, located Baltic, Black Sea or Eastern Mediterranean event was found for the window, and no spoofing event at all. The work that would help most is a longer window with dated events from a source that does not share this method's data.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Is this a benchmark?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>No. It is a consistency check on a small set of labels. A benchmark would need many dated, located events from independent sources, and the public record I found does not have them for these days.</p></div></div>
+</div>
+<nav class="pager measure"><a href="localising.html">&larr; 12 · Locating a jammer</a><a href="ml.html">18 · ML and statistics &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

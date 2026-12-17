@@ -1,6 +1,6 @@
 """spoof_scan on a tiny synthetic day: one teleporting aircraft, one cluster, quiet traffic."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -50,3 +50,16 @@ def test_suspected_needs_enough_aircraft_and_share():
     assert not spoof_report.suspected((2, 5, 2, 0, 0, 2))      # too few flagged
     assert not spoof_report.suspected((3, 100, 3, 0, 0, 3))    # too small a share
     assert not spoof_report.suspected((400, 400, 0, 400, 0, 400))  # altitude alone does not count
+
+
+def test_write_demo_keeps_only_suspected(tmp_path, monkeypatch):
+    import pyarrow.parquet as pq
+
+    from gnssjam import config
+
+    (tmp_path / "data" / "demo").mkdir(parents=True)
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    d = date(2025, 6, 15)
+    spoof_report.write_demo({(d, "h1"): (5, 20, 5, 0, 0, 5), (d, "h2"): (1, 50, 1, 0, 0, 1)})
+    t = pq.read_table(tmp_path / "data" / "demo" / "spoofing.parquet").to_pydict()
+    assert t["hex"] == ["h1"] and t["n_flagged"] == [5]

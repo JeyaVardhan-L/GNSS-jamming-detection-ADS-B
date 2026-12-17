@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spoofing detection · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">11 · Spoofing detection</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 11</span>
+  <h2>Spoofing detection</h2>
+  <p class="lede">A spoofed receiver reports high accuracy while wrong. So the track has to be checked, not the accuracy value.</p>
+</header>
+<div class="prose measure">
+<p>Chapter 03 showed why NACp cannot see spoofing: the aircraft is handed a convincing forgery and says it trusts it. The checks here look at what the aircraft <em>does</em>, using only fields that are in the adsb.lol data.</p>
+<ol>
+<li><strong>Jumps.</strong> A step of 10 to 3,000 km between reports less than five minutes apart that implies over 1,000 kt, or over 600 kt and more than 300 kt away from the aircraft's own reported ground speed. Positions the network computed itself (multilateration, TIS-B) are ignored, and so are shared test addresses such as 123456.</li>
+<li><strong>Altitude.</strong> GNSS altitude minus barometric altitude, against the other aircraft in the same hexagon, hour and 3,000 ft band. Weather moves everyone's barometric altitude together, so neighbours cancel it.</li>
+<li><strong>Clusters.</strong> Five or more aircraft reporting one position within a kilometre in the same minute.</li>
+<li><strong>Rings.</strong> Many reported positions on one circle, the signature of a spoofer placing victims at a set distance. This is in the unit tests; it never fired on real data.</li>
+<li><strong>Confident but wrong.</strong> Any of the above while the aircraft reports NACp of 8 or more.</li>
+</ol>
+<p>A hexagon-day is marked <em>suspected</em> when at least three aircraft are flagged by the jump or cluster checks and they are at least 10% of the aircraft heard. The thresholds are ours. The altitude check is reported but kept out of that flag, since it fired for <span data-n="spoof_us_alt">22,248</span> aircraft-hours in the contiguous US control, against <span data-n="spoof_baltic_alt">400</span> in the whole Baltic box.</p>
+<h3>What it found, 12 to 22 June 2025</h3>
+<p>Suspected hexagon-days: Baltic <span data-n="spoof_baltic">84</span>, Eastern Mediterranean <span data-n="spoof_emed">39</span>, Strait of Hormuz <span data-n="spoof_gulf">9</span>, contiguous US <span data-n="spoof_us">0</span>, Iberia and France <span data-n="spoof_iberia">0</span>. The Baltic hexagons sit around Kaliningrad. The Eastern Mediterranean ones lie off the Lebanese and northern Israeli coast and recur on most days. The Gulf ones are near the Strait of Hormuz.</p>
+<p>That agrees with where EASA and the EU member states say spoofing happens, and the quiet controls show none. It is a consistency check and not a validation. None of the sources read for this project gives a dated, located spoofing event inside these days, so there is nothing to score recall against. Short offsets also hide: with one-minute data a jump needs more than about 31 km per step.</p>
+<p>The first scan counted aircraft that use test addresses, and "jumps" of over 3,000 km that are two aircraft sharing one address. Both were removed after seeing the examples. The regional numbers hardly moved, but the top examples were meaningless before.</p>
+</div>
+<div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/spoofing.py</span><span>the limits of the jump check</span></div>
+<pre data-code="src/gnssjam/spoofing.py|MAX_PLAUSIBLE_KT|8"><code>MAX_PLAUSIBLE_KT = 1000.0   # faster than this is not a civil aircraft
+SPEED_MISMATCH_KT = 300.0   # implied speed this far from the reported ground speed is inconsistent
+MIN_JUMP_KM = 10.0
+MAX_JUMP_KM = 3000.0        # a jump this long within 5 minutes is two aircraft sharing one address or bad data, not a spoofed position
+PLACEHOLDER_ICAOS = {"123456", "999999", "000000", "111111", "ffffff", "abcdef", "aaaaaa"}  # test or default transponder addresses shared by many aircraft
+MAX_STEP_S = 300            # points further apart than this are not consecutive
+ALT_DIVERGE_FT = 1000.0     # own GNSS-minus-barometric difference vs the neighbours' median
+MIN_PEERS = 5</code></pre></div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Does a flag mean someone is spoofing GPS there?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>No. It means the tracks there look wrong in a way jamming alone would not explain. A broken receiver, a shared address or an odd report format can do the same. The reasons are kept with each flag so a person can judge them.</p></div></div>
+</div>
+<nav class="pager measure"><a href="coverage.html">&larr; 10 · Coverage</a><a href="localising.html">12 · Locating a jammer &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

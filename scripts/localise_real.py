@@ -3,6 +3,7 @@
 Usage: python scripts/localise_real.py 2025-06-12 52 60 12 32
 Prints estimates only. There is no ground truth, so these are estimates from geometry, not confirmed sites."""
 
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -28,4 +29,12 @@ if rep["bad"].sum() > 30:
     o = locate.fit(rep, bbox, coarse=0.5, fine=0.1)
     print("old likelihood:", {k: round(v, 2) if isinstance(v, float) else v for k, v in o.items()})
     print("distance old vs new: %.0f km" % float(L.haversine_km(o["lat"], o["lon"], b["lat"], b["lon"])))
-print("scale-free, no ground truth: treat as an estimate only")
+print("no ground truth: treat as an estimate only")
+multi = L.fit_multi(t["lat"], t["lon"], t["alt_m"])
+res = {"day": day.isoformat(), "bbox": bbox, "transitions_raw": n_raw, "transitions_clean": int(len(t["lat"])), "aircraft": len(set(t["icao"])),
+       "single": {k: v for k, v in b.items() if k != "boot"}, "multi": multi}
+if rep["bad"].sum() > 30:
+    res["old"] = o
+    res["old_vs_new_km"] = float(L.haversine_km(o["lat"], o["lon"], b["lat"], b["lon"]))
+out = Path(__file__).resolve().parents[1] / "docs" / "assets" / "data" / "localisation_real.json"
+out.write_text(json.dumps(res, indent=1, default=float), encoding="utf-8", newline="\n")

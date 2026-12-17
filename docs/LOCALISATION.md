@@ -44,9 +44,15 @@ In `locate.py` the old region held the truth in only 6 of 10 trials when the dat
 |---|---|
 | New, one jammer | (55.21 N, 22.93 E), but the fit's rms residual is **154 km**, which says one circle-centre does not explain the data. 90% radius 31 km is not trustworthy |
 | New, several jammers | two clusters: (55.51 N, 19.54 E) with 133 transitions (rms 19 km) and (55.96 N, 19.19 E) with 80 (rms 9.5 km). Both are in the open sea north-west of Kaliningrad, about 40 km apart |
-| Old likelihood | (53.2 N, 29.1 E) with radius 39 km, **459 km away** from the new estimate |
+| Old likelihood, first run | (53.2 N, 29.1 E), radius 39 km: **459 km** from the new single-jammer estimate |
+| Old likelihood, second run | (54.8 N, 19.7 E), radius 31 km: 211 km from the single-jammer estimate and about 90 km from the first multi-jammer estimate |
 
-The two methods disagree by 459 km, and a 154 km residual shows the single-jammer model fails here. We have no
+**The old method is not repeatable here.** The two runs use the same day and settings. The only difference is which 8,000 of the
+reports the random subsample picks, because the database does not return rows in a fixed order. Two answers 1,000 km apart show the
+likelihood surface has several peaks over this region, and the 95% radius of 31 to 39 km is not a safe error bar. The transition
+method uses all its points and is deterministic for a given seed. The second run is saved in `docs/assets/data/localisation_real.json`.
+
+Old and new disagreed by 459 km in one run and 211 km in the next, and a 154 km residual shows the single-jammer model fails here. We have no
 independent site to check against. The sources read for this project describe the Baltic by region and period, not by
 transmitter. The new multi-jammer estimates are what the transition geometry gives under a strong-jammer assumption; they are
 **not** a confirmed or even a probable location, and both could come from a different mechanism (for example several weaker sources, or a source whose

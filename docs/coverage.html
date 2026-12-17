@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coverage · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">10 · Coverage</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 10</span>
+  <h2>Coverage</h2>
+  <p class="lede">A blank area on a map can mean calm or deaf. This project keeps those apart.</p>
+</header>
+<div class="prose measure">
+<p>The data comes from volunteer receivers. Where nobody runs an antenna, no aircraft is heard, and a map that shows nothing there would look the same as a map of clean skies. So every map here uses five states.</p>
+<ul>
+<li><strong>No coverage:</strong> nothing was heard in the hexagon. Drawn hatched grey.</li>
+<li><strong>Too few aircraft:</strong> fewer than five. Not judged. Light grey.</li>
+<li><strong>Clean:</strong> at least five aircraft, at most 2% degraded. Green.</li>
+<li><strong>Degraded:</strong> more than 2% degraded, red above 10%.</li>
+<li><strong>Suspected spoofing:</strong> a separate layer from chapter 11. Violet.</li>
+</ul>
+<p>On 15 June 2025 the data touched <span data-n="hexes_seen">25,915</span> of the <span data-n="hexes_world">288,122</span> hexagons on Earth (<span data-n="seen_share">9%</span>), and <span data-n="judged">20,784</span> of them had enough aircraft to judge.</p>
+</div>
+<figure class="fig" data-fig="daymap">
+  <span class="fig-label">FIG_008</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>The day on a map</b>Pick a region with the buttons, then tap the map. A tap away from any hexagon says nothing was heard there.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>India, as a test of the idea</h3>
+<p>Indian authorities report GPS spoofing and interference near Delhi, Amritsar and other airports; the parliamentary answer read for this project (1 December 2025) names Delhi, Kolkata, Amritsar, Mumbai, Hyderabad, Bangalore and Chennai, but gives no dates and no counts per airport. This data cannot see all of that. Within 200 km of Amritsar and Jammu, on both days checked, there were <span data-n="india_north_nocov">100%</span> hexagons with no aircraft at all. Delhi is partly visible: <span data-n="delhi_judged">64%</span> of the hexagons around it had enough aircraft on 15 June 2025.</p>
+<p>So the project cannot confirm or refute the Amritsar and Jammu reports, and no map here may show them as clean. Only Delhi, and only partly, can be looked at. The Indian label rows in <code>data/labels</code> are aggregate reports for exactly this reason (chapter 17).</p>
+<h3>What coverage does to the other results</h3>
+<p>A hexagon with few aircraft can only flag if its few aircraft are all degraded, so the detector is blind in thin traffic. The localisation in chapter 12 needs aircraft flying in and out of the jammed area, and an area with no flights gives no circles. Neither failure shows up in a result as an error; they show up as an absence.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Is no red on the map a good sign?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>Only where the hexagon is green. A hexagon that is grey or hatched has told us nothing, and the map says so.</p></div></div>
+</div>
+<nav class="pager measure"><a href="thresholds.html">&larr; 09 · Thresholds</a><a href="spoofing.html">11 · Spoofing detection &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

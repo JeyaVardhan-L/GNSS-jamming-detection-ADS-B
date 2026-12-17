@@ -84,6 +84,7 @@ def compute() -> tuple[dict, dict]:
     spoof = json.loads((DATA / "spoofing.json").read_text(encoding="utf-8"))
     loc = json.loads((DATA / "localisation.json").read_text(encoding="utf-8"))
     det = val["detectors"]
+    real = json.loads((DATA / "localisation_real.json").read_text(encoding="utf-8"))
 
     def pct(x, d=3):
         return f"{100 * x:.{d}f}%"
@@ -153,6 +154,12 @@ def compute() -> tuple[dict, dict]:
         "loc_calib": f"{loc['calibration_90']['truth_inside']} of {loc['calibration_90']['trials']}",
         "loc_calib_pct": f"{100 * loc['calibration_90']['fraction']:.0f}%",
         "loc_radius": loc["calibration_90"]["median_radius_km"],
+        "loc_real_raw": f"{real['transitions_raw']:,}", "loc_real_clean": f"{real['transitions_clean']:,}", "loc_real_aircraft": real["aircraft"],
+        "loc_real_rms": f"{real['single']['rms_km']:.0f}", "loc_real_dist": f"{real['old_vs_new_km']:.0f}",
+        "loc_real_n_multi": len(real["multi"]),
+        "ml_jaccard": f"{cmp['jaccard']:.2f}", "ml_seed_overlap": f"{cmp['forest_seed_overlap'][0]:.2f}",
+        "ml_forest_usual": f"{100 * cmp['forest_only']['share_usually_degraded']:.0f}%",
+        "ml_stat_usual": f"{100 * cmp['statistics_only']['share_usually_degraded']:.0f}%",
     })
     for key, name in {"baltic": "Baltic / Kaliningrad / Gulf of Finland", "black": "Black Sea",
                       "us": "Control: contiguous US", "iberia": "Control: Iberia + France"}.items():

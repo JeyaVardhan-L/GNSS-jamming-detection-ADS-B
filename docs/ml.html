@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ML and statistics · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">18 · ML and statistics</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 18</span>
+  <h2>ML and statistics</h2>
+  <p class="lede">An Isolation Forest was added to see whether machine learning flags something the statistics miss. It flags something different.</p>
+</header>
+<div class="prose measure">
+<p>The forest is a comparison only. It sees five numbers per hexagon-day (percent degraded, how far above the hexagon's own normal, the spread of its past, aircraft count, the neighbours' percent) and flags the most unusual ones. The statistical rule sees the same history and uses a fixed formula.</p>
+<p>At the same number of alerts (<span data-n="ml_alerts">940</span>), they share <span data-n="ml_shared">132</span> of them, a Jaccard overlap of <span data-n="ml_jaccard">0.08</span>. Changing the forest's random seed changes little: two other seeds overlap the first at <span data-n="ml_seed_overlap">0.90</span>. So the disagreement is not noise.</p>
+<h3>Why they differ</h3>
+<p><span data-n="ml_forest_usual">92%</span> of the alerts only the forest raised are in hexagons that are usually degraded. For the alerts only the statistical rule raised it is <span data-n="ml_stat_usual">5%</span>. The forest finds the places that are always bad, which the statistical rule skips on purpose. The rule finds places that jumped above their own history, which have smaller degraded shares.</p>
+<p>Against the labels, with the forest set to the same alert count, it found all <span data-n="labels_scored">4</span> Gulf days and raised <span data-n="ctl_fa_forest">0.026%</span> false alarms in the controls, against <span data-n="ctl_fa_stat">0.046%</span> for the statistics. At its own default of <span data-n="alerts_forest_default">298</span> alerts it raised fewer still. That is a lower false alarm rate for the forest, from a four-label test that cannot tell whether it is better. They answer different questions: <em>where is it always bad</em> and <em>where did it just get worse</em>.</p>
+<h3>Why the statistical rule is the default</h3>
+<p>It can be read in ten lines, its output explains itself (this hexagon, this baseline, this z), and the forest adds no label-visible advantage. It is not claimed to be more accurate. Not tested: other forest features, other models, or a model trained on labelled events, of which there are too few.</p>
+</div>
+<div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/detect_ml.py</span><span>what the forest sees</span></div>
+<pre data-code="src/gnssjam/detect_ml.py|FEATURES|3"><code>FEATURES = ["pct", "delta", "past_mad", "log_n", "nb_mean"]
+RATE = 0.003  # flag the top 0.3% of hex-days (similar volume to the statistical detector)
+</code></pre></div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Why not use the forest for everything?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>On the labels I have it is no better, and I cannot explain a forest alert to a person as easily. If it flagged something the statistics missed that later proved real, I would change my mind.</p></div></div>
+</div>
+<nav class="pager measure"><a href="validation.html">&larr; 17 · Validation</a><a href="index.html">Contents &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

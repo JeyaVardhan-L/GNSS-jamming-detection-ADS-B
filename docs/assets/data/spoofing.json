@@ -21,14 +21,14 @@
    "altitude": 271,
    "cluster": 0
   },
-  "Control: Iberia + France": {
-   "aircraft_flags": 600,
-   "suspected_hex_days": 0,
-   "confident_but_wrong_flags": 341,
+  "Eastern Mediterranean / Levant": {
+   "aircraft_flags": 3221,
+   "suspected_hex_days": 39,
+   "confident_but_wrong_flags": 2038,
    "days": 11,
-   "jump": 152,
-   "altitude": 483,
-   "cluster": 0
+   "jump": 1925,
+   "altitude": 557,
+   "cluster": 856
   },
   "Baltic / Kaliningrad / Gulf of Finland": {
    "aircraft_flags": 2434,
@@ -38,15 +38,6 @@
    "jump": 2046,
    "altitude": 400,
    "cluster": 11
-  },
-  "Eastern Mediterranean / Levant": {
-   "aircraft_flags": 3221,
-   "suspected_hex_days": 39,
-   "confident_but_wrong_flags": 2038,
-   "days": 11,
-   "jump": 1925,
-   "altitude": 557,
-   "cluster": 856
   },
   "Persian Gulf / Iraq / Iran": {
    "aircraft_flags": 1020,
@@ -65,6 +56,15 @@
    "jump": 761,
    "altitude": 227,
    "cluster": 60
+  },
+  "Control: Iberia + France": {
+   "aircraft_flags": 600,
+   "suspected_hex_days": 0,
+   "confident_but_wrong_flags": 341,
+   "days": 11,
+   "jump": 152,
+   "altitude": 483,
+   "cluster": 0
   }
  },
  "days": [

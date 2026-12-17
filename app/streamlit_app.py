@@ -32,6 +32,12 @@ def load():
 
 
 @st.cache_data
+def load_spoofing():
+    p = DEMO / "spoofing.parquet"
+    return pd.read_parquet(p) if p.exists() else pd.DataFrame(columns=["day", "hex", "n_flagged", "n_aircraft"])
+
+
+@st.cache_data
 def no_coverage_lines(day):
     """Hatch lines for areas where nothing at all was heard on this day."""
     hexes, _, _, _, cov = load()
@@ -64,7 +70,7 @@ LEGEND = "".join([
     swatch("#2e8b57", "Clean: at most 2% degraded"),
     swatch("#e0a81e", "Degraded: 2-10% of aircraft"),
     swatch("#d9483b", "Degraded: over 10%"),
-    swatch("#8e5bd0", "Suspected spoofing: not computed yet"),
+    swatch("#8e5bd0", "Suspected spoofing (separate layer)"),
 ])
 
 with st.sidebar:
@@ -74,6 +80,7 @@ with st.sidebar:
     show_hex = st.checkbox("Degraded hexes", True)
     show_events = st.checkbox("Detected new events (outlined)", True)
     show_jam = st.checkbox("Jammer estimates + uncertainty", True)
+    show_spoof = st.checkbox("Suspected spoofing (separate layer)", True)
     only_confirmed = st.checkbox("Only events confirmed by ML too", False)
     st.markdown(LEGEND, unsafe_allow_html=True)
 
@@ -112,6 +119,13 @@ if show_jam and len(jam):
                             stroked=True, line_width_min_pixels=2, pickable=True))
     layers.append(pdk.Layer("ScatterplotLayer", j, get_position=["lon", "lat"], get_radius=4000,
                             radius_min_pixels=4, get_fill_color=[255, 255, 255, 255], pickable=True))
+
+if show_spoof:
+    sp = load_spoofing()
+    sp = sp[pd.to_datetime(sp["day"]).dt.date == day]
+    if len(sp):
+        layers.append(pdk.Layer("H3HexagonLayer", sp[["hex"]], get_hexagon="hex", get_fill_color=[142, 91, 208, 170],
+                                get_line_color=[142, 91, 208, 255], stroked=True, line_width_min_pixels=2, filled=True, extruded=False))
 
 tooltip = {"html": "<b>{pct_txt}%</b> of {n_aircraft} aircraft degraded<br/>{tip}", "style": {"color": "white"}}
 view = pdk.ViewState(latitude=40, longitude=35, zoom=3.2)

@@ -7,7 +7,7 @@ Every map in this project uses these states:
     too_few      some aircraft, but fewer than MIN_AIRCRAFT_PER_HEX: cannot judge (light grey)
     clean        enough aircraft, at most YELLOW_PCT % degraded (green)
     degraded     enough aircraft, more than YELLOW_PCT % degraded: possible jamming (yellow, red above RED_PCT)
-    spoofing     suspected spoofing (violet). Computed by a separate module; nothing sets it yet.
+    spoofing     suspected spoofing (violet). Computed by spoofing.py and spoof_scan.py; the app draws it as its own layer.
 """
 
 import h3
@@ -20,7 +20,7 @@ LABELS = {
     "too_few": "Too few aircraft to judge",
     "clean": "Clean",
     "degraded": "Degraded accuracy (possible jamming)",
-    "spoofing": "Suspected spoofing (not computed yet)",
+    "spoofing": "Suspected spoofing (separate layer, see docs/SPOOFING.md)",
 }
 # Hex colours as #rrggbb; "degraded" is split into two strengths when drawn.
 COLOURS = {"no_coverage": "#3a3f46", "too_few": "#a9b0b8", "clean": "#2e8b57", "degraded": "#e0a81e",
