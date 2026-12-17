@@ -354,6 +354,112 @@
     });
   };
 
+  // ---------- threshold sweep against labels (chapter 09) ----------
+  figures.sweep = function (body) {
+    return json('assets/data/sensitivity.json').then(function (d) {
+      var names = { nacp_below: 'NACp cutoff', bad_share: 'Share of reports', min_aircraft: 'Min aircraft', z_min: 'z cutoff', window: 'Baseline days' };
+      var out = readout('This setting'), holder = el('div', { class: 'table-wrap' });
+      function show(name) {
+        var pts = d.sweeps[name], rows = [], maxFa = Math.max.apply(null, pts.map(function (p) { return p.results.all.labels.control_false_alarm_rate; }));
+        var tbody = el('tbody', { class: 'rows' });
+        pts.forEach(function (p) {
+          var a = p.results.all, isDef = p.value === d.defaults[name], fa = a.labels.control_false_alarm_rate;
+          var bar = el('span', { 'aria-hidden': 'true', style: 'display:inline-block;height:6px;background:var(--blue);margin-right:8px;width:' + Math.max(2, Math.round(80 * fa / maxFa)) + 'px' });
+          var tr = el('tr', { tabindex: '0', 'aria-selected': 'false' }, [el('td', { text: String(p.value) + (isDef ? ' (default)' : '') }),
+            el('td', { text: fmt(a.flagged) }), el('td', {}, [bar, document.createTextNode((100 * fa).toFixed(3) + '%')]), el('td', { text: a.labels.recall.toFixed(2) })]);
+          function pick() {
+            rows.forEach(function (x) { x.setAttribute('aria-selected', String(x === tr)); });
+            out.body.textContent = names[name] + ' = ' + p.value + ': ' + fmt(a.flagged) + ' flagged hex-days, ' + a.events + ' events, ' +
+              a.labels.control_flagged + ' of them inside the three quiet control regions (' + (100 * fa).toFixed(3) + '% of measured hex-days). Recall over the ' + a.labels.n_scored + ' dated labels: ' + a.labels.recall.toFixed(2) + '.';
+          }
+          tr.addEventListener('click', pick);
+          tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+          rows.push(tr); tbody.appendChild(tr);
+        });
+        holder.innerHTML = '';
+        holder.appendChild(el('table', {}, [el('thead', {}, [el('tr', {}, [el('th', { text: names[name] }), el('th', { text: 'Flagged hex-days' }),
+          el('th', { text: 'Control false alarms' }), el('th', { text: 'Recall' })])]), tbody]));
+        rows[pts.map(function (p) { return p.value; }).indexOf(d.defaults[name])].click();
+      }
+      body.appendChild(segmented(Object.keys(names).map(function (k) { return [k, names[k]]; }), 'nacp_below', show));
+      body.appendChild(holder); body.appendChild(out.node);
+      show('nacp_below');
+    });
+  };
+
+  // ---------- detectors against labels (chapter 17) ----------
+  figures.scoreboard = function (body) {
+    return json('assets/data/validation.json').then(function (v) {
+      var names = { statistics: 'Statistical rule', forest_same_alert_count: 'Forest, same alert count', forest_default_rate: 'Forest, default rate', red_threshold_baseline: 'Plain red threshold' };
+      var out = readout('This detector'), rows = [], tbody = el('tbody', { class: 'rows' });
+      Object.keys(names).forEach(function (k) {
+        var r = v.detectors[k];
+        var tr = el('tr', { tabindex: '0', 'aria-selected': 'false' }, [el('td', { text: names[k] }), el('td', { text: fmt(r.alerts) }),
+          el('td', { text: Math.round(r.recall * r.n_scored) + ' of ' + r.n_scored }), el('td', { text: (100 * r.control_false_alarm_rate).toFixed(3) + '%' })]);
+        function pick() {
+          rows.forEach(function (x) { x.setAttribute('aria-selected', String(x === tr)); });
+          out.body.textContent = names[k] + ': ' + fmt(r.alerts) + ' alerts over the window. It flagged the labelled Gulf area on ' + Math.round(r.recall * r.n_scored) + ' of ' + r.n_scored +
+            ' label days, and raised ' + r.control_flagged + ' alerts in the quiet control regions.';
+        }
+        tr.addEventListener('click', pick);
+        tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+        rows.push(tr); tbody.appendChild(tr);
+      });
+      body.appendChild(el('div', { class: 'table-wrap' }, [el('table', {}, [el('thead', {}, [el('tr', {}, [el('th', { text: 'Detector' }), el('th', { text: 'Alerts' }),
+        el('th', { text: 'Label days found' }), el('th', { text: 'Control false alarms' })])]), tbody])]));
+      body.appendChild(out.node);
+      rows[0].click();
+    });
+  };
+
+  // ---------- circles from transition points (chapter 12) ----------
+  figures.circles = function (body) {
+    var W = 860, H = 420, PX = 0.86, CX = W / 2, CY = H / 2, n = 8, noise = 10, scale = 1, full = true, seed = 3;
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Horizon circles around aircraft transition points and the fitted jammer position' });
+    var layer = sv('g'), out = readout('Fit');
+    function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function horizon(h) { return 4.12 * (Math.sqrt(h) + 3.2); }
+    function draw() {
+      layer.innerHTML = '';
+      var r = rng(seed), pts = [], i, g;
+      function gauss() { return Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r()); }
+      for (i = 0; i < n; i++) {
+        var a = r() * 2 * Math.PI, h = 8000 + r() * 4000, R = horizon(h);
+        pts.push({ x: R * scale * Math.cos(a) + noise * gauss(), y: R * scale * Math.sin(a) + noise * gauss(), R: R });
+      }
+      var best = null, x, y, s, c;
+      for (x = -150; x <= 150; x += 6) for (y = -150; y <= 150; y += 6) {
+        for (s = full ? 1 : 0.4; s <= 1.001; s += 0.05) {
+          c = 0;
+          pts.forEach(function (p) { var d = Math.hypot(p.x - x, p.y - y) - s * p.R; c += d * d; });
+          if (!best || c < best.c) best = { x: x, y: y, s: s, c: c };
+        }
+      }
+      pts.forEach(function (p) {
+        layer.appendChild(sv('circle', { class: 's-faint', cx: CX + p.x * PX, cy: CY - p.y * PX, r: (full ? p.R : p.R * best.s) * PX }));
+        layer.appendChild(sv('circle', { class: 's-box', cx: CX + p.x * PX, cy: CY - p.y * PX, r: 4 }));
+      });
+      layer.appendChild(sv('rect', { class: 's-box-soft', x: CX - 6, y: CY - 6, width: 12, height: 12 }));
+      layer.appendChild(sv('text', { class: 's-text-sm', x: CX + 10, y: CY - 10, text: 'TRUE JAMMER' }));
+      layer.appendChild(sv('circle', { class: 's-fill', cx: CX + best.x * PX, cy: CY - best.y * PX, r: 5 }));
+      layer.appendChild(sv('text', { class: 's-text-blue', x: CX + best.x * PX + 10, y: CY - best.y * PX + 18, text: 'ESTIMATE' }));
+      var err = Math.hypot(best.x, best.y);
+      out.body.textContent = n + ' transition points, ' + noise + ' km of position noise, jammer reaching ' + Math.round(scale * 100) + '% of its horizon. ' +
+        (full ? 'The fit assumes the full horizon.' : 'The fit also solves for how much of the horizon is reached (found ' + Math.round(best.s * 100) + '%).') +
+        ' The estimate is ' + Math.round(err) + ' km from the true position.' + (full && scale < 0.9 ? ' The assumption is wrong here, so the estimate is too.' : '');
+    }
+    body.appendChild(el('div', { class: 'sliders' }, [
+      slider('Transition points', 3, 40, 1, n, function (v) { return String(v); }, function (v) { n = v; draw(); }),
+      slider('Position noise', 0, 40, 1, noise, function (v) { return v + ' km'; }, function (v) { noise = v; draw(); }),
+      slider('Share of horizon reached', 50, 100, 5, 100, function (v) { return v + '%'; }, function (v) { scale = v / 100; draw(); })]));
+    body.appendChild(el('div', { class: 'controls' }, [
+      btn('Assume full horizon', function (e) { full = true; e.target.setAttribute('aria-pressed', 'true'); e.target.nextSibling.setAttribute('aria-pressed', 'false'); draw(); }, true),
+      btn('Fit the share too', function (e) { full = false; e.target.setAttribute('aria-pressed', 'true'); e.target.previousSibling.setAttribute('aria-pressed', 'false'); draw(); }, false),
+      btn('New aircraft', function () { seed += 1; draw(); })]));
+    body.appendChild(svg); svg.appendChild(layer); body.appendChild(out.node);
+    draw();
+  };
+
   // ---------- loader ----------
   function fail(body, err) {
     body.innerHTML = '';

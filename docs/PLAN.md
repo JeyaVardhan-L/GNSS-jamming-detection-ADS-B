@@ -103,7 +103,7 @@ are recalculated when those sessions start.
 | 11 | 2 | 2026-12-17 11:14 | Spoofing layer on real data, check against documented reports | pipeline, app, `docs/` | What was and was not found | 2 | [x] |
 | 12 | 2 | 2026-12-17 12:10 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [x] |
 | 13 | 2 | 2026-12-17 13:20 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [x] |
-| 14 | 2 | 2026-12-17 14:30 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [ ] |
+| 14 | 2 | 2026-12-17 14:30 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [x] |
 | 15 | 2 | 2026-12-17 15:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [ ] |
 | 16 | 3 | 2026-12-19 10:02 | Case studies: Baltic, Eastern Mediterranean / Hormuz | `case_studies.py`, `docs/` | What the sources say versus our data | 2 | [ ] |
 | 17 | 3 | 2026-12-19 11:11 | Case studies: Black Sea, India; trends and calendar heatmap | `trends.py`, `docs/` | Limits of aggregate labels | 2-3 | [ ] |

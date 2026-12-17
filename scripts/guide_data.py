@@ -80,6 +80,17 @@ def compute() -> tuple[dict, dict]:
     cov = json.loads((DATA / "region_coverage.json").read_text())["days"]
     cmp = json.loads((DATA / "compare_ml.json").read_text())
     sens = json.loads((DATA / "sensitivity.json").read_text())
+    val = json.loads((DATA / "validation.json").read_text(encoding="utf-8"))
+    spoof = json.loads((DATA / "spoofing.json").read_text(encoding="utf-8"))
+    loc = json.loads((DATA / "localisation.json").read_text(encoding="utf-8"))
+    det = val["detectors"]
+
+    def pct(x, d=3):
+        return f"{100 * x:.{d}f}%"
+
+    def sw(name, value, key="control_false_alarm_rate"):
+        return next(p for p in sens["sweeps"][name] if p["value"] == value)["results"]["all"]["labels"][key]
+
     red_after, judged = red(clean)
     red_before, _ = red(raw)
     res4 = h3.get_num_cells(4)
@@ -115,6 +126,34 @@ def compute() -> tuple[dict, dict]:
         "india_north_nocov": f"{cov['Amritsar / Jammu'][DAY]['no_coverage_pct']:.0f}%",
         "delhi_judged": f"{cov['Delhi IGI'][DAY]['judged_pct']:.0f}%",
     }
+    n.update({
+        "faulty_share": f"{100 * verdicts.get('faulty', 0) / aircraft:.1f}%",
+        "labels_n": val["n_labels"], "labels_scored": len(val["per_incident"]), "labels_outside": len(val["outside_data_window"]),
+        "ctl_fa_stat": pct(det["statistics"]["control_false_alarm_rate"]),
+        "ctl_fa_naive": pct(det["red_threshold_baseline"]["control_false_alarm_rate"], 2),
+        "ctl_fa_forest": pct(det["forest_same_alert_count"]["control_false_alarm_rate"]),
+        "ctl_flagged_stat": det["statistics"]["control_flagged"],
+        "ctl_flagged_naive": det["red_threshold_baseline"]["control_flagged"],
+        "ctl_measured": f"{sum(c['measured_hex_days'] for c in val['controls']):,}",
+        "alerts_stat": f"{det['statistics']['alerts']:,}", "alerts_forest_default": det["forest_default_rate"]["alerts"],
+        "alerts_naive": f"{det['red_threshold_baseline']['alerts']:,}",
+        "sens_fa_nacp9": pct(sw("nacp_below", 9)), "sens_fa_z25": pct(sw("z_min", 2.5)), "sens_fa_z5": pct(sw("z_min", 5.0)),
+        "sens_recall_nacp10": f"{sw('nacp_below', 10, 'recall'):.2f}",
+        "spoof_baltic": spoof["regions"]["Baltic / Kaliningrad / Gulf of Finland"]["suspected_hex_days"],
+        "spoof_emed": spoof["regions"]["Eastern Mediterranean / Levant"]["suspected_hex_days"],
+        "spoof_gulf": spoof["regions"]["Strait of Hormuz"]["suspected_hex_days"],
+        "spoof_us": spoof["regions"]["Control: contiguous US"]["suspected_hex_days"],
+        "spoof_iberia": spoof["regions"]["Control: Iberia + France"]["suspected_hex_days"],
+        "spoof_us_alt": f"{spoof['regions']['Control: contiguous US']['altitude']:,}",
+        "spoof_baltic_alt": f"{spoof['regions']['Baltic / Kaliningrad / Gulf of Finland']['altitude']:,}",
+        "loc_strong_new": loc["single_strong"]["nls_fixed_scale"]["median_km"], "loc_strong_old": loc["single_strong"]["old_likelihood"]["median_km"],
+        "loc_weak_fixed": loc["single_weak"]["nls_fixed_scale"]["median_km"], "loc_weak_free": loc["single_weak"]["nls_fitted_scale"]["median_km"],
+        "loc_weak_old": loc["single_weak"]["old_likelihood"]["median_km"],
+        "loc_two_multi": loc["two_jammers"]["nls_multi_fit"]["median_km"], "loc_two_old": loc["two_jammers"]["old_likelihood"]["median_km"],
+        "loc_calib": f"{loc['calibration_90']['truth_inside']} of {loc['calibration_90']['trials']}",
+        "loc_calib_pct": f"{100 * loc['calibration_90']['fraction']:.0f}%",
+        "loc_radius": loc["calibration_90"]["median_radius_km"],
+    })
     for key, name in {"baltic": "Baltic / Kaliningrad / Gulf of Finland", "black": "Black Sea",
                       "us": "Control: contiguous US", "iberia": "Control: Iberia + France"}.items():
         r, j = red(clean, {**REGIONS, **CONTROLS}[name])

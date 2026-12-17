@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thresholds · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">09 · Thresholds</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 09</span>
+  <h2>Thresholds</h2>
+  <p class="lede">Almost every number in the method was picked by hand. This chapter moves each one and watches what changes.</p>
+</header>
+<div class="prose measure">
+<p>The NACp cut-off, the share of reports, the minimum aircraft, the z cut-off and the history window are all choices. The sweep changes one at a time over the 11 days, and scores each setting two ways: how much it flags, and how it fares against the labels (chapter 17).</p>
+<p>The label test is small. Four dated labels, all in the Gulf, measure recall. Three control regions, the contiguous US, Iberia with France, and Germany, with <span data-n="ctl_measured">77,994</span> measured hexagon-days, measure false alarms. Nothing in the sources read says those regions were disturbed, but that is not proof they were quiet.</p>
+</div>
+<figure class="fig" data-fig="sweep">
+  <span class="fig-label">FIG_007</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Threshold sweep</b>Pick a setting with the buttons, then a row. The bar is the share of control hexagon-days flagged.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>What the sweep shows</h3>
+<ul>
+<li><strong>The NACp cut-off matters most.</strong> At 8 the controls raise <span data-n="ctl_fa_stat">0.046%</span> false alarms. At 9 that becomes <span data-n="sens_fa_nacp9">0.464%</span>, because NACp 8 is a normal healthy value and 9 starts to count it as bad. At 10 recall drops to <span data-n="sens_recall_nacp10">0.00</span>, since most hexagons sit below it all the time and nothing rises above its own normal.</li>
+<li><strong>The z cut-off trades one for the other.</strong> At 2.5 the control rate is <span data-n="sens_fa_z25">0.100%</span>; at 5 it is <span data-n="sens_fa_z5">0.018%</span>, and at 6 recall falls to 0.75.</li>
+<li><strong>Recall is 1.00 for most settings.</strong> With four labels from one region it cannot tell good settings from bad ones. Only the false alarm column separates them.</li>
+</ul>
+<p>The defaults (NACp 8, half of reports, five aircraft, z 4, seven days) were set before the labels existed and were not tuned on them. They sit in a region where recall is full and the control rate is low, but nothing here shows they are the best choice, only that they are not obviously poor.</p>
+</div>
+<div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/sensitivity.py</span><span>the values that were swept</span></div>
+<pre data-code="src/gnssjam/sensitivity.py|SWEEPS = {|7"><code>SWEEPS = {
+    "nacp_below": [6, 7, 8, 9, 10],
+    "bad_share": [0.3, 0.4, 0.5, 0.6, 0.7],
+    "min_aircraft": [3, 5, 8, 12, 20],
+    "z_min": [2.5, 3.0, 4.0, 5.0, 6.0],
+    "window": [3, 5, 7, 10, 14],
+}</code></pre></div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Did you tune the thresholds to the labels?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>No. They were set first and the labels came later. With only four labels from one region, tuning to them would have mostly fitted noise.</p></div></div>
+</div>
+<nav class="pager measure"><a href="events.html">&larr; 08 · Detecting events</a><a href="index.html">Contents &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

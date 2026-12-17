@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The data pipeline · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">06 · The data pipeline</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 06</span>
+  <h2>The data pipeline</h2>
+  <p class="lede">From a day of raw aircraft files to one table of hexagons, and what is kept afterwards.</p>
+</header>
+<div class="prose measure">
+<p>The source is the daily <em>globe history</em> that <a href="https://adsb.lol">adsb.lol</a> publishes under the ODbL licence: one file per aircraft per day, each holding every position report with its accuracy and integrity codes. One day is far too large to keep, so the pipeline never does. It reads each file once, takes out what the later steps need, and drops the rest.</p>
+<h3>The steps</h3>
+<ol>
+<li><strong>Parse.</strong> Each aircraft file becomes one report per minute: time, position, altitude, NACp, NIC, ADS-B version, and the position source. For 15 June 2025 that is <span data-n="rows_day">10.8 million</span> rows from <span data-n="aircraft_day">59,644</span> aircraft.</li>
+<li><strong>Bin.</strong> Each position is assigned to an H3 hexagon at resolution 4, about 22 km along an edge. That day touched <span data-n="hexes_seen">25,915</span> hexagons, which is <span data-n="seen_share">9%</span> of the <span data-n="hexes_world">288,122</span> that cover the Earth. The rest were never heard, which is a different statement from "quiet" (chapter 10).</li>
+<li><strong>Judge each aircraft in each hexagon.</strong> An aircraft is degraded in a hexagon when at least half of its reports there have NACp below 8. Counting aircraft, not reports, stops one chatty transponder from outvoting twenty quiet ones.</li>
+<li><strong>Remove faulty aircraft</strong> (chapter 07) and compute the share of degraded aircraft per hexagon and day. A hexagon needs at least five aircraft before it is coloured.</li>
+<li><strong>Keep the compact tables.</strong> Per day: aircraft by hexagon and hour, hexagon by hour, the places where an aircraft lost or regained integrity, and the position jumps. The raw files are then deleted.</li>
+</ol>
+<p>Step 5 is a design decision with a cost. Anything the tables do not hold cannot be asked later without downloading the day again. That is why the transition points that chapter 12 uses were added to what is kept before the long backfill ran.</p>
+<h3>What this is not</h3>
+<p>It is not a live monitor and not a complete record. The adsb.lol network is volunteer receivers, so coverage follows where people put antennas. The results in this guide use 12 to 22 June 2025, with 5 November 2025 also processed in full. Trends over months need the long backfill, which is run separately and is not part of any result here.</p>
+</div>
+<div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/extract.py</span><span>what counts as a jump or a gap</span></div>
+<pre data-code="src/gnssjam/extract.py|MAX_GAP_S|4"><code>MAX_GAP_S = 120          # two points further apart than this are not "consecutive"
+JUMP_KT = 1200.0         # implied speed above this is implausible for the aircraft we care about
+JUMP_MIN_KM = 10.0       # ignore tiny position noise
+</code></pre></div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Why one report per minute and not every second?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>Because a day at full resolution is too large to keep, and a minute is shorter than any jamming event this method can see with daily tables. The transition points are the exception: they are taken at full resolution, since the exact place where integrity changes is what the localisation uses.</p></div></div>
+</div>
+<nav class="pager measure"><a href="nacp.html">&larr; 05 · NACp</a><a href="faulty.html">07 · Faulty transponders &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>
