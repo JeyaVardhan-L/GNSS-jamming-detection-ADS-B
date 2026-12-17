@@ -98,13 +98,13 @@ are recalculated when those sessions start.
 | 6 | 1 | 2026-12-17 05:38 | Isolation Forest as a comparison: overlap and what the forest flags instead | `compare_ml.py`, `docs/DETECTOR_COMPARISON.md` | Why the simple detector held up | 1 | [x] |
 | 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [x] |
 | 8 | 1 | 2026-12-17 07:13 | Field guide chapters 03-05, browser check at 1440px and 400px, phase 1 report | `docs/*.html`, `docs/assets/` | Chapters 03-05 | 2 | [x] |
-| 9 | 2 | 2026-12-18 10:05 | Labelled incidents with verified sources, quiet control regions | `data/labels/`, `labels.py`, tests | Where each label comes from and how far to trust it | 2-3 | [ ] |
-| 10 | 2 | 2026-12-18 11:14 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [ ] |
-| 11 | 2 | 2026-12-18 12:21 | Spoofing layer on real data, check against documented reports | pipeline, app, `docs/` | What was and was not found | 2 | [ ] |
-| 12 | 2 | 2026-12-18 13:09 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [ ] |
-| 13 | 2 | 2026-12-18 14:21 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [ ] |
-| 14 | 2 | 2026-12-18 15:33 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [ ] |
-| 15 | 2 | 2026-12-18 16:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [ ] |
+| 9 | 2 | 2026-12-17 09:00 | Labelled incidents with verified sources, quiet control regions | `data/labels/`, `labels.py`, tests | Where each label comes from and how far to trust it | 2-3 | [x] |
+| 10 | 2 | 2026-12-17 10:08 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [ ] |
+| 11 | 2 | 2026-12-17 11:14 | Spoofing layer on real data, check against documented reports | pipeline, app, `docs/` | What was and was not found | 2 | [ ] |
+| 12 | 2 | 2026-12-17 12:10 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [ ] |
+| 13 | 2 | 2026-12-17 13:20 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [ ] |
+| 14 | 2 | 2026-12-17 14:30 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [ ] |
+| 15 | 2 | 2026-12-17 15:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [ ] |
 | 16 | 3 | 2026-12-19 10:02 | Case studies: Baltic, Eastern Mediterranean / Hormuz | `case_studies.py`, `docs/` | What the sources say versus our data | 2 | [ ] |
 | 17 | 3 | 2026-12-19 11:11 | Case studies: Black Sea, India; trends and calendar heatmap | `trends.py`, `docs/` | Limits of aggregate labels | 2-3 | [ ] |
 | 18 | 3 | 2026-12-19 12:23 | Chapters 13-16, 19, 20 | `docs/` | Those chapters | 2 | [ ] |
@@ -132,6 +132,8 @@ are recalculated when those sessions start.
   regenerated and the docs corrected.
 - **Sensitivity (A4).** Defaults kept. NACp cutoff and minimum aircraft are the sensitive ones
   (`docs/SENSITIVITY.md`). Recall and false alarm rates wait for the labels in phase 2.
+- **Phase 2 schedule (17 Dec 2026).** Phase 2 started on 17 December, not 18 December as first planned, so chunks 9 to 15 were moved to 09:00-15:40 that day, with the same 21-minute minimum gap.
+- **Labels (A1).** Only four dated and located labels exist inside the 12-22 June 2025 window, all for the Gulf and Hormuz, and they cite maps built from the same ADS-B source, so they are not independent. All other labels are aggregates. The 465 figure for Amritsar and Jammu could not be verified from a primary text and is low confidence. Details in `docs/LABELS.md`.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.
