@@ -19,7 +19,13 @@
       "flagged": 467,
       "events": 29,
       "red": 6808,
-      "jaccard": 0.695
+      "jaccard": 0.695,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00024,
+       "control_flagged": 19
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -66,7 +72,13 @@
       "flagged": 552,
       "events": 35,
       "red": 7625,
-      "jaccard": 0.77
+      "jaccard": 0.77,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00032,
+       "control_flagged": 25
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -113,7 +125,13 @@
       "flagged": 940,
       "events": 56,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00046,
+       "control_flagged": 36
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -160,7 +178,13 @@
       "flagged": 3482,
       "events": 211,
       "red": 120228,
-      "jaccard": 0.299
+      "jaccard": 0.299,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00464,
+       "control_flagged": 362
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -207,7 +231,13 @@
       "flagged": 2031,
       "events": 106,
       "red": 227982,
-      "jaccard": 0.093
+      "jaccard": 0.093,
+      "labels": {
+       "recall": 0.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00613,
+       "control_flagged": 478
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -256,7 +286,13 @@
       "flagged": 1015,
       "events": 64,
       "red": 11440,
-      "jaccard": 0.869
+      "jaccard": 0.869,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00056,
+       "control_flagged": 44
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -303,7 +339,13 @@
       "flagged": 946,
       "events": 61,
       "red": 10566,
-      "jaccard": 0.961
+      "jaccard": 0.961,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00049,
+       "control_flagged": 38
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -350,7 +392,13 @@
       "flagged": 940,
       "events": 56,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00046,
+       "control_flagged": 36
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -397,7 +445,13 @@
       "flagged": 858,
       "events": 49,
       "red": 8989,
-      "jaccard": 0.818
+      "jaccard": 0.818,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00044,
+       "control_flagged": 34
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -444,7 +498,13 @@
       "flagged": 819,
       "events": 45,
       "red": 8367,
-      "jaccard": 0.754
+      "jaccard": 0.754,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00041,
+       "control_flagged": 32
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -493,7 +553,13 @@
       "flagged": 1400,
       "events": 84,
       "red": 11810,
-      "jaccard": 0.46
+      "jaccard": 0.46,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00058,
+       "control_flagged": 46
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -540,7 +606,13 @@
       "flagged": 940,
       "events": 56,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00046,
+       "control_flagged": 36
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -587,7 +659,13 @@
       "flagged": 508,
       "events": 19,
       "red": 8429,
-      "jaccard": 0.493
+      "jaccard": 0.493,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00029,
+       "control_flagged": 22
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -634,7 +712,13 @@
       "flagged": 317,
       "events": 17,
       "red": 6780,
-      "jaccard": 0.333
+      "jaccard": 0.333,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00025,
+       "control_flagged": 19
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -681,7 +765,13 @@
       "flagged": 180,
       "events": 10,
       "red": 5235,
-      "jaccard": 0.183
+      "jaccard": 0.183,
+      "labels": {
+       "recall": 0.75,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00019,
+       "control_flagged": 14
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -730,7 +820,13 @@
       "flagged": 1647,
       "events": 116,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.001,
+       "control_flagged": 78
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -777,7 +873,13 @@
       "flagged": 1515,
       "events": 109,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00095,
+       "control_flagged": 74
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -824,7 +926,13 @@
       "flagged": 940,
       "events": 56,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00046,
+       "control_flagged": 36
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -871,7 +979,13 @@
       "flagged": 490,
       "events": 20,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00018,
+       "control_flagged": 14
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -918,7 +1032,13 @@
       "flagged": 280,
       "events": 9,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 0.75,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.0001,
+       "control_flagged": 8
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -967,7 +1087,13 @@
       "flagged": 881,
       "events": 59,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 0.75,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00051,
+       "control_flagged": 40
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -1014,7 +1140,13 @@
       "flagged": 955,
       "events": 59,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00047,
+       "control_flagged": 37
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -1061,7 +1193,13 @@
       "flagged": 940,
       "events": 56,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00046,
+       "control_flagged": 36
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -1108,7 +1246,13 @@
       "flagged": 925,
       "events": 52,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00042,
+       "control_flagged": 33
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -1155,7 +1299,13 @@
       "flagged": 925,
       "events": 52,
       "red": 10282,
-      "jaccard": 1.0
+      "jaccard": 1.0,
+      "labels": {
+       "recall": 1.0,
+       "n_scored": 4,
+       "control_false_alarm_rate": 0.00042,
+       "control_flagged": 33
+      }
      },
      "Amritsar / Jammu": {
       "flagged": 0,
@@ -1208,7 +1358,13 @@
      "flagged": 874,
      "events": 60,
      "red": 7625,
-     "jaccard": 0.77
+     "jaccard": 0.77,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00063,
+      "control_flagged": 49
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1258,7 +1414,13 @@
      "flagged": 552,
      "events": 35,
      "red": 7625,
-     "jaccard": 0.77
+     "jaccard": 0.77,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00032,
+      "control_flagged": 25
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1308,7 +1470,13 @@
      "flagged": 299,
      "events": 16,
      "red": 7625,
-     "jaccard": 0.77
+     "jaccard": 0.77,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00014,
+      "control_flagged": 11
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1358,7 +1526,13 @@
      "flagged": 1515,
      "events": 109,
      "red": 10282,
-     "jaccard": 1.0
+     "jaccard": 1.0,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00095,
+      "control_flagged": 74
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1408,7 +1582,13 @@
      "flagged": 940,
      "events": 56,
      "red": 10282,
-     "jaccard": 1.0
+     "jaccard": 1.0,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00046,
+      "control_flagged": 36
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1458,7 +1638,13 @@
      "flagged": 490,
      "events": 20,
      "red": 10282,
-     "jaccard": 1.0
+     "jaccard": 1.0,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00018,
+      "control_flagged": 14
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1508,7 +1694,13 @@
      "flagged": 5483,
      "events": 390,
      "red": 120228,
-     "jaccard": 0.299
+     "jaccard": 0.299,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.0078,
+      "control_flagged": 608
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1558,7 +1750,13 @@
      "flagged": 3482,
      "events": 211,
      "red": 120228,
-     "jaccard": 0.299
+     "jaccard": 0.299,
+     "labels": {
+      "recall": 1.0,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00464,
+      "control_flagged": 362
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1608,7 +1806,13 @@
      "flagged": 2100,
      "events": 105,
      "red": 120228,
-     "jaccard": 0.299
+     "jaccard": 0.299,
+     "labels": {
+      "recall": 0.75,
+      "n_scored": 4,
+      "control_false_alarm_rate": 0.00274,
+      "control_flagged": 214
+     }
     },
     "Amritsar / Jammu": {
      "flagged": 0,
@@ -1649,5 +1853,5 @@
    }
   }
  ],
- "note": "No incident labels yet: stability only, no recall or false alarm rate."
+ "note": "Recall is over the 4 dated+located Gulf labels inside the window; false alarms are over three control regions. See docs/LABELS.md for what these can and cannot show."
 }

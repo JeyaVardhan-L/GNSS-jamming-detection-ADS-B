@@ -137,6 +137,7 @@ are recalculated when those sessions start.
 - **Spoofing (A5).** Altitude check is reported but left out of the suspected flag because it fired for 22,000 aircraft-hours in the US control. The spoofing map layer is built in chunk 14 from `spoofing.json` and the spoof_*.parquet files. Results in `docs/SPOOFING.md`.
 - **Localisation sources (A6).** The Schaefer (ION GNSS+ 2023) paper was read in full. The Stanford NAVIGATION 2025 NLLS paper was read only through its section 2.3.2, so its results are not described. No EUROCONTROL document was opened. Details in `docs/LOCALISATION_LITERATURE.md`. The transition-point method follows Schaefer, and the Stanford power-model NLLS is not re-implemented.
 - **Schedule (chunk 13).** Started 12:31 instead of 13:20: the 21-minute minimum gap since chunk 12 (12:10) was met. Later chunks keep their planned times unless the same applies.
+- **Label metrics (A4, A7).** Recall is over 4 labels and not informative; false alarms in controls are. Guide chapters 06-09 are the next commit of chunk 14 and 10-12, 17, 18 follow in chunk 15.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.

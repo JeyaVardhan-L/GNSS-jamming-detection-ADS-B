@@ -1,4 +1,34 @@
 {
+ "label_metrics": {
+  "statistics": {
+   "alerts": 940,
+   "recall": 1.0,
+   "n_scored": 4,
+   "control_false_alarm_rate": 0.00046,
+   "control_flagged": 36
+  },
+  "forest_same_alert_count": {
+   "alerts": 940,
+   "recall": 1.0,
+   "n_scored": 4,
+   "control_false_alarm_rate": 0.00026,
+   "control_flagged": 20
+  },
+  "red_threshold_baseline": {
+   "alerts": 10282,
+   "recall": 1.0,
+   "n_scored": 4,
+   "control_false_alarm_rate": 0.00687,
+   "control_flagged": 536
+  },
+  "forest_default_rate": {
+   "alerts": 298,
+   "recall": 1.0,
+   "n_scored": 4,
+   "control_false_alarm_rate": 6e-05,
+   "control_flagged": 5
+  }
+ },
  "alerts_each": 940,
  "shared": 132,
  "jaccard": 0.076,

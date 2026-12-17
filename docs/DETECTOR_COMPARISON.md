@@ -62,3 +62,6 @@ not bad luck with one model.
   primary. The ML model is kept as a comparison only.
 - Simulated events are idealised (instant, uniform, all aircraft), so these hit rates are an upper bound.
 - Only 11 days of history. A longer baseline may change this result, and it has not been tested yet.
+
+## Against labels
+Recall (4 dated Gulf labels) and control false alarm rates for the statistical detector, the forest and a plain red threshold are in `docs/VALIDATION.md`. All three find all four labels; they differ in false alarms (0.046%, 0.026% at equal alert count, and 0.69%).

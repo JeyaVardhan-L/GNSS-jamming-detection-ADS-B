@@ -4,6 +4,9 @@ benchmark.py says how often the two agree. This looks at the disagreement: for h
 both, only by the statistics, and only by the forest (at the same number of alerts), what do they
 look like? It also checks how much the forest's answer changes with its random seed.
 
+The forest is a baseline for comparison only; label metrics for it, the statistics and a plain red-threshold rule
+are in the output (4 dated Gulf labels, 3 controls).
+
 Usage:  python -m gnssjam.compare_ml       (writes docs/assets/data/compare_ml.json)
 """
 
@@ -11,6 +14,7 @@ import json
 
 import numpy as np
 
+from gnssjam import label_metrics
 from gnssjam.config import DOCS_DIR
 from gnssjam.detect_ml import MLDetector, features
 from gnssjam.detect_stat import MIN_PCT, flag_hex_days, load_hex_days
@@ -57,7 +61,17 @@ def compare(series, seeds=(0, 1, 2)):
         return describe(X[[at[k] for k in keys if k in at]])
 
     other = [matched_flags(series, rows, len(stat), s)[0] for s in seeds[1:]]
-    return {
+
+    days = label_metrics.window_days()
+
+    def lab(flags):
+        r = label_metrics.score(flags, series, days)
+        return {"alerts": len(set(flags)), "recall": r["recall"], "n_scored": r["n_scored"],
+                "control_false_alarm_rate": r["control_false_alarm_rate"], "control_flagged": r["control_flagged"]}
+
+    labels_out = {"statistics": lab(stat), "forest_same_alert_count": lab(ml), "red_threshold_baseline": lab(label_metrics.naive_flags(series)),
+                  "forest_default_rate": lab(set(MLDetector(seed=seeds[0]).fit(series).flag(series, rows)))}
+    return {"label_metrics": labels_out,
         "alerts_each": len(stat),
         "shared": len(stat & ml),
         "jaccard": round(jaccard(stat, ml), 3),

@@ -1,8 +1,8 @@
 """How much do the results depend on the thresholds?
 
 Sweeps one threshold at a time around the defaults, plus a small joint grid, on the per-day tables, and
-records how the outputs move. There are no incident labels yet, so this measures STABILITY, not accuracy:
-no recall or false alarm rate is reported here.
+records how the outputs move. Stability is measured against the default run. Recall and false alarm rate are measured against the
+labels in data/labels (4 dated Gulf labels, 3 control regions), which is a small test: see docs/LABELS.md.
 
 Outputs per setting, globally and per region:
     flagged     hex-days flagged by the statistical detector
@@ -21,7 +21,7 @@ from datetime import date
 
 import h3
 
-from gnssjam import db, detect_stat
+from gnssjam import db, detect_stat, label_metrics
 from gnssjam.backfill import DAYS_DIR
 from gnssjam.config import (
     DEGRADED_NACP_BELOW,
@@ -100,8 +100,13 @@ def evaluate(series, params):
     pos = {h: h3.cell_to_latlng(h) for h in {f["hex"] for f in flags}}
     events = [e for e in detect_stat.group_events(flags, pos) if e["n_hexes"] >= 3]
     red = [h for h, days in series.items() for p, n in days.values() if n >= params["min_aircraft"] and p > RED_PCT]
+    lab = label_metrics.score({(f["hex"], f["day"]) for f in flags}, series, label_metrics.window_days(),
+                              min_aircraft=params["min_aircraft"])
     out = {"all": {"flagged": len(flags), "events": len(events), "red": len(red),
-                   "hotspots": hotspots(series, params["min_aircraft"])}}
+                   "hotspots": hotspots(series, params["min_aircraft"]),
+                   "labels": {"recall": lab["recall"], "n_scored": lab["n_scored"],
+                              "control_false_alarm_rate": lab["control_false_alarm_rate"],
+                              "control_flagged": lab["control_flagged"]}}}
     for name, box in BOXES.items():
         inside = {h: d for h, d in series.items() if name in region_of(h, {name: box})}
         out[name] = {
@@ -135,13 +140,15 @@ def run(days=None):
         for region, r in res.items():
             out[region] = {k: r[k] for k in ("flagged", "events", "red")}
             out[region]["jaccard"] = round(jaccard(r["hotspots"], base[region]["hotspots"]), 3)
+            if "labels" in r:
+                out[region]["labels"] = r["labels"]
         return out
 
     sweeps = {name: [{"value": v, **{"results": summary({**DEFAULTS, name: v})}} for v in values]
               for name, values in SWEEPS.items()}
     joint = [{"params": j, "results": summary({**DEFAULTS, **j})} for j in JOINT]
     return {"days": [days[0].isoformat(), days[-1].isoformat()], "defaults": DEFAULTS, "sweeps": sweeps,
-            "joint": joint, "note": "No incident labels yet: stability only, no recall or false alarm rate."}
+            "joint": joint, "note": "Recall is over the 4 dated+located Gulf labels inside the window; false alarms are over three control regions. See docs/LABELS.md for what these can and cannot show."}
 
 
 LABEL = {"nacp_below": "NACp cutoff", "bad_share": "share of reports", "min_aircraft": "min aircraft",
@@ -178,6 +185,13 @@ def markdown(data):
             r = p["results"]["all"]
             mark = " (default)" if p["value"] == data["defaults"][name] else ""
             lines.append(f"| {p['value']}{mark} | {r['flagged']:,} | {r['events']} | {r['red']:,} | {r['jaccard']:.2f} |")
+    lines += ["\n### Against labels (4 dated Gulf labels, 3 quiet control regions)\n",
+              "| Setting | Recall | Control false alarm rate | Control flagged hex-days |", "|---|---|---|---|"]
+    for name, points in data["sweeps"].items():
+        for p in points:
+            L = p["results"]["all"]["labels"]
+            mark = " (default)" if p["value"] == data["defaults"][name] else ""
+            lines.append(f"| {LABEL[name]} = {p['value']}{mark} | {L['recall']:.2f} | {100 * L['control_false_alarm_rate']:.3f}% | {L['control_flagged']} |")
     lines += ["\n### Joint grid (NACp cutoff x z cutoff)\n", "| NACp | z | Flagged | Events | Red | Overlap |",
               "|---|---|---|---|---|---|"]
     for p in data["joint"]:
