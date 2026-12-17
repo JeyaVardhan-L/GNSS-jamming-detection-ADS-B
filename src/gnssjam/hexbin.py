@@ -13,12 +13,12 @@ import sys
 from collections import Counter
 from datetime import date
 
-import duckdb
 import h3
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from gnssjam import db
 from gnssjam.config import (
     DEGRADED_NACP_BELOW,
     H3_RESOLUTION,
@@ -46,7 +46,7 @@ def aggregate(path, res=H3_RESOLUTION, grain="day", nacp_below=DEGRADED_NACP_BEL
     grain: "day" or "hour" (the time window; hours are used for event detection later).
     Columns: t, hex, n_aircraft, n_bad, pct_bad, n_reports, lat, lon, cls
     """
-    con = duckdb.connect()
+    con = db.connect()
     # Only airborne reports that actually carry a NACp value.
     con.execute(
         f"create view t as select ts, icao, lat, lon, alt_baro_ft, nac_p from read_parquet('{path}') "

@@ -15,17 +15,17 @@ three things:
 
 1. **Noise filtering.** Some aircraft report bad accuracy everywhere because of a broken receiver, not jamming.
    I compare each plane with the other planes in the same hexagon and hour, and drop the ones that are bad while
-   their neighbours are fine. On one day that removed 765 of 55,482 aircraft and cut red hexagons by 21%
-   worldwide, but only 5% in the Baltic, where the jamming is real.
+   their neighbours are fine. On one day that removed 773 of 55,482 aircraft and cut red hexagons by 19%
+   worldwide, but only 4% in the Baltic, where the jamming is real.
 2. **New-event detection.** A statistical test against each hexagon's own past week, and an Isolation Forest as a
-   second opinion. The surprise: the ML model did not beat the simple statistic. At the same alert volume it
-   tied it, and the two agree on only 18% of what they flag. I kept both and mark events "confirmed by both".
+   second opinion. The ML model did not beat the simple statistic: it needs a looser
+   threshold to keep up, and the two mostly flag different places. I kept both and mark events "confirmed by both".
 3. **Jammer location with error bars.** A plane at 10,000 m sees a ground transmitter from much farther away than
    a plane at 3,000 m, so the altitude where planes start to be affected says something about distance. A
-   likelihood model on that gets within about 2 km on simulated jammers, versus 114 km for a naive average.
+   likelihood model on that gets within about 4 km on simulated jammers, versus 117 km for a naive average.
 
 What it found over 12-22 June 2025: the usual suspects (Baltic, Black Sea, eastern Mediterranean) and a large
-new cluster over the Strait of Hormuz from 16 June, 14 hexagons wide.
+new cluster over the Strait of Hormuz from 16 June, 17 hexagons wide.
 
 **What I'd want you to know before you trust it:**
 - There is no ground truth. These are model outputs, not confirmed jammer positions.
@@ -35,7 +35,7 @@ new cluster over the Strait of Hormuz from 16 June, 14 hexagons wide.
 - ADS-B has one number per plane. It can show GNSS-band interference, but it cannot tell GPS from Galileo or
   BeiDou, because they share the same frequency band and the plane reports a single fused value.
 
-The app loads from a 0.35 MB precomputed file and has a day slider, event list and jammer circles: [LIVE LINK]
+The app loads from a 0.8 MB precomputed file and has a day slider, event list and jammer circles: [LIVE LINK]
 Code, data sources and a learning log: https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B
 
 Data: adsb.lol (ODbL). Idea: GPSJAM by John Wiseman.

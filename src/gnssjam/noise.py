@@ -21,9 +21,9 @@ Usage:  python -m gnssjam.noise 2025-06-15
 import sys
 from datetime import date
 
-import duckdb
 import pyarrow.parquet as pq
 
+from gnssjam import db
 from gnssjam.config import DEGRADED_NACP_BELOW, H3_RESOLUTION, PROCESSED_DIR
 from gnssjam.hexbin import _cell_table
 
@@ -36,7 +36,7 @@ FAULTY_PEER_RATE = 0.10 # ... while peers are bad in at most 10% of theirs
 
 def aircraft_stats(path, nacp_below=DEGRADED_NACP_BELOW, res=H3_RESOLUTION):
     """One row per aircraft: reports, bad_share, peer_rate, n_hexes, version, verdict."""
-    con = duckdb.connect()
+    con = db.connect()
     con.execute(
         f"create view t as select date_trunc('hour', ts) as hr, icao, lat, lon, nac_p, adsb_version "
         f"from read_parquet('{path}') where not on_ground and nac_p is not null"
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     tbl = aircraft_stats(src)
     out = PROCESSED_DIR / f"aircraft_{d:%Y-%m-%d}.parquet"
     pq.write_table(tbl, out)
-    con = duckdb.connect()
+    con = db.connect()
     con.register("v", tbl)
     print(con.sql("select verdict, count(*) n, round(avg(bad_share),2) bad_share, round(avg(peer_rate),3) peer_rate, "
                   "round(avg((version=0)::int),2) share_adsb_v0 from v group by 1 order by 2 desc"))

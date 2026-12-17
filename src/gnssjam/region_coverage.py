@@ -9,9 +9,9 @@ import json
 from datetime import date
 from pathlib import Path
 
-import duckdb
 import h3
 
+from gnssjam import db
 from gnssjam.backfill import DAYS_DIR
 from gnssjam.config import DOCS_DIR, H3_RESOLUTION, MIN_AIRCRAFT_PER_HEX
 
@@ -36,7 +36,7 @@ def box_cells(box, res=H3_RESOLUTION):
 def day_coverage(day_dir: Path, box, min_aircraft=MIN_AIRCRAFT_PER_HEX) -> dict:
     """Coverage of one box on one day, counting distinct aircraft per hexagon over the whole day."""
     cells = box_cells(box)
-    rows = duckdb.sql(
+    rows = db.connect().execute(
         f"select hex, count(distinct icao), sum(n) from read_parquet('{(day_dir / 'ac_hex_hour.parquet').as_posix()}') "
         "group by 1"
     ).fetchall()

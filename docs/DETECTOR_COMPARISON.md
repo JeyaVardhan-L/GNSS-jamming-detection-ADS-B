@@ -1,7 +1,7 @@
 # Statistical vs ML event detection
 
-Data: 8 days (12-19 June 2025), noise-filtered H3 res-4 hex-days. There is **no ground truth** for real
-jamming events, so the comparison uses simulated events plus agreement on real data. Reproduce with
+Data: 11 days (12-22 June 2025, UTC), noise-filtered H3 res-4 hex-days. There is **no ground truth** for real
+jamming events yet, so the comparison uses simulated events plus agreement on real data. Reproduce with
 `python -m gnssjam.benchmark 0.003` and `python -m gnssjam.benchmark 0.02`.
 
 ## The two detectors
@@ -16,33 +16,31 @@ A cluster of hexes is raised to a given % degraded. "Hit" = at least one injecte
 
 | Cluster | Severity | Stat hit / frac | ML (top 0.3%) hit / frac | ML (top 2%) hit / frac |
 |---|---|---|---|---|
-| 1 hex | 20% | 1.00 / 1.00 | 0.00 / 0.00 | 0.03 / 0.03 |
+| 1 hex | 20% | 0.97 / 0.97 | 0.00 / 0.00 | 0.00 / 0.00 |
 | 1 hex | 35% | 1.00 / 1.00 | 0.00 / 0.00 | 1.00 / 1.00 |
-| 1 hex | 60% | 0.97 / 0.97 | 0.00 / 0.00 | 0.97 / 0.97 |
-| 7 hexes | 20% | 1.00 / 0.88 | 0.00 / 0.00 | 0.97 / 0.57 |
-| 7 hexes | 35% | 1.00 / 0.92 | 0.00 / 0.00 | 1.00 / 0.93 |
-| 7 hexes | 60% | 1.00 / 0.96 | 1.00 / 0.29 | 1.00 / 0.96 |
-| 19 hexes | 20% | 1.00 / 0.84 | 0.00 / 0.00 | 1.00 / 0.63 |
-| 19 hexes | 35% | 1.00 / 0.90 | 0.00 / 0.00 | 1.00 / 0.90 |
-| 19 hexes | 60% | 1.00 / 0.89 | 1.00 / 0.58 | 1.00 / 0.89 |
+| 1 hex | 60% | 1.00 / 1.00 | 0.00 / 0.00 | 1.00 / 1.00 |
+| 7 hexes | 20% | 1.00 / 0.97 | 0.00 / 0.00 | 0.62 / 0.18 |
+| 7 hexes | 35% | 1.00 / 0.98 | 0.00 / 0.00 | 1.00 / 0.98 |
+| 7 hexes | 60% | 1.00 / 0.98 | 0.42 / 0.07 | 1.00 / 0.98 |
+| 19 hexes | 20% | 1.00 / 0.95 | 0.00 / 0.00 | 1.00 / 0.32 |
+| 19 hexes | 35% | 1.00 / 0.95 | 0.00 / 0.00 | 1.00 / 0.96 |
+| 19 hexes | 60% | 1.00 / 0.96 | 0.55 / 0.16 | 1.00 / 0.96 |
 
 ## Agreement on real data
-| | Flagged hex-days | Overlap with the other |
+| | Flagged hex-days | Also flagged by the statistical detector |
 |---|---|---|
-| Statistical | 647 | |
-| ML, top 0.3% | 165 | 20 both (Jaccard 0.03) |
-| ML, top 2% | 871 | 235 both (Jaccard 0.18) |
+| Statistical | 940 | |
+| ML, top 0.3% | 298 | 29 (Jaccard 0.02) |
+| ML, top 2% | 1,511 | 256 (Jaccard 0.12) |
 
-## Honest reading
-- At a similar alert volume (about 650 vs 870 flags) the ML model **matches** the statistical baseline on
-  simulated events; it does **not beat** it. It also needs a much looser threshold to get there: at the
-  strict 0.3% cut it misses almost every moderate event, because an Isolation Forest ranks by rarity and
-  a 20-35% jump is not rare compared with the extreme 100%-bad hexes.
-- The two agree on only 18% of flags (best case). That means most flags are not shared; with no ground
-  truth I cannot say which side is right. Flags found by **both** (235) are the most trustworthy subset.
-- The statistical detector is simpler, has meaningful units (points above normal) and gets 1-hex events;
-  the ML one uses neighbours but gains nothing measurable here. Recommendation: statistical detector
-  as the primary, ML as a second opinion ("confirmed by both").
+## Reading
+- The ML model does **not beat** the statistical detector. At the strict 0.3% cut it misses almost every
+  moderate event, because an Isolation Forest ranks by rarity and a 20-35% jump is not rare next to the
+  hexes where every aircraft is degraded.
+- At the 2% cut it raises about 60% more flags (1,511 against 940) and still misses most single 20% hexes.
+- The two mostly flag different hex-days. Without ground truth I cannot say which side is right. Flags found
+  by both are the safer subset.
+- The statistical detector is simpler and its number means something (points above normal), so it stays the
+  primary. The ML model is kept as a comparison only.
 - Simulated events are idealised (instant, uniform, all aircraft), so these hit rates are an upper bound.
-- Only 8 days of history. Short baselines are the biggest weakness of both approaches; a month or more
-  would help the ML model more than the simple statistic.
+- Only 11 days of history. A longer baseline may change this result, and it has not been tested yet.

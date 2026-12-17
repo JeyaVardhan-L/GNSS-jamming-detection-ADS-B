@@ -22,12 +22,12 @@ from datetime import date, datetime, timedelta, timezone
 from multiprocessing import Pool
 from pathlib import Path
 
-import duckdb
 import h3
 import pyarrow as pa
 import pyarrow.parquet as pq
 import requests
 
+from gnssjam import db
 from gnssjam.config import DATA_DIR, DEGRADED_NACP_BELOW, H3_RESOLUTION, MIN_BAD_SHARE, PROCESSED_DIR, RAW_DIR
 from gnssjam.download import download_day
 from gnssjam.extract import extract_trace
@@ -128,7 +128,7 @@ def _table(rows, schema):
 
 def aggregate(points_path: Path, out_dir: Path, res: int = H3_RESOLUTION) -> int:
     """points -> ac_hex_hour.parquet and hex_hour.parquet. Returns the number of ac_hex_hour rows."""
-    con = duckdb.connect()
+    con = db.connect()
     con.execute(f"create view t as select * from read_parquet('{points_path.as_posix()}') "
                 "where not on_ground and nac_p is not null")
     pts = con.execute("select distinct round(lat/0.02)::int la, round(lon/0.02)::int lo from t").fetchnumpy()

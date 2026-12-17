@@ -33,9 +33,9 @@ Usage:  python -m gnssjam.locate 2025-06-15 54 57 17 25     (day lat_min lat_max
 import sys
 from datetime import date
 
-import duckdb
 import numpy as np
 
+from gnssjam import db
 from gnssjam.config import DEGRADED_NACP_BELOW, PROCESSED_DIR
 
 EPS, PMAX, SOFT_KM = 0.02, 0.95, 15.0
@@ -50,7 +50,7 @@ def load_reports(day, bbox, hours=(0, 24), max_n=15000, seed=0, exclude_faulty=T
     f = (PROCESSED_DIR / f"adsb_{day:%Y-%m-%d}.parquet").as_posix()
     ac = (PROCESSED_DIR / f"aircraft_{day:%Y-%m-%d}.parquet").as_posix()
     flt = f"and icao not in (select icao from read_parquet('{ac}') where verdict = 'faulty')" if exclude_faulty else ""
-    r = duckdb.sql(f"""
+    r = db.connect().execute(f"""
         select lat, lon, coalesce(alt_baro_ft, alt_geom_ft) * 0.3048 as alt_m, (nac_p < {DEGRADED_NACP_BELOW})::int as bad, icao
         from read_parquet('{f}')
         where not on_ground and nac_p is not null and lat between {la0} and {la1} and lon between {lo0} and {lo1}

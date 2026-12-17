@@ -7,12 +7,12 @@ Writes docs/img/sanity_<date>.png and data/sample/sample_<date>.parquet
 import sys
 from datetime import date
 
-import duckdb
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from gnssjam import db
 from gnssjam.config import DEGRADED_NACP_BELOW, DOCS_DIR, PROCESSED_DIR, SAMPLE_DIR
 
 # Rough boxes around regions with well-known GNSS interference (lon/lat degrees).
@@ -25,7 +25,7 @@ SAMPLE_REGIONS = {
 
 def make_plots(day: date) -> None:
     f = PROCESSED_DIR / f"adsb_{day:%Y-%m-%d}.parquet"
-    con = duckdb.connect()
+    con = db.connect()
     con.execute(f"create view t as select * from read_parquet('{f.as_posix()}') where not on_ground")
 
     fig, ax = plt.subplots(2, 2, figsize=(13, 8))
@@ -72,7 +72,7 @@ def make_sample(day: date) -> None:
     cond = " or ".join(f"(lon between {a} and {c} and lat between {b} and {d})" for a, b, c, d in SAMPLE_REGIONS.values())
     out = SAMPLE_DIR / f"sample_{day:%Y-%m-%d}.parquet"
     out.parent.mkdir(parents=True, exist_ok=True)
-    duckdb.sql(
+    db.connect().execute(
         f"copy (select * from read_parquet('{f.as_posix()}') "
         f"where ({cond}) and hour(ts) between 6 and 11 and not on_ground "
         f"order by ts) to '{out.as_posix()}' (format parquet, compression zstd)"

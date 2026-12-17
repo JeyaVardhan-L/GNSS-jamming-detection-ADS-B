@@ -7,6 +7,6 @@
   "h3_resolution": 4,
   "degraded_nacp_below": 8,
   "source": "adsb.lol globe_history (ODbL 1.0), 2025-06-12..2025-06-22, faulty transponders removed",
-  "n_events": 66,
+  "n_events": 56,
   "n_jammer_estimates": 13
 }
