@@ -1,0 +1,36 @@
+{
+ "alerts_each": 940,
+ "shared": 132,
+ "jaccard": 0.076,
+ "both": {
+  "count": 132,
+  "median_pct_degraded": 44.7,
+  "median_points_above_own_normal": 28.3,
+  "median_aircraft": 11,
+  "median_neighbour_pct": 32.3,
+  "share_usually_degraded": 0.629,
+  "share_below_10_pct": 0.0
+ },
+ "statistics_only": {
+  "count": 808,
+  "median_pct_degraded": 16.7,
+  "median_points_above_own_normal": 15.4,
+  "median_aircraft": 8,
+  "median_neighbour_pct": 6.2,
+  "share_usually_degraded": 0.047,
+  "share_below_10_pct": 0.0
+ },
+ "forest_only": {
+  "count": 808,
+  "median_pct_degraded": 45.0,
+  "median_points_above_own_normal": 12.8,
+  "median_aircraft": 14,
+  "median_neighbour_pct": 34.6,
+  "share_usually_degraded": 0.923,
+  "share_below_10_pct": 0.0
+ },
+ "forest_seed_overlap": [
+  0.903,
+  0.903
+ ]
+}

@@ -340,7 +340,7 @@ In both cases the centroid is a few tenths of a degree away from the fit, so the
 ## Chunk 11: Demo dataset
 
 **What it does.** `build_demo.py` turns the heavy pipeline output into four tiny committed files in `data/demo/`
-(about 0.35 MB total) so the app starts instantly and can be hosted free, without the 3 GB downloads:
+(about 0.8 MB total) so the app starts instantly and can be hosted free, without the 3 GB downloads:
 - `hexes.parquet`: yellow/red hexes with at least 5 aircraft, per day (11 days, 12-22 June 2025).
 - `events.parquet`: 66 events of 3+ hexes from the statistical detector; 54 are also flagged by the ML
   model (`confirmed_by_ml`).

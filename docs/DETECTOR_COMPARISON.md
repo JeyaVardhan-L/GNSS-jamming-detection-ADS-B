@@ -33,6 +33,24 @@ A cluster of hexes is raised to a given % degraded. "Hit" = at least one injecte
 | ML, top 0.3% | 298 | 29 (Jaccard 0.02) |
 | ML, top 2% | 1,511 | 256 (Jaccard 0.12) |
 
+## What the forest flags instead
+Both detectors set to raise the same number of alerts (940), from `python -m gnssjam.compare_ml`. They share 132.
+
+| Median of the group | Both (132) | Statistics only (808) | Forest only (808) |
+|---|---|---|---|
+| Degraded aircraft | 45% | 17% | 45% |
+| Points above the hex's own normal | 28 | 15 | 13 |
+| Aircraft in the hex | 11 | 8 | 14 |
+| Neighbouring hexes degraded | 32% | 6% | 35% |
+| Hex is normally degraded (10% or more) | 63% | 5% | 92% |
+
+The forest mostly picks places that are **already bad every day** and have bad neighbours. Those are unusual
+compared with the whole world, which is what an Isolation Forest measures, but they are not new. The question
+this project asks is "what changed here", and 92% of the forest's own alerts are in hexes that were degraded
+before. The statistics pick up smaller, newer rises in normally quiet places, some of which will be chance in
+hexes with only 8 aircraft. The forest is fairly stable between random seeds (overlap about 0.90), so this is
+not bad luck with one model.
+
 ## Reading
 - The ML model does **not beat** the statistical detector. At the strict 0.3% cut it misses almost every
   moderate event, because an Isolation Forest ranks by rarity and a 20-35% jump is not rare next to the

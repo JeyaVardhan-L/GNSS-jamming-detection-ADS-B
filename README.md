@@ -77,6 +77,7 @@ python -m gnssjam.render 2025-06-15                     # maps and region valida
 python -m gnssjam.pipeline                              # hex tables for every parsed day
 python -m gnssjam.detect_stat                           # event list
 python -m gnssjam.benchmark 0.02                        # statistical vs ML
+python -m gnssjam.compare_ml                            # what each one flags
 python -m gnssjam.locate 2025-06-15 53 57 17 25         # lat_min lat_max lon_min lon_max
 python -m gnssjam.build_demo                            # data/demo/
 python -m gnssjam.sensitivity                          # threshold sweeps

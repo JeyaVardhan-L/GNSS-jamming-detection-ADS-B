@@ -1,6 +1,6 @@
 # Deploying the demo app (free)
 
-The app (`app/streamlit_app.py`) only needs the ~0.35 MB of files in `data/demo/` plus four small
+The app (`app/streamlit_app.py`) only needs the ~0.8 MB of files in `data/demo/` plus four small
 packages (`app/requirements.txt`). It does not need the raw data or the `gnssjam` package.
 
 I have NOT deployed it: both hosts need you to sign in with your own account, which I do not do for you.
