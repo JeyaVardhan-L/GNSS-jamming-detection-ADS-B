@@ -33,6 +33,8 @@ TRUSTED_SOURCES = {"adsb_icao", "adsb_other", "adsr_icao", "adsr_other"}  # posi
 MAX_PLAUSIBLE_KT = 1000.0   # faster than this is not a civil aircraft
 SPEED_MISMATCH_KT = 300.0   # implied speed this far from the reported ground speed is inconsistent
 MIN_JUMP_KM = 10.0
+MAX_JUMP_KM = 3000.0        # a jump this long within 5 minutes is two aircraft sharing one address or bad data, not a spoofed position
+PLACEHOLDER_ICAOS = {"123456", "999999", "000000", "111111", "ffffff", "abcdef", "aaaaaa"}  # test or default transponder addresses shared by many aircraft
 MAX_STEP_S = 300            # points further apart than this are not consecutive
 ALT_DIVERGE_FT = 1000.0     # own GNSS-minus-barometric difference vs the neighbours' median
 MIN_PEERS = 5
@@ -77,7 +79,7 @@ def check_jumps(ts, lat, lon, gs_kt=None, source=None) -> Evidence:
     if n < 2:
         return Evidence(False, "too few trusted positions")
     km, dt, kt = implied_speed_kt(ts, lat, lon)
-    ok = (dt > 0) & (dt <= MAX_STEP_S) & (km >= MIN_JUMP_KM)
+    ok = (dt > 0) & (dt <= MAX_STEP_S) & (km >= MIN_JUMP_KM) & (km <= MAX_JUMP_KM)
     too_fast = ok & (kt > MAX_PLAUSIBLE_KT)
     mismatch = np.zeros_like(too_fast)
     if gs_kt is not None:

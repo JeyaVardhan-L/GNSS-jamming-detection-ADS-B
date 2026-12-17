@@ -106,3 +106,10 @@ def test_assess_combines_reasons():
     assert any("confident but wrong" in r for r in bad["reasons"])
     jammed = sp.assess(jumps=sp.Evidence(True, "1 jump(s)"), nac_p=0)
     assert jammed["suspected"] and not jammed["confident_but_wrong"]
+
+
+def test_jump_over_3000_km_is_not_counted():
+    ts, lat, lon = straight()
+    lat = lat.copy()
+    lat[10:] += 40.0  # 4,400 km: two aircraft with one address
+    assert not sp.check_jumps(ts, lat, lon).fired

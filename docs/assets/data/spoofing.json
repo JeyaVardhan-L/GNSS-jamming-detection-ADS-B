@@ -1,0 +1,83 @@
+{
+ "min_flagged": 3,
+ "min_share": 0.1,
+ "suspected_hex_days": 142,
+ "regions": {
+  "Control: contiguous US": {
+   "aircraft_flags": 22723,
+   "suspected_hex_days": 0,
+   "confident_but_wrong_flags": 1006,
+   "days": 11,
+   "jump": 412,
+   "altitude": 22248,
+   "cluster": 75
+  },
+  "Black Sea": {
+   "aircraft_flags": 803,
+   "suspected_hex_days": 0,
+   "confident_but_wrong_flags": 380,
+   "days": 11,
+   "jump": 562,
+   "altitude": 271,
+   "cluster": 0
+  },
+  "Control: Iberia + France": {
+   "aircraft_flags": 600,
+   "suspected_hex_days": 0,
+   "confident_but_wrong_flags": 341,
+   "days": 11,
+   "jump": 152,
+   "altitude": 483,
+   "cluster": 0
+  },
+  "Baltic / Kaliningrad / Gulf of Finland": {
+   "aircraft_flags": 2434,
+   "suspected_hex_days": 84,
+   "confident_but_wrong_flags": 1052,
+   "days": 11,
+   "jump": 2046,
+   "altitude": 400,
+   "cluster": 11
+  },
+  "Eastern Mediterranean / Levant": {
+   "aircraft_flags": 3221,
+   "suspected_hex_days": 39,
+   "confident_but_wrong_flags": 2038,
+   "days": 11,
+   "jump": 1925,
+   "altitude": 557,
+   "cluster": 856
+  },
+  "Persian Gulf / Iraq / Iran": {
+   "aircraft_flags": 1020,
+   "suspected_hex_days": 9,
+   "confident_but_wrong_flags": 449,
+   "days": 11,
+   "jump": 768,
+   "altitude": 227,
+   "cluster": 60
+  },
+  "Strait of Hormuz": {
+   "aircraft_flags": 1013,
+   "suspected_hex_days": 9,
+   "confident_but_wrong_flags": 448,
+   "days": 11,
+   "jump": 761,
+   "altitude": 227,
+   "cluster": 60
+  }
+ },
+ "days": [
+  "2025-06-12",
+  "2025-06-13",
+  "2025-06-14",
+  "2025-06-15",
+  "2025-06-16",
+  "2025-06-17",
+  "2025-06-18",
+  "2025-06-19",
+  "2025-06-20",
+  "2025-06-21",
+  "2025-06-22"
+ ]
+}
