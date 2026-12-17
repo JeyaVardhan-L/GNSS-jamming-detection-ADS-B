@@ -99,7 +99,7 @@ are recalculated when those sessions start.
 | 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [x] |
 | 8 | 1 | 2026-12-17 07:13 | Field guide chapters 03-05, browser check at 1440px and 400px, phase 1 report | `docs/*.html`, `docs/assets/` | Chapters 03-05 | 2 | [x] |
 | 9 | 2 | 2026-12-17 09:00 | Labelled incidents with verified sources, quiet control regions | `data/labels/`, `labels.py`, tests | Where each label comes from and how far to trust it | 2-3 | [x] |
-| 10 | 2 | 2026-12-17 10:08 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [ ] |
+| 10 | 2 | 2026-12-17 10:08 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [x] |
 | 11 | 2 | 2026-12-17 11:14 | Spoofing layer on real data, check against documented reports | pipeline, app, `docs/` | What was and was not found | 2 | [ ] |
 | 12 | 2 | 2026-12-17 12:10 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [ ] |
 | 13 | 2 | 2026-12-17 13:20 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [ ] |
