@@ -35,9 +35,25 @@
   <span class="fig-label">FIG_004</span>
   <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
   <figcaption><b>Line of sight</b>Change the altitude and add receivers. Only the solid parts of the dashed line produce any data.</figcaption>
-</figure><div class="prose measure">
+</figure><figure class="fig" data-fig="daymap">
+  <span class="fig-label">FIG_005</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Real coverage</b>The same map as chapter 00. Look at the hatched space: oceans, Central Asia, most of Africa. Try North India.</figcaption>
+</figure>
+<div class="prose measure">
 <p>For scale: on <span data-n="day">15 June 2025</span> the archive gave <span data-n="rows_day">10.8 million</span> one-minute reports from <span data-n="aircraft_day">59,644</span> aircraft. They touched <span data-n="hexes_seen">25,915</span> of the <span data-n="hexes_world">288,122</span> hexagons covering the Earth at this project's grid size, about <span data-n="seen_share">9%</span>.</p>
-</div><div class="qa measure">
+</div><div class="prose measure"><h3>Carrying the quality values forward</h3>
+<p>Aircraft send NIC and NACp only in some messages. The parser remembers the latest values and attaches them to every position after that, as this excerpt of <a class="srclink" href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B/blob/main/src/gnssjam/parse.py">parse.py</a> shows. A new details block replaces the old one completely, so a missing key means unknown rather than stale.</p></div>
+<div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/parse.py</span><span>copied from the repository by scripts/guide_data.py</span></div>
+<pre data-code="src/gnssjam/parse.py|nic = nac_p = nic_baro|8"><code>    nic = nac_p = nic_baro = sil = ver = None  # carried-forward integrity state
+    for p in d["trace"]:
+        det = p[8]
+        if isinstance(det, dict):  # new details: replace (missing key = unknown)
+            nic, nac_p = _code(det.get("nic")), _code(det.get("nac_p"))
+            nic_baro, sil, ver = _code(det.get("nic_baro")), _code(det.get("sil")), det.get("version")
+        ts = int(t0 + p[0])
+        bucket = ts // step_s</code></pre></div>
+<div class="qa measure">
   <div class="row"><span class="lab">IN:</span><span class="q">Why can't you say a region is free of jamming just because the map shows nothing there?</span></div>
   <div class="row"><span class="lab">OUT:</span><div class="a"><p>The map only shows what volunteer receivers heard. If there is no receiver in range, or no aircraft flying, there is no measurement. I draw that as a separate no coverage state so it is never read as clean.</p></div></div>
 </div>

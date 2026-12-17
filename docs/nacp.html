@@ -26,7 +26,7 @@
 <p><strong>NACp</strong>, the navigation accuracy category for position, is a number from 0 to 11. It states a radius that the true position lies within, with 95% probability. Higher is better.</p>
 <p><strong>NIC</strong>, the navigation integrity category, also 0 to 11, states a containment radius that holds with a much higher probability. Integrity is about how far wrong the position could be without any alarm.</p>
 </div><figure class="fig" data-fig="nacp">
-  <span class="fig-label">FIG_005</span>
+  <span class="fig-label">FIG_006</span>
   <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
   <figcaption><b>NACp values</b>Tap a row, or move with Tab and press Enter. The last column is the real share of airborne reports on one day.</figcaption>
 </figure><div class="prose measure">
@@ -35,7 +35,20 @@
 <h3>What NACp cannot say</h3>
 <p>It is a single number about the final position. It does not say which satellite system was disturbed, and since the systems share nearby frequencies a jammer usually hits more than one. It also cannot separate jamming from a broken receiver on one aircraft, which is why neighbours are compared. And a spoofed receiver can report a high NACp while being entirely wrong.</p>
 <p>The code that reads these values is in <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B/blob/main/src/gnssjam/parse.py">parse.py</a>, and the threshold lives in <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B/blob/main/src/gnssjam/config.py">config.py</a>.</p>
-</div><div class="qa measure">
+</div><div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/config.py</span><span>the thresholds, copied from the repository</span></div>
+<pre data-code="src/gnssjam/config.py|# An aircraft report counts|12"><code># An aircraft report counts as "degraded" when NACp is below this value.
+# gpsjam-style: NACp &lt; 8 means worse than ~0.05 NM (93 m) accuracy.
+# Revisited in Phase 2 when the baseline is built.
+DEGRADED_NACP_BELOW = 8
+
+# --- Hex baseline (Phase 2) ---
+H3_RESOLUTION = 4          # res 4 hexagons are ~22 km edge, ~1,800 km2 (gpsjam uses a similar size)
+MIN_AIRCRAFT_PER_HEX = 5   # hexes with fewer aircraft are too noisy to colour (our choice)
+# An aircraft counts as "degraded" in a hex if at least this share of its reports there
+# had NACp &lt; DEGRADED_NACP_BELOW. Requiring a share (not a single report) ignores one-off glitches.
+MIN_BAD_SHARE = 0.5
+# gpsjam-style colour classes by % degraded aircraft: &lt;=2 green, 2-10 yellow, &gt;10 red</code></pre></div>
+<div class="qa measure">
   <div class="row"><span class="lab">IN:</span><span class="q">Can NACp tell you whether GPS or Galileo is being jammed?</span></div>
   <div class="row"><span class="lab">OUT:</span><div class="a"><p>No. The aircraft fuses whatever its receiver uses and reports one accuracy figure. I describe the result as interference in the GNSS band.</p></div></div>
 </div>

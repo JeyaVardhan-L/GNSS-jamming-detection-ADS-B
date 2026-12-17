@@ -2,6 +2,38 @@
 
 <!-- Phase reports and "what I need to do" go here, newest first. -->
 
+## Phase 1 done (17 December 2026)
+
+**Built.** CI (ruff and pytest, Python 3.14), exact version pins, MIT licence, coverage states on every map and in
+the app (A8), `scripts/backfill.py` with resume, a free-disk guard and `data/backfill_log.csv` (A2), regional
+coverage check, threshold sensitivity (A4), Isolation Forest comparison (A7), and the field guide base:
+`style.css`, `site.js`, `figures.js`, cover and chapters 00 to 05 with 7 interactive figures.
+
+**Key results so far.** All on 11 days (12-22 June 2025), no labels yet, so no recall or false alarm numbers.
+- Amritsar and Jammu have no ADS-B coverage at all (0 reports within 200 km on two days). Delhi is partly
+  covered. The India case study can only say something about Delhi (`docs/INDIA_COVERAGE.md`).
+- Sensitivity: the NACp cutoff and the minimum aircraft count change the results a lot, the z cutoff changes
+  how many alerts there are, the baseline length hardly matters (`docs/SENSITIVITY.md`).
+- The Isolation Forest flags places that are degraded every day (92% of its alerts), the statistical detector
+  flags new rises. They share 132 of 940 alerts (`docs/DETECTOR_COMPARISON.md`).
+- Backfill cost: about 3.4 GB download, 6 to 11 minutes and 21 to 24 MB kept per day.
+
+**Surprises.**
+- DuckDB grouped timestamps in the PC's time zone (IST), splitting every day in two. Fixed with
+  `gnssjam.db.connect()` (UTC) and a regression test. All results and the docs were regenerated, so some
+  published figures changed (for example 66 events became 56, 1,426 red hexes became 896).
+- With a deliberately wrong model the localisation's 95% region held the truth 6 times in 10, not 10 in 10.
+- Pacing slip: chapters 03 to 05 were written in chunk 7's commit instead of chunk 8. Chunk 8 added the real
+  coverage figure, code excerpts copied from the repository and the browser checks.
+- No code check was run on the Streamlit app after the last change to its hatch layer beyond ruff and pytest.
+
+**Read in the guide.** Chapters 00 to 05 (`python -m http.server -d docs 8000`). Then `docs/SENSITIVITY.md` and
+`docs/DETECTOR_COMPARISON.md`.
+
+**Start phase 2 with this sentence:** `Start phase 2.`
+Phase 2 should be started in this same session, because `.prompts/gnss-upgrade.md` is stored in this session's
+folder (it is not in git). If you start a fresh session, paste the original upgrade message again first.
+
 ## Run the backfill (from your own PowerShell window)
 
 It downloads about 3.4 GB per day and takes 6 to 11 minutes per day on this connection. The full list in
@@ -65,7 +97,7 @@ are recalculated when those sessions start.
 | 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [x] |
 | 6 | 1 | 2026-12-17 05:38 | Isolation Forest as a comparison: overlap and what the forest flags instead | `compare_ml.py`, `docs/DETECTOR_COMPARISON.md` | Why the simple detector held up | 1 | [x] |
 | 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [x] |
-| 8 | 1 | 2026-12-17 07:13 | Field guide chapters 03-05, browser check at 1440px and 400px, phase 1 report | `docs/*.html`, `docs/assets/` | Chapters 03-05 | 2 | [ ] |
+| 8 | 1 | 2026-12-17 07:13 | Field guide chapters 03-05, browser check at 1440px and 400px, phase 1 report | `docs/*.html`, `docs/assets/` | Chapters 03-05 | 2 | [x] |
 | 9 | 2 | 2026-12-18 10:05 | Labelled incidents with verified sources, quiet control regions | `data/labels/`, `labels.py`, tests | Where each label comes from and how far to trust it | 2-3 | [ ] |
 | 10 | 2 | 2026-12-18 11:14 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [ ] |
 | 11 | 2 | 2026-12-18 12:21 | Spoofing layer on real data, check against documented reports | pipeline, app, `docs/` | What was and was not found | 2 | [ ] |

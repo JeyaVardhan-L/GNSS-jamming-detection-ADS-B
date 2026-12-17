@@ -9,6 +9,7 @@ hand-typed result, and they read correctly without JavaScript.
 """
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -23,11 +24,20 @@ DATA = DOCS / "assets" / "data"
 PROCESSED = ROOT / "data" / "processed"
 DAY = "2025-06-15"
 SPAN = re.compile(r'(<span data-n="([a-z0-9_]+)">)(.*?)(</span>)', re.S)
+CODE = re.compile(r'(<pre data-code="([^"|]+)\|([^"|]+)\|(\d+)"><code>)(.*?)(</code></pre>)', re.S)
 
 
-def fill(html: str, numbers: dict) -> str:
-    """Put numbers[key] inside every <span data-n="key">. Unknown keys are an error."""
-    return SPAN.sub(lambda m: m[1] + str(numbers[m[2]]) + m[4], html)
+def excerpt(path: str, anchor: str, n: int) -> str:
+    """n lines of a repository file, starting at the first line that contains anchor, HTML-escaped."""
+    lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+    start = next(i for i, line in enumerate(lines) if anchor in line)
+    return html.escape("\n".join(lines[start:start + n]), quote=False)
+
+
+def fill(page: str, numbers: dict) -> str:
+    """Put numbers[key] inside every <span data-n="key"> and real code inside every <pre data-code>."""
+    page = SPAN.sub(lambda m: m[1] + str(numbers[m[2]]) + m[4], page)
+    return CODE.sub(lambda m: m[1] + excerpt(m[2], m[3], int(m[4])) + m[6], page)
 
 
 def pretty_date(iso: str) -> str:
