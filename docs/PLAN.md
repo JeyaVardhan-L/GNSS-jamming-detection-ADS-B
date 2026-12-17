@@ -101,7 +101,7 @@ are recalculated when those sessions start.
 | 9 | 2 | 2026-12-17 09:00 | Labelled incidents with verified sources, quiet control regions | `data/labels/`, `labels.py`, tests | Where each label comes from and how far to trust it | 2-3 | [x] |
 | 10 | 2 | 2026-12-17 10:08 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [x] |
 | 11 | 2 | 2026-12-17 11:14 | Spoofing layer on real data, check against documented reports | pipeline, app, `docs/` | What was and was not found | 2 | [x] |
-| 12 | 2 | 2026-12-17 12:10 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [ ] |
+| 12 | 2 | 2026-12-17 12:10 | Read the Stanford/EUROCONTROL work; transition-point least-squares fit | `locate_nls.py`, tests | Radio horizon and transition points | 2 | [x] |
 | 13 | 2 | 2026-12-17 13:20 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [ ] |
 | 14 | 2 | 2026-12-17 14:30 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [ ] |
 | 15 | 2 | 2026-12-17 15:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [ ] |
@@ -135,6 +135,7 @@ are recalculated when those sessions start.
 - **Phase 2 schedule (17 Dec 2026).** Phase 2 started on 17 December, not 18 December as first planned, so chunks 9 to 15 were moved to 09:00-15:40 that day, with the same 21-minute minimum gap.
 - **Labels (A1).** Only four dated and located labels exist inside the 12-22 June 2025 window, all for the Gulf and Hormuz, and they cite maps built from the same ADS-B source, so they are not independent. All other labels are aggregates. The 465 figure for Amritsar and Jammu could not be verified from a primary text and is low confidence. Details in `docs/LABELS.md`.
 - **Spoofing (A5).** Altitude check is reported but left out of the suspected flag because it fired for 22,000 aircraft-hours in the US control. The spoofing map layer is built in chunk 14 from `spoofing.json` and the spoof_*.parquet files. Results in `docs/SPOOFING.md`.
+- **Localisation sources (A6).** The Schaefer (ION GNSS+ 2023) paper was read in full. The Stanford NAVIGATION 2025 NLLS paper was read only through its section 2.3.2, so its results are not described. No EUROCONTROL document was opened. Details in `docs/LOCALISATION_LITERATURE.md`. The transition-point method follows Schaefer, and the Stanford power-model NLLS is not re-implemented.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.
