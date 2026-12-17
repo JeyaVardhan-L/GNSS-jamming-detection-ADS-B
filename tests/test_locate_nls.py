@@ -43,3 +43,29 @@ def test_weak_jammer_needs_fitted_scale():
 
 def test_too_few_points():
     assert L.fit_nls([54.0, 55.0], [20.0, 21.0], [10000, 10000]) is None
+
+
+def test_drop_blips_removes_single_report_glitches_only():
+    icao = np.array([1, 1, 2, 2])
+    ts = np.array([0.0, 60.0, 0.0, 3000.0])
+    kind = np.array(["lost", "recovered", "lost", "recovered"])
+    keep = L.drop_blips(icao, ts, kind)
+    assert keep.tolist() == [False, False, True, True]  # aircraft 2 stayed degraded for 50 minutes
+
+
+def test_bootstrap_region_contains_the_truth_and_is_small():
+    sim = L.simulate([(54.5, 20.5, 1.0)], seed=5)["trans"]
+    k = L.drop_blips(sim["icao"], sim["ts"], sim["kind"])
+    b = L.bootstrap_region(sim["lat"][k], sim["lon"][k], sim["alt_m"][k], n_boot=30)
+    assert L.haversine_km(b["lat"], b["lon"], 54.5, 20.5) < 30
+    assert 0 < b["radius_km"] < 80
+
+
+def test_multi_finds_at_least_the_dominant_jammer():
+    j = [(54.5, 18.0, 1.0), (54.5, 23.0, 1.0)]
+    sim = L.simulate(j, seed=7, n_aircraft=90)["trans"]
+    k = L.drop_blips(sim["icao"], sim["ts"], sim["kind"])
+    found = L.fit_multi(sim["lat"][k], sim["lon"][k], sim["alt_m"][k])
+    assert found
+    best = min(float(L.haversine_km(f["lat"], f["lon"], a, b)) for f in found for a, b, _ in j)
+    assert best < 120

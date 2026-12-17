@@ -1,0 +1,77 @@
+{
+ "trials": 12,
+ "single_strong": {
+  "nls_fixed_scale": {
+   "n": 12,
+   "median_km": 5.9,
+   "p90_km": 10.7
+  },
+  "nls_fitted_scale": {
+   "n": 12,
+   "median_km": 6.2,
+   "p90_km": 9.8
+  },
+  "old_likelihood": {
+   "n": 12,
+   "median_km": 45.5,
+   "p90_km": 59.2
+  }
+ },
+ "single_weak": {
+  "nls_fixed_scale": {
+   "n": 12,
+   "median_km": 313.2,
+   "p90_km": 370.4
+  },
+  "nls_fitted_scale": {
+   "n": 12,
+   "median_km": 7.9,
+   "p90_km": 11.8
+  },
+  "old_likelihood": {
+   "n": 12,
+   "median_km": 8.8,
+   "p90_km": 12.9
+  }
+ },
+ "two_jammers": {
+  "nls_single_fit": {
+   "n": 12,
+   "median_km": 125.8,
+   "p90_km": 176.2
+  },
+  "nls_multi_fit": {
+   "n": 12,
+   "median_km": 78.2,
+   "p90_km": 95.1
+  },
+  "old_likelihood": {
+   "n": 12,
+   "median_km": 167.2,
+   "p90_km": 179.6
+  },
+  "jammers_found": {
+   "2": 1,
+   "3": 9,
+   "4": 2
+  }
+ },
+ "moving_150km": {
+  "nls": {
+   "n": 12,
+   "median_km": 13.0,
+   "p90_km": 19.0
+  },
+  "old_likelihood": {
+   "n": 12,
+   "median_km": 29.9,
+   "p90_km": 38.1
+  }
+ },
+ "calibration_90": {
+  "trials": 24,
+  "truth_inside": 22,
+  "fraction": 0.92,
+  "median_radius_km": 9.9
+ }
+}
