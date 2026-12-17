@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NACp, NIC and integrity · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">05 · NACp, NIC and integrity</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 05</span>
+  <h2>NACp, NIC and integrity</h2>
+  <p class="lede">Every aircraft states how good it thinks its position is. That statement is the signal we read.</p>
+</header>
+<div class="prose measure">
+<p><strong>NACp</strong>, the navigation accuracy category for position, is a number from 0 to 11. It states a radius that the true position lies within, with 95% probability. Higher is better.</p>
+<p><strong>NIC</strong>, the navigation integrity category, also 0 to 11, states a containment radius that holds with a much higher probability. Integrity is about how far wrong the position could be without any alarm.</p>
+</div><figure class="fig" data-fig="nacp">
+  <span class="fig-label">FIG_005</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>NACp values</b>Tap a row, or move with Tab and press Enter. The last column is the real share of airborne reports on one day.</figcaption>
+</figure><div class="prose measure">
+<p>This project calls a report <em>degraded</em> when NACp is below 8. An aircraft counts as degraded in a hexagon when at least half of its reports there are degraded. On <span data-n="day">15 June 2025</span>, <span data-n="nacp_degraded_share">2.0%</span> of airborne reports with a NACp value were below that cut.</p>
+<p>The cut matters. NACp 8 is a normal, healthy value. Moving the cut up by one takes the number of red hexagon-days over <span data-n="n_days">11</span> days from <span data-n="sens_red8">10,282</span> to <span data-n="sens_red9">120,228</span>.</p>
+<h3>What NACp cannot say</h3>
+<p>It is a single number about the final position. It does not say which satellite system was disturbed, and since the systems share nearby frequencies a jammer usually hits more than one. It also cannot separate jamming from a broken receiver on one aircraft, which is why neighbours are compared. And a spoofed receiver can report a high NACp while being entirely wrong.</p>
+<p>The code that reads these values is in <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B/blob/main/src/gnssjam/parse.py">parse.py</a>, and the threshold lives in <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B/blob/main/src/gnssjam/config.py">config.py</a>.</p>
+</div><div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Can NACp tell you whether GPS or Galileo is being jammed?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>No. The aircraft fuses whatever its receiver uses and reports one accuracy figure. I describe the result as interference in the GNSS band.</p></div></div>
+</div>
+<nav class="pager measure"><a href="adsb.html">&larr; 04 · ADS-B</a><a href="index.html">Contents &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

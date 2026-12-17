@@ -1,0 +1,58 @@
+{
+ "numbers": {
+  "day": "15 June 2025",
+  "window_start": "12 June 2025",
+  "window_end": "22 June 2025",
+  "n_days": 11,
+  "rows_day": "10.8 million",
+  "aircraft_day": "59,644",
+  "hexes_seen": "25,915",
+  "hexes_world": "288,122",
+  "seen_share": "9%",
+  "judged": "20,784",
+  "red": "896",
+  "red_before": "1,101",
+  "red_drop": "19%",
+  "faulty": "773",
+  "events": 56,
+  "events_ml": 34,
+  "big_start": "16 June 2025",
+  "big_end": "21 June 2025",
+  "big_hexes": 17,
+  "big_peak": "44%",
+  "big_aircraft": "6,444",
+  "ml_shared": 132,
+  "ml_alerts": 940,
+  "sens_red8": "10,282",
+  "sens_red9": "120,228",
+  "nacp_degraded_share": "2.0%",
+  "india_north_nocov": "100%",
+  "delhi_judged": "64%",
+  "red_baltic": "56%",
+  "red_black": "55%",
+  "red_us": "0.7%",
+  "red_iberia": "0.2%"
+ },
+ "thresholds": {
+  "nacp_below": 8,
+  "bad_share": 0.5,
+  "min_aircraft": 5
+ },
+ "nacp": {
+  "date": "15 June 2025",
+  "share_pct": {
+   "0": 1.355,
+   "1": 0.012,
+   "2": 0.001,
+   "3": 0.039,
+   "4": 0.011,
+   "5": 0.008,
+   "6": 0.163,
+   "7": 0.427,
+   "8": 9.144,
+   "9": 36.219,
+   "10": 47.227,
+   "11": 5.395
+  }
+ }
+}

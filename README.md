@@ -50,7 +50,7 @@ flowchart LR
 | Demo | `build_demo.py`, `app/` | Precomputes small files and serves them |
 
 ## Results (adsb.lol data, 12-22 June 2025)
-- **Baseline map, 15 June.** The Baltic / Kaliningrad / Gulf of Finland area is 58% red hexes and the Black Sea 59%, against 0.9% for the contiguous US and 0.3% for Iberia + France (hexes with at least 5 aircraft). ![Regions](docs/img/baseline_regions_2025-06-15.png)
+- **Baseline map, 15 June.** The Baltic / Kaliningrad / Gulf of Finland area is 58% red hexes and the Black Sea 59%, against 0.9% for the contiguous US and 0.3% for Iberia + France (hexes with at least 5 aircraft, before noise filtering). ![Regions](docs/img/baseline_regions_2025-06-15.png)
 - **Noise filter.** On 15 June 773 of 55,482 aircraft were labelled faulty transponders. Removing them cut red hexes worldwide by 19% but in the Baltic by only 4%, so it removes mostly noise and keeps real hotspots.
 - **Event detection.** 56 candidate events of 3 or more hexes over 11 days; 34 were also flagged by the Isolation Forest. The largest is 16-21 June over the Strait of Hormuz / southern Persian Gulf (17 hexes, 6,444 aircraft, peak 44% degraded).
 - **ML vs statistics: the ML model did not win.** It needs a looser threshold to match the statistical detector on simulated events, and even then they share only 256 flagged hex-days (ML 1,511, statistical 940). Details in [docs/DETECTOR_COMPARISON.md](docs/DETECTOR_COMPARISON.md).
@@ -91,6 +91,10 @@ Raw and processed data stay out of git (`data/raw`, `data/processed`); small sam
 day and deletes each 3.4 GB download. It resumes where it stopped and refuses to start a day with under 15 GB free.
 Details and the PowerShell commands: [docs/PLAN.md](docs/PLAN.md). Coverage check for India:
 [docs/INDIA_COVERAGE.md](docs/INDIA_COVERAGE.md).
+
+## Field guide
+A step-by-step guide with interactive figures lives in `docs/` (chapters 00-05 so far). Preview it with
+`python -m http.server -d docs 8000`. Its numbers come from `python scripts/guide_data.py`.
 
 ## Learn more
 - [docs/LEARNING.md](docs/LEARNING.md): GNSS and ADS-B concepts, one section per build step, with review questions

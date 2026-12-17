@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jamming and spoofing · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">03 · Jamming and spoofing</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 03</span>
+  <h2>Jamming and spoofing</h2>
+  <p class="lede">Jamming makes a receiver unsure. Spoofing makes it confidently wrong.</p>
+</header>
+<div class="prose measure">
+<p><strong>Jamming</strong> is noise. The receiver loses satellites, its stated accuracy collapses, and it may stop giving a position. It is crude and common, and it affects everything that listens on that frequency in line of sight.</p>
+<p><strong>Spoofing</strong> is a forgery. Someone transmits signals that look like satellites but carry false timing, so the receiver computes a position that the attacker chose. The position can jump somewhere else entirely, or drift away slowly. The receiver may see nothing wrong.</p>
+</div><figure class="fig" data-fig="threetracks">
+  <span class="fig-label">FIG_003</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Three conditions</b>Switch between them and compare where the aircraft really flew with what it reported.</figcaption>
+</figure><div class="prose measure">
+<p>This project's first detector reads the accuracy value, so it sees jamming well. Spoofing needs different checks: speeds no aircraft can fly, satellite altitude disagreeing with the air pressure altitude, and many aircraft reporting the same place. Those are built in a later phase; <strong>the current results contain no spoofing detection</strong>.</p>
+</div><div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Why is spoofing the more dangerous of the two?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>Jamming announces itself: the equipment reports that it has lost accuracy and crews switch to other means. Spoofing can produce a wrong position that the equipment believes, so nothing warns the user until something else disagrees with it.</p></div></div>
+</div>
+<nav class="pager measure"><a href="signals.html">&larr; 02 · Why the signals are weak</a><a href="adsb.html">04 · ADS-B &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

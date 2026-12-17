@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What GNSS is · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">01 · What GNSS is</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 01</span>
+  <h2>What GNSS is</h2>
+  <p class="lede">A handful of satellites that do one thing: tell you the time very precisely.</p>
+</header>
+<div class="prose measure">
+<p><strong>GNSS</strong> stands for global navigation satellite system. It is the general name; GPS is one of them.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>System</th><th>Run by</th><th>Orbit height, about</th></tr></thead>
+<tbody>
+<tr><td>GPS</td><td>United States</td><td>20,200 km</td></tr>
+<tr><td>GLONASS</td><td>Russia</td><td>19,100 km</td></tr>
+<tr><td>Galileo</td><td>European Union</td><td>23,200 km</td></tr>
+<tr><td>BeiDou</td><td>China</td><td>21,500 km, plus some at 35,800 km</td></tr>
+<tr><td>NavIC</td><td>India, regional</td><td>35,800 km</td></tr>
+</tbody></table></div>
+<p>Each satellite carries atomic clocks and keeps broadcasting two things: where it is, and what time it sent the message. Your receiver notes when the message arrived. The difference is the travel time, and travel time multiplied by the speed of light is a distance.</p>
+<p>One distance puts you somewhere on a sphere around that satellite. Several spheres cross at one point. Finding that point is <em>trilateration</em>.</p>
+<h3>The clock problem</h3>
+<p>Light covers about 30 cm in a billionth of a second. Your phone's clock is nowhere near that good, so every measured distance is wrong by the same unknown amount. These are called <em>pseudoranges</em>. The receiver treats the clock error as one more unknown. In the real world that makes four unknowns (three for position, one for time), so it needs four satellites.</p>
+</div><figure class="fig" data-fig="trilateration">
+  <span class="fig-label">FIG_001</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Trilateration</b>Drag the satellites and yourself, or focus one and use the arrow keys. Add clock error and watch the circles stop meeting. Then solve for the clock.</figcaption>
+</figure><div class="prose measure">
+<p>Drag the three satellites close together and add some error. The fix gets worse, because circles that cross at a shallow angle do not pin a point down. Receivers call this <em>dilution of precision</em>.</p>
+</div><div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Why does a receiver need four satellites and not three?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>There are three unknowns for position and one for the receiver's own clock error. Each satellite gives one equation, so four are needed. With a perfect clock three would do.</p></div></div>
+</div>
+<nav class="pager measure"><a href="start.html">&larr; 00 · Start here</a><a href="signals.html">02 · Why the signals are weak &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

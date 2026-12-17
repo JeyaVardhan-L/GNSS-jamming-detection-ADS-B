@@ -64,7 +64,7 @@ are recalculated when those sessions start.
 | 4 | 1 | 2026-12-17 03:47 | Run backfill on 2 days, record size and time, India coverage, background command | `scripts/`, `docs/PLAN.md`, `docs/INDIA_COVERAGE.md` | How the sampling plan follows from the measurements | 1-2 | [x] |
 | 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [x] |
 | 6 | 1 | 2026-12-17 05:38 | Isolation Forest as a comparison: overlap and what the forest flags instead | `compare_ml.py`, `docs/DETECTOR_COMPARISON.md` | Why the simple detector held up | 1 | [x] |
-| 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [ ] |
+| 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [x] |
 | 8 | 1 | 2026-12-17 07:13 | Field guide chapters 03-05, browser check at 1440px and 400px, phase 1 report | `docs/*.html`, `docs/assets/` | Chapters 03-05 | 2 | [ ] |
 | 9 | 2 | 2026-12-18 10:05 | Labelled incidents with verified sources, quiet control regions | `data/labels/`, `labels.py`, tests | Where each label comes from and how far to trust it | 2-3 | [ ] |
 | 10 | 2 | 2026-12-18 11:14 | Spoofing checks on synthetic tracks | `spoofing.py`, tests | Each check and its failure cases | 2 | [ ] |

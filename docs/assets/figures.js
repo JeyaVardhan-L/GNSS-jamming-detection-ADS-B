@@ -1,0 +1,371 @@
+// Every interactive figure. A page places <figure class="fig" data-fig="name">; the loader at the bottom builds it.
+(function () {
+  'use strict';
+  var figures = {};
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- helpers ----------
+  function setup(node, attrs, kids) {
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k.slice(0, 2) === 'on') node.addEventListener(k.slice(2), attrs[k]);
+      else if (k === 'text') node.textContent = attrs[k];
+      else if (k === 'html') node.innerHTML = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return node;
+  }
+  function el(tag, attrs, kids) { return setup(document.createElement(tag), attrs, kids); }
+  function sv(tag, attrs, kids) { return setup(document.createElementNS('http://www.w3.org/2000/svg', tag), attrs, kids); }
+  function btn(label, onclick, pressed) {
+    var a = { type: 'button', class: 'btn', text: label, onclick: onclick };
+    if (pressed !== undefined) a['aria-pressed'] = String(pressed);
+    return el('button', a);
+  }
+  // a row of toggle buttons; calls pick(value) and keeps aria-pressed right
+  function segmented(options, initial, pick) {
+    var buttons = options.map(function (o) {
+      return btn(o[1], function () {
+        buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(options[i][0] === o[0])); });
+        pick(o[0]);
+      }, o[0] === initial);
+    });
+    return el('div', { class: 'controls' }, buttons);
+  }
+  function slider(label, min, max, step, value, format, onchange) {
+    var out = el('output', { text: format(value) });
+    var input = el('input', { type: 'range', min: min, max: max, step: step, value: value, 'aria-label': label });
+    input.addEventListener('input', function () { out.textContent = format(+input.value); onchange(+input.value); });
+    return el('label', { class: 'slider' }, [el('span', { text: label }), input, out]);
+  }
+  function stepper(count, show) {
+    var i = 0, label = el('span', { class: 'stepper-count' });
+    var prev = btn('← Prev', function () { go(i - 1); }), next = btn('Next →', function () { go(i + 1); });
+    function go(n) {
+      i = Math.max(0, Math.min(count - 1, n));
+      label.textContent = (i + 1) + ' / ' + count;
+      prev.disabled = i === 0; next.disabled = i === count - 1;
+      show(i);
+    }
+    return { node: el('div', { class: 'controls' }, [prev, label, next]), go: go };
+  }
+  // ease-out tween between two numbers; jumps straight to the end with reduced motion
+  function tween(from, to, set, ms) {
+    if (REDUCED || from === to) { set(to); return; }
+    var t0 = performance.now();
+    function frame(t) {
+      var k = Math.max(0, Math.min(1, (t - t0) / (ms || 450))), e = 1 - Math.pow(1 - k, 3);
+      set(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  function readout(tag) {
+    var body = el('div');
+    return { node: el('div', { class: 'readout', 'aria-live': 'polite' }, [el('span', { class: 'tag', text: tag }), body]), body: body };
+  }
+  function json(path) {
+    return fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status + ' ' + path); return r.json(); });
+  }
+  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  // mouse or touch position in an SVG's viewBox coordinates
+  function toView(svg, e) {
+    var p = svg.createSVGPoint();
+    p.x = e.clientX; p.y = e.clientY;
+    return p.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  // drag an SVG group with pointer or arrow keys; pos is updated in place, then moved() redraws
+  function draggable(svg, node, pos, moved) {
+    var box = svg.viewBox.baseVal;
+    function set(x, y) {
+      pos.x = Math.max(10, Math.min(box.width - 10, x));
+      pos.y = Math.max(10, Math.min(box.height - 10, y));
+      moved();
+    }
+    node.setAttribute('tabindex', '0');
+    node.classList.add('drag');
+    node.style.touchAction = 'none';
+    node.addEventListener('pointerdown', function (e) { node.setPointerCapture(e.pointerId); e.preventDefault(); });
+    node.addEventListener('pointermove', function (e) {
+      if (node.hasPointerCapture(e.pointerId)) { var p = toView(svg, e); set(p.x, p.y); }
+    });
+    node.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key];
+      if (d) { e.preventDefault(); set(pos.x + d[0], pos.y + d[1]); }
+    });
+  }
+
+  // ---------- map of one day (chapter 00) ----------
+  var VIEWS = [['world', 'World', [-180, -60, 180, 75]], ['baltic', 'Baltic', [13, 52, 33, 62]], ['emed', 'East Med', [27, 30, 42, 38]],
+    ['black', 'Black Sea', [27, 40, 42, 47]], ['hormuz', 'Hormuz', [50, 22, 60, 29]], ['india', 'North India', [68, 23, 83, 36]]];
+  var STATE_VARS = ['--st-few', '--st-clean', '--st-deg', '--st-high'];
+  var STATE_NAMES = ['too few aircraft', 'clean', 'degraded 2-10%', 'degraded over 10%'];
+  figures.daymap = function (body) {
+    return json('assets/data/map.json').then(function (data) {
+      var W = 1000, H = 440, view = VIEWS[0], out = readout('Hexagon');
+      var cv = el('canvas', { width: W * 2, height: H * 2, role: 'img', 'aria-label': 'Map of hexagons by state' });
+      var ctx = cv.getContext('2d');
+      function frame() {
+        var b = view[2], s = Math.min(W / (b[2] - b[0]), H / (b[3] - b[1]));
+        return { s: s, x0: (W - s * (b[2] - b[0])) / 2 - s * b[0], y0: (H - s * (b[3] - b[1])) / 2 + s * b[3] };
+      }
+      function draw() {
+        var f = frame(), r = Math.max(1.1, 0.24 * f.s);
+        ctx.setTransform(2, 0, 0, 2, 0, 0);
+        ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = css('--rule'); ctx.lineWidth = 1;
+        for (var x = 0; x < W + H; x += 9) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - H, H); ctx.stroke(); }
+        data.cells.forEach(function (c) {
+          var px = f.x0 + f.s * c[0], py = f.y0 - f.s * c[1];
+          if (px < -r || px > W + r || py < -r || py > H + r) return;
+          ctx.fillStyle = css(STATE_VARS[c[2]]); ctx.fillRect(px - r, py - r, 2 * r, 2 * r);
+        });
+      }
+      function inspect(e) {
+        var rect = cv.getBoundingClientRect(), f = frame();
+        var mx = (e.clientX - rect.left) * W / rect.width, my = (e.clientY - rect.top) * H / rect.height;
+        var lon = (mx - f.x0) / f.s, lat = (f.y0 - my) / f.s, k = Math.cos(lat * Math.PI / 180), best = null, bd = Infinity;
+        data.cells.forEach(function (c) {
+          var d = Math.pow((c[0] - lon) * k, 2) + Math.pow(c[1] - lat, 2);
+          if (d < bd) { bd = d; best = c; }
+        });
+        var limit = Math.max(0.3, Math.pow(5 / f.s, 2));  // degrees squared: about one hexagon, or a few pixels
+        if (!best || bd > limit) { out.body.textContent = 'No coverage here: no aircraft was heard. That is not the same as clean.'; return; }
+        out.body.textContent = 'Near ' + best[1].toFixed(1) + '°, ' + best[0].toFixed(1) + '°: ' + best[3] + ' aircraft, ' + best[4] + '% degraded (' + STATE_NAMES[best[2]] + ').';
+      }
+      cv.addEventListener('click', inspect);
+      body.appendChild(segmented(VIEWS.map(function (v) { return [v[0], v[1]]; }), 'world', function (k) {
+        view = VIEWS.filter(function (v) { return v[0] === k; })[0];
+        draw();
+        out.body.textContent = 'Tap the map to read a hexagon.';
+      }));
+      body.appendChild(cv);
+      body.appendChild(el('div', { class: 'legend', html: '<span><i style="background:repeating-linear-gradient(45deg,var(--rule) 0 2px,var(--card) 2px 4px)"></i>no coverage</span>' +
+        STATE_NAMES.map(function (n, i) { return '<span><i style="background:var(' + STATE_VARS[i] + ')"></i>' + n + '</span>'; }).join('') }));
+      out.body.textContent = 'Tap the map to read a hexagon. Day shown: ' + data.date + ', faulty transponders removed.';
+      body.appendChild(out.node);
+      draw();
+    });
+  };
+
+  // ---------- trilateration (chapter 01) ----------
+  // small least squares: solve (J'J) x = J'r by Gaussian elimination
+  function lstsq(J, r) {
+    var n = J[0].length, A = [], i, j, k;
+    for (i = 0; i < n; i++) {
+      A.push(new Array(n + 1).fill(0));
+      for (k = 0; k < J.length; k++) { for (j = 0; j < n; j++) A[i][j] += J[k][i] * J[k][j]; A[i][n] += J[k][i] * r[k]; }
+      A[i][i] += 1e-6;
+    }
+    for (i = 0; i < n; i++) {
+      if (Math.abs(A[i][i]) < 1e-9) return null;
+      for (k = i + 1; k < n; k++) { var f = A[k][i] / A[i][i]; for (j = i; j <= n; j++) A[k][j] -= f * A[i][j]; }
+    }
+    var x = new Array(n);
+    for (i = n - 1; i >= 0; i--) { var s = A[i][n]; for (j = i + 1; j < n; j++) s -= A[i][j] * x[j]; x[i] = s / A[i][i]; }
+    return x;
+  }
+  figures.trilateration = function (body) {
+    var W = 900, H = 460, M = 100;  // toy scale: one drawing unit is 100 m
+    var sats = [{ x: 140, y: 90 }, { x: 760, y: 80 }, { x: 470, y: 400 }], rx = { x: 430, y: 220 };
+    var clock = 30, solveClock = false;
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-label': 'Three satellites and one receiver that can be dragged' });
+    var out = readout('Position fix');
+    var circles = sats.map(function () { return sv('circle', { class: 's-faint' }); });
+    var lines = sats.map(function () { return sv('line', { class: 's-faint' }); });
+    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    // Gauss-Newton on (x, y, clock bias). Measured range = true range + clock bias.
+    function solve() {
+      var ranges = sats.map(function (s) { return dist(s, rx) + clock; });
+      var x = W / 2, y = H / 2, b = 0;
+      for (var it = 0; it < 40; it++) {
+        var J = [], r = [];
+        for (var i = 0; i < sats.length; i++) {
+          var d = Math.max(1e-6, Math.hypot(x - sats[i].x, y - sats[i].y));
+          var row = [(x - sats[i].x) / d, (y - sats[i].y) / d];
+          if (solveClock) row.push(1);
+          J.push(row);
+          r.push(ranges[i] - d - b);
+        }
+        var step = lstsq(J, r);
+        if (!step) break;
+        x += step[0]; y += step[1];
+        if (solveClock) b += step[2];
+      }
+      return { x: x, y: y, b: b, ranges: ranges };
+    }
+    function group(name, shape) {
+      return sv('g', { 'aria-label': name + ', move with arrow keys', role: 'button' }, [shape, sv('text', { class: 's-text', x: 16, y: 4, text: name })]);
+    }
+    var satNodes = sats.map(function (s, i) { return group('SAT ' + (i + 1), sv('rect', { class: 's-box', x: -10, y: -10, width: 20, height: 20, rx: 3 })); });
+    var rxNode = group('YOU', sv('circle', { class: 's-box-soft', r: 10 }));
+    var est = sv('g', {}, [sv('path', { class: 's-bad', d: 'M-9,-9 L9,9 M-9,9 L9,-9' }), sv('text', { class: 's-text-red', x: -14, y: 34, 'text-anchor': 'end', text: 'FIX' })]);
+    function draw() {
+      var fix = solve();
+      sats.forEach(function (s, i) {
+        satNodes[i].setAttribute('transform', 'translate(' + s.x + ',' + s.y + ')');
+        circles[i].setAttribute('cx', s.x); circles[i].setAttribute('cy', s.y);
+        circles[i].setAttribute('r', Math.max(0, fix.ranges[i] - (solveClock ? fix.b : 0)));
+        lines[i].setAttribute('x1', s.x); lines[i].setAttribute('y1', s.y); lines[i].setAttribute('x2', rx.x); lines[i].setAttribute('y2', rx.y);
+      });
+      rxNode.setAttribute('transform', 'translate(' + rx.x + ',' + rx.y + ')');
+      est.setAttribute('transform', 'translate(' + fix.x + ',' + fix.y + ')');
+      var err = dist(fix, rx) * M;
+      out.body.textContent = solveClock
+        ? 'Solving for position and clock error together: the fix is ' + fmt(err) + ' m from you. This flat toy has three unknowns (two coordinates and the clock), so three satellites are enough.'
+        : 'Treating your clock as perfect: the fix is ' + fmt(err) + ' m from you. Every range is off by the same ' + fmt(clock * M) + ' m, so the circles do not meet at your position.';
+    }
+    lines.concat(circles).forEach(function (n) { svg.appendChild(n); });
+    satNodes.forEach(function (n, i) { svg.appendChild(n); draggable(svg, n, sats[i], draw); });
+    svg.appendChild(rxNode); svg.appendChild(est);
+    draggable(svg, rxNode, rx, draw);
+    body.appendChild(el('div', { class: 'sliders' }, [slider('Your clock error', -60, 60, 1, clock,
+      function (v) { return fmt(v * M) + ' m'; }, function (v) { clock = v; draw(); })]));
+    body.appendChild(segmented([[0, 'Trust my clock'], [1, 'Solve for clock too']], 0, function (v) { solveClock = !!v; draw(); }));
+    body.appendChild(svg); body.appendChild(out.node);
+    draw();
+  };
+
+  // ---------- jammer power and distance (chapter 02) ----------
+  figures.linkbudget = function (body) {
+    var F_MHZ = 1575.42, S_DBM = -128.5, CN0 = 45, RC = 1.023e6, Q = 2, LOSE = 28;
+    var watts = [0.01, 0.1, 1, 10, 100, 1000], wi = 2, km = 20, alt = 10000, shown = CN0;
+    var svg = sv('svg', { viewBox: '0 0 900 150', 'aria-label': 'Effective signal quality against the tracking limit' });
+    var bar = sv('rect', { x: 0, y: 44, height: 30, width: 810, class: 's-fill' });
+    var out = readout('The numbers');
+    function X(v) { return Math.max(0, Math.min(900, v / 50 * 900)); }
+    var status = sv('text', { class: 's-text', x: 0, y: 136 });
+    [sv('rect', { x: 0, y: 44, width: 900, height: 30, class: 's-box' }), bar,
+      sv('line', { class: 's-bad', x1: X(LOSE), x2: X(LOSE), y1: 30, y2: 90 }),
+      sv('text', { class: 's-text-sm', x: 0, y: 24, text: 'EFFECTIVE C/N0, 0 TO 50 dB-Hz' }),
+      sv('text', { class: 's-text-red', x: X(LOSE) - 4, y: 108, 'text-anchor': 'end', text: 'tracking lost below ' + LOSE }),
+      status].forEach(function (n) { svg.appendChild(n); });
+    function draw() {
+      var pdbm = 10 * Math.log10(watts[wi] * 1000);
+      var fspl = 20 * Math.log10(km) + 20 * Math.log10(F_MHZ) + 32.45;
+      var j = pdbm - fspl, js = j - S_DBM;
+      var horizon = 4.12 * (Math.sqrt(alt) + Math.sqrt(10));
+      var seen = km <= horizon;
+      var eff = seen ? -10 * Math.log10(Math.pow(10, -CN0 / 10) + Math.pow(10, js / 10) / (Q * RC)) : CN0;
+      tween(shown, eff, function (v) { bar.setAttribute('width', X(v)); });
+      shown = eff;
+      status.textContent = !seen ? 'Beyond the radio horizon: the Earth blocks the jammer.' : eff < LOSE ? 'The receiver loses the satellites.' : eff < 38 ? 'Still tracking, with a worse signal.' : 'Little effect.';
+      out.body.innerHTML = '';
+      ['path loss = 20·log10(' + km + ' km) + 20·log10(1575.42 MHz) + 32.45 = ' + fspl.toFixed(1) + ' dB',
+        'jammer at receiver = ' + pdbm.toFixed(0) + ' dBm − ' + fspl.toFixed(1) + ' = ' + j.toFixed(1) + ' dBm',
+        'jammer over signal = ' + j.toFixed(1) + ' − (' + S_DBM + ') = ' + js.toFixed(1) + ' dB',
+        'radio horizon from a 10 m mast ≈ ' + horizon.toFixed(0) + ' km'
+      ].forEach(function (t) { out.body.appendChild(el('span', { class: 'formula', text: t })); });
+    }
+    body.appendChild(el('div', { class: 'sliders' }, [
+      slider('Jammer power', 0, watts.length - 1, 1, wi, function (v) { return watts[v] + ' W'; }, function (v) { wi = v; draw(); }),
+      slider('Distance', 1, 500, 1, km, function (v) { return v + ' km'; }, function (v) { km = v; draw(); }),
+      slider('Aircraft altitude', 100, 12000, 100, alt, function (v) { return fmt(v) + ' m'; }, function (v) { alt = v; draw(); })]));
+    body.appendChild(svg); body.appendChild(out.node);
+    draw();
+  };
+
+  // ---------- normal, jammed, spoofed (chapter 03) ----------
+  figures.threetracks = function (body) {
+    var svg = sv('svg', { viewBox: '0 0 900 300', 'aria-label': 'One flight under three conditions' });
+    var out = readout('What happens');
+    var MODES = {
+      normal: { d: 'M40,210 L860,90', nacp: 'NACp 10', note: 'The reported track follows the real one and the aircraft says it trusts the position.' },
+      jam: { d: 'M40,210 L330,168 M610,128 L860,90', nacp: 'NACp 0', note: 'Inside the shaded area the receiver cannot hear the satellites. Stated accuracy falls to 0 and position reports stop or drift. The aircraft knows something is wrong and says so.' },
+      spoof: { d: 'M40,210 L330,168 L352,70 Q450,20 548,70 L610,128 L860,90', nacp: 'NACp 10', note: 'The receiver locks onto a counterfeit signal. The reported track leaves the real one, often with an impossible jump, while the aircraft can still claim high accuracy. A map built on NACp alone would call this clean.' }
+    };
+    var zone = sv('circle', { cx: 470, cy: 150, r: 140, class: 's-fill-soft' });
+    var rep = sv('path', { class: 's-line' });
+    rep.style.strokeWidth = '3';
+    var label = sv('text', { class: 's-text-blue', x: 380, y: 290 });
+    [zone, sv('path', { class: 's-faint', d: 'M40,210 L860,90' }), rep, label,
+      sv('text', { class: 's-text-sm', x: 40, y: 236, text: 'DOTTED: REAL PATH. SOLID: REPORTED.' })].forEach(function (n) { svg.appendChild(n); });
+    function show(k) {
+      var m = MODES[k];
+      rep.setAttribute('d', m.d);
+      zone.style.display = k === 'normal' ? 'none' : '';
+      label.textContent = 'reported: ' + m.nacp;
+      out.body.textContent = m.note;
+    }
+    body.appendChild(segmented([['normal', 'Normal'], ['jam', 'Jammed'], ['spoof', 'Spoofed']], 'normal', show));
+    body.appendChild(svg); body.appendChild(out.node);
+    show('normal');
+  };
+
+  // ---------- receivers and line of sight (chapter 04) ----------
+  figures.receivers = function (body) {
+    var W = 900, H = 320, KM = 2, GROUND = 290, rxs = [150], alt = 10000;  // one drawing unit is 2 km across
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-label': 'Ground receivers and the airspace they hear. Tap to add one.' });
+    var layer = sv('g'), out = readout('Coverage at this altitude');
+    function draw() {
+      layer.innerHTML = '';
+      var range = 4.12 * (Math.sqrt(alt) + Math.sqrt(10)), half = range / KM, y = GROUND - alt / 12000 * 230;
+      var covered = new Array(W).fill(false), start = null, i;
+      rxs.forEach(function (x) {
+        layer.appendChild(sv('path', { class: 's-faint', d: 'M' + x + ',' + GROUND + ' L' + (x - half) + ',' + y + ' M' + x + ',' + GROUND + ' L' + (x + half) + ',' + y }));
+        layer.appendChild(sv('rect', { class: 's-box', x: x - 6, y: GROUND - 12, width: 12, height: 12 }));
+        for (var j = Math.max(0, Math.round(x - half)); j < Math.min(W, x + half); j++) covered[j] = true;
+      });
+      layer.appendChild(sv('line', { class: 's-dash', x1: 0, x2: W, y1: y, y2: y }));
+      for (i = 0; i <= W; i++) {
+        if (covered[i] && start === null) start = i;
+        if (!covered[i] && start !== null) { layer.appendChild(sv('rect', { class: 's-fill', x: start, y: y - 3, width: i - start, height: 6 })); start = null; }
+      }
+      var share = covered.filter(Boolean).length / W;
+      out.body.textContent = rxs.length + ' receiver(s), each reaching about ' + Math.round(range) + ' km for an aircraft at ' + fmt(alt) + ' m. ' +
+        Math.round(share * 100) + '% of this ' + fmt(W * KM) + ' km strip is heard. The rest has no data, which says nothing about jamming there.';
+    }
+    svg.appendChild(sv('line', { class: 's-line', x1: 0, x2: W, y1: GROUND, y2: GROUND }));
+    svg.appendChild(sv('text', { class: 's-text-sm', x: 4, y: 312, text: 'GROUND. TAP TO ADD A RECEIVER. HEIGHT IS EXAGGERATED.' }));
+    svg.appendChild(layer);
+    svg.addEventListener('click', function (e) { rxs.push(toView(svg, e).x); draw(); });
+    body.appendChild(el('div', { class: 'sliders' }, [slider('Aircraft altitude', 500, 12000, 100, alt, function (v) { return fmt(v) + ' m'; }, function (v) { alt = v; draw(); })]));
+    body.appendChild(el('div', { class: 'controls' }, [btn('Add receiver', function () { rxs.push((rxs.length * 263 + 150) % W); draw(); }), btn('Reset', function () { rxs = [150]; draw(); })]));
+    body.appendChild(svg); body.appendChild(out.node);
+    draw();
+  };
+
+  // ---------- pick a NACp row (chapter 05) ----------
+  var NACP = [[11, '3 m'], [10, '10 m'], [9, '30 m'], [8, '92.6 m (0.05 NM)'], [7, '185.2 m (0.1 NM)'], [6, '555.6 m (0.3 NM)'],
+    [5, '926 m (0.5 NM)'], [4, '1,852 m (1 NM)'], [3, '3,704 m (2 NM)'], [2, '7,408 m (4 NM)'], [1, '18,520 m (10 NM)'], [0, null]];
+  figures.nacp = function (body) {
+    return json('assets/data/guide.json').then(function (g) {
+      var dist = g.nacp.share_pct, out = readout('This row'), rows = [];
+      var tbody = el('tbody', { class: 'rows' });
+      NACP.forEach(function (r) {
+        var share = (dist[String(r[0])] || 0).toFixed(2) + '%';
+        var tr = el('tr', { tabindex: '0', 'aria-selected': 'false' }, [el('td', { text: String(r[0]) }),
+          el('td', { text: r[1] ? 'under ' + r[1] : '18,520 m or more, or unknown' }), el('td', { text: share })]);
+        function pick() {
+          rows.forEach(function (x) { x.setAttribute('aria-selected', String(x === tr)); });
+          out.body.textContent = 'NACp ' + r[0] + ': ' + (r[1] ? 'the aircraft states that its true position is, with 95% probability, within ' + r[1] + '. ' : 'the aircraft cannot bound its position error. ') +
+            (r[0] < g.thresholds.nacp_below ? 'This project counts it as degraded. ' : 'This project counts it as normal. ') + 'Share of airborne reports on ' + g.nacp.date + ': ' + share + '.';
+        }
+        tr.addEventListener('click', pick);
+        tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+        rows.push(tr);
+        tbody.appendChild(tr);
+      });
+      body.appendChild(el('div', { class: 'table-wrap' }, [el('table', {}, [el('thead', {}, [el('tr', {}, [el('th', { text: 'NACp' }),
+        el('th', { text: '95% horizontal accuracy' }), el('th', { text: 'Share of reports' })])]), tbody])]));
+      body.appendChild(out.node);
+      rows[3].click();
+    });
+  };
+
+  // ---------- loader ----------
+  function fail(body, err) {
+    body.innerHTML = '';
+    body.appendChild(el('p', { class: 'fig-error', text: 'This figure failed to load.' }));
+    if (window.console) console.warn(err);
+  }
+  document.querySelectorAll('figure[data-fig]').forEach(function (fig) {
+    var body = fig.querySelector('.fig-body');
+    body.innerHTML = '';  // drop the no-JavaScript notice
+    try {
+      var p = figures[fig.getAttribute('data-fig')](body);
+      if (p && p.catch) p.catch(function (e) { fail(body, e); });
+    } catch (e) { fail(body, e); }
+  });
+})();

@@ -3,7 +3,7 @@
 > **Correction, 17 December 2026.** Until today the daily tables were grouped in the computer's local time zone
 > (IST) instead of UTC, so each "day" was split across two windows. Figures quoted in the sections below come
 > from that run. Corrected values: 15 June has 25,915 hexes and 896 red after noise filtering (1,101 before it);
-> 773 of 55,482 aircraft are faulty; Baltic red 58%, Black Sea 59%, US 0.9%, Iberia + France 0.3%; 56 events of
+> 773 of 55,482 aircraft are faulty; before filtering, Baltic red 58%, Black Sea 59%, US 0.9%, Iberia + France 0.3%; 56 events of
 > 3+ hexes (34 also found by the ML model); simulated localisation median error 3.6 km, or 7.3 km with a wrong
 > model, where the 95% region held the truth 6 times in 10. The fix is `src/gnssjam/db.py`, with a test.
 

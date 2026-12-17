@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why the signals are weak · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">02 · Why the signals are weak</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 02</span>
+  <h2>Why the signals are weak</h2>
+  <p class="lede">The signal arrives far below the background noise, so very little power is needed to bury it.</p>
+</header>
+<div class="prose measure">
+<p>A GPS satellite transmits from about 20,000 km away with roughly the power of a few light bulbs. At the ground, the civil signal on the L1 frequency (1575.42 MHz) is specified to be at least about &minus;128.5 dBm, which is around a ten-thousandth of a trillionth of a watt (<a href="https://www.gps.gov/technical/icwg/">IS-GPS-200</a>).</p>
+<p><em>dBm</em> is a logarithmic power scale: 0 dBm is one milliwatt, and every 10 dB down is ten times less. Thermal noise in a 2 MHz receiver is about &minus;111 dBm. The signal is some 17 dB <em>below</em> the noise. The receiver digs it out by correlating against a known code, which gains about 43 dB.</p>
+<h3>What a jammer does</h3>
+<p>A jammer simply transmits noise on the same frequency. Its power spreads out as it travels, falling with the square of the distance. Twice as far means a quarter of the power, or 6 dB less. Even so, it starts from a thousand times closer than the satellite.</p>
+<p>The quality the receiver cares about is <em>C/N0</em>, the carrier-to-noise density. Around 45 dB-Hz is healthy. Somewhere in the high twenties a typical receiver loses lock. That limit differs between receivers, so treat the figure as a guide.</p>
+</div><figure class="fig" data-fig="linkbudget">
+  <span class="fig-label">FIG_002</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Link budget</b>Move power, distance and altitude. The formula below fills in with your numbers. Low altitude hides an aircraft behind the Earth's curve.</figcaption>
+</figure><div class="prose measure">
+<p>Two things follow, and the localisation method later uses both. A stronger jammer reaches further. And a high aircraft can see a ground jammer that a low one cannot, because the <em>radio horizon</em> grows with the square root of height: roughly 4.12 &times; (&radic;h<sub>aircraft</sub> + &radic;h<sub>transmitter</sub>) kilometres, heights in metres.</p>
+</div><div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Why can a one-watt jammer disturb receivers many kilometres away?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>The satellite signal arrives extremely weak, below the noise floor. A small transmitter on the ground is thousands of times closer than the satellite, so its noise arrives millions of times stronger than the signal, as long as there is line of sight.</p></div></div>
+</div>
+<nav class="pager measure"><a href="gnss.html">&larr; 01 · What GNSS is</a><a href="jamming-spoofing.html">03 · Jamming and spoofing &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

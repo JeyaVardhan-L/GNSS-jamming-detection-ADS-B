@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start here · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html" aria-current="page">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">00 · Start here</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 00</span>
+  <h2>Start here</h2>
+  <p class="lede">What the project is, what it has found so far, and what to read if you have forgotten all of it.</p>
+</header>
+<div class="prose measure">
+<p>Satellite navigation is used by ships, phones, power grids and aircraft. It can be disturbed on purpose: <em>jamming</em> drowns the signal in noise, and <em>spoofing</em> sends a convincing fake. This project looks for both in data that aircraft broadcast anyway.</p>
+<p>The data comes from <a href="https://www.adsb.lol/docs/open-data/historical/">adsb.lol</a>, a network of volunteer radio receivers. The idea of turning it into a daily hexagon map is not new: <a href="https://gpsjam.org">GPSJAM</a> has done it for years. This project adds a filter for broken aircraft equipment, automatic detection of new events, and location estimates with stated uncertainty.</p>
+<h3>What it found</h3>
+<p><span class="prov">Provisional: <span data-n="n_days">11</span> days, not yet checked against documented incidents</span></p>
+<p>On <span data-n="day">15 June 2025</span>, <span data-n="red">896</span> hexagons with enough traffic had more than 10% of aircraft reporting poor accuracy, after removing faulty transponders. In the Baltic box that was <span data-n="red_baltic">56%</span> of judged hexagons and in the Black Sea box <span data-n="red_black">55%</span>, against <span data-n="red_us">0.7%</span> in the contiguous United States and <span data-n="red_iberia">0.2%</span> in Iberia and France.</p>
+</div><figure class="fig" data-fig="daymap">
+  <span class="fig-label">FIG_000</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>One day</b>Pick a region, then tap a hexagon to read it. Hatched space is where nobody was listening.</figcaption>
+</figure><div class="prose measure">
+<p>Between <span data-n="window_start">12 June 2025</span> and <span data-n="window_end">22 June 2025</span> the detector found <span data-n="events">56</span> events of at least three hexagons. The largest ran from <span data-n="big_start">16 June 2025</span> to <span data-n="big_end">21 June 2025</span> over the southern Persian Gulf and Strait of Hormuz: <span data-n="big_hexes">17</span> hexagons and <span data-n="big_aircraft">6,444</span> aircraft, with up to <span data-n="big_peak">44%</span> degraded. Whether public reports support it is checked in a later chapter.</p>
+<p>A machine learning detector was tried against the simple statistical one. At <span data-n="ml_alerts">940</span> alerts each they shared only <span data-n="ml_shared">132</span>, and the simple one is kept.</p>
+<h3>What it cannot tell you</h3>
+<ul>
+  <li>Which satellite system is affected. Aircraft report one accuracy value for all of them.</li>
+  <li>Anything about places without receivers. Around Amritsar and Jammu, <span data-n="india_north_nocov">100%</span> of hexagons had no aircraft at all on <span data-n="day">15 June 2025</span>.</li>
+  <li>That an estimated location really holds a jammer.</li>
+</ul>
+<h3>If you forgot everything, read in this order</h3>
+<ol>
+  <li><a href="nacp.html">05, NACp and NIC</a>: the number the whole project rests on.</li>
+  <li><a href="adsb.html">04, ADS-B</a>: where that number comes from and why the map has holes.</li>
+  <li><a href="jamming-spoofing.html">03, Jamming and spoofing</a>: what is being looked for.</li>
+  <li><a href="signals.html">02</a> and <a href="gnss.html">01</a>: the physics underneath.</li>
+  <li>The <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B#readme">README</a>, then <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B/blob/main/docs/LEARNING.md">LEARNING.md</a> for the build log.</li>
+</ol>
+</div><div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Explain this project in three sentences.</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>Aircraft broadcast how accurate they believe their satellite position is. I group those reports into hexagons on a global grid, flag hexagons where an unusual share of aircraft report poor accuracy, and estimate where the interference might come from.</p><p>The result is a map of suspicion with stated limits, because coverage depends on volunteer receivers and there is no complete public record of real jamming.</p></div></div>
+</div>
+<nav class="pager measure"><a href="index.html">&larr; Contents</a><a href="gnss.html">01 · What GNSS is &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

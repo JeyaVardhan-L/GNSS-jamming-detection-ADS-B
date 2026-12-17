@@ -1,0 +1,150 @@
+"""Compute every number the field guide shows, and write it into the pages.
+
+Writes docs/assets/data/guide.json and map.json from the pipeline's outputs, then fills every
+<span data-n="key">...</span> in docs/*.html with the matching value. Pages therefore never hold a
+hand-typed result, and they read correctly without JavaScript.
+
+    python scripts/guide_data.py            # recompute from data/processed, then fill the pages
+    python scripts/guide_data.py --fill     # only fill the pages from the committed guide.json
+"""
+
+import argparse
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+DOCS = ROOT / "docs"
+DATA = DOCS / "assets" / "data"
+PROCESSED = ROOT / "data" / "processed"
+DAY = "2025-06-15"
+SPAN = re.compile(r'(<span data-n="([a-z0-9_]+)">)(.*?)(</span>)', re.S)
+
+
+def fill(html: str, numbers: dict) -> str:
+    """Put numbers[key] inside every <span data-n="key">. Unknown keys are an error."""
+    return SPAN.sub(lambda m: m[1] + str(numbers[m[2]]) + m[4], html)
+
+
+def pretty_date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d.day} {d:%B %Y}"
+
+
+def compute() -> tuple[dict, dict]:
+    """Returns (guide.json content, map.json content). Needs data/processed."""
+    import h3
+
+    from gnssjam import db
+    from gnssjam.config import DEGRADED_NACP_BELOW, MIN_AIRCRAFT_PER_HEX, MIN_BAD_SHARE, RED_PCT, YELLOW_PCT
+    from gnssjam.render import CONTROLS, REGIONS
+
+    con = db.connect()
+
+    def q(sql):
+        return con.execute(sql).fetchall()
+
+    reports = f"'{(PROCESSED / f'adsb_{DAY}.parquet').as_posix()}'"
+    rows, aircraft = q(f"select count(*), count(distinct icao) from {reports}")[0]
+    nacp = q(f"select nac_p, count(*) from {reports} where not on_ground and nac_p is not null group by 1")
+    total = sum(n for _, n in nacp)
+
+    def hexes(name):
+        return q(f"select lat, lon, n_aircraft, pct_bad from '{(PROCESSED / name).as_posix()}'")
+
+    raw, clean = hexes(f"hex_day_{DAY}.parquet"), hexes(f"hex_day_clean_{DAY}.parquet")
+
+    def red(cells, box=None):
+        sel = [p for la, lo, n, p in cells if n >= MIN_AIRCRAFT_PER_HEX
+               and (box is None or (box[0] <= lo <= box[2] and box[1] <= la <= box[3]))]
+        return sum(p > RED_PCT for p in sel), len(sel)
+
+    verdicts = dict(q(f"select verdict, count(*) from '{(PROCESSED / f'aircraft_{DAY}.parquet').as_posix()}' group by 1"))
+    events = json.loads(json.dumps(q(f"""select start, "end", n_hexes, peak_pct, aircraft, confirmed_by_ml
+        from '{(ROOT / 'data' / 'demo' / 'events.parquet').as_posix()}' order by n_hexes desc, aircraft desc"""), default=str))
+    meta = json.loads((ROOT / "data" / "demo" / "meta.json").read_text())
+    cov = json.loads((DATA / "region_coverage.json").read_text())["days"]
+    cmp = json.loads((DATA / "compare_ml.json").read_text())
+    sens = json.loads((DATA / "sensitivity.json").read_text())
+    red_after, judged = red(clean)
+    red_before, _ = red(raw)
+    res4 = h3.get_num_cells(4)
+    big = events[0]
+
+    n = {
+        "day": pretty_date(DAY),
+        "window_start": pretty_date(meta["days"][0]),
+        "window_end": pretty_date(meta["days"][1]),
+        "n_days": meta["n_days"],
+        "rows_day": f"{rows / 1e6:.1f} million",
+        "aircraft_day": f"{aircraft:,}",
+        "hexes_seen": f"{len(clean):,}",
+        "hexes_world": f"{res4:,}",
+        "seen_share": f"{100 * len(clean) / res4:.0f}%",
+        "judged": f"{judged:,}",
+        "red": f"{red_after:,}",
+        "red_before": f"{red_before:,}",
+        "red_drop": f"{100 * (1 - red_after / red_before):.0f}%",
+        "faulty": f"{verdicts.get('faulty', 0):,}",
+        "events": meta["n_events"],
+        "events_ml": sum(bool(e[5]) for e in events),
+        "big_start": pretty_date(big[0]),
+        "big_end": pretty_date(big[1]),
+        "big_hexes": big[2],
+        "big_peak": f"{big[3]:.0f}%",
+        "big_aircraft": f"{big[4]:,}",
+        "ml_shared": cmp["shared"],
+        "ml_alerts": cmp["alerts_each"],
+        "sens_red8": f"{next(p for p in sens['sweeps']['nacp_below'] if p['value'] == 8)['results']['all']['red']:,}",
+        "sens_red9": f"{next(p for p in sens['sweeps']['nacp_below'] if p['value'] == 9)['results']['all']['red']:,}",
+        "nacp_degraded_share": f"{100 * sum(c for k, c in nacp if k < DEGRADED_NACP_BELOW) / total:.1f}%",
+        "india_north_nocov": f"{cov['Amritsar / Jammu'][DAY]['no_coverage_pct']:.0f}%",
+        "delhi_judged": f"{cov['Delhi IGI'][DAY]['judged_pct']:.0f}%",
+    }
+    for key, name in {"baltic": "Baltic / Kaliningrad / Gulf of Finland", "black": "Black Sea",
+                      "us": "Control: contiguous US", "iberia": "Control: Iberia + France"}.items():
+        r, j = red(clean, {**REGIONS, **CONTROLS}[name])
+        n[f"red_{key}"] = f"{100 * r / j:.0f}%" if key in ("baltic", "black") else f"{100 * r / j:.1f}%"
+
+    guide = {
+        "numbers": n,
+        "thresholds": {"nacp_below": DEGRADED_NACP_BELOW, "bad_share": MIN_BAD_SHARE, "min_aircraft": MIN_AIRCRAFT_PER_HEX},
+        "nacp": {"date": pretty_date(DAY), "share_pct": {str(k): round(100 * c / total, 3) for k, c in nacp}},
+    }
+
+    def state(k, p):
+        return 0 if k < MIN_AIRCRAFT_PER_HEX else 3 if p > RED_PCT else 2 if p > YELLOW_PCT else 1
+
+    cells = [[round(lo, 1), round(la, 1), state(k, p), int(k), int(round(p))] for la, lo, k, p in clean]
+    return guide, {"date": pretty_date(DAY), "cells": sorted(cells, key=lambda c: c[2])}
+
+
+def fill_pages(numbers: dict) -> int:
+    changed = 0
+    for page in sorted(DOCS.glob("*.html")):
+        old = page.read_text(encoding="utf-8")
+        new = fill(old, numbers)
+        if new != old:
+            page.write_text(new, encoding="utf-8", newline="\n")
+            changed += 1
+    return changed
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--fill", action="store_true", help="only fill the pages from the existing guide.json")
+    if not ap.parse_args().fill:
+        guide, day_map = compute()
+        DATA.mkdir(parents=True, exist_ok=True)
+        (DATA / "guide.json").write_text(json.dumps(guide, indent=1), encoding="utf-8", newline="\n")
+        (DATA / "map.json").write_text(json.dumps(day_map, separators=(",", ":")), encoding="utf-8", newline="\n")
+    numbers = json.loads((DATA / "guide.json").read_text(encoding="utf-8"))["numbers"]
+    print("pages updated:", fill_pages(numbers))
+
+
+if __name__ == "__main__":
+    main()
