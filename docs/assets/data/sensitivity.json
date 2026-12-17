@@ -1,0 +1,1653 @@
+{
+ "days": [
+  "2025-06-12",
+  "2025-06-22"
+ ],
+ "defaults": {
+  "nacp_below": 8,
+  "bad_share": 0.5,
+  "min_aircraft": 5,
+  "z_min": 4.0,
+  "window": 7
+ },
+ "sweeps": {
+  "nacp_below": [
+   {
+    "value": 6,
+    "results": {
+     "all": {
+      "flagged": 467,
+      "events": 29,
+      "red": 6808,
+      "jaccard": 0.695
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 40,
+      "events": 3,
+      "red": 1423,
+      "jaccard": 0.739
+     },
+     "Eastern Mediterranean": {
+      "flagged": 28,
+      "events": 2,
+      "red": 411,
+      "jaccard": 0.739
+     },
+     "Black Sea": {
+      "flagged": 9,
+      "events": 0,
+      "red": 481,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 24,
+      "events": 2,
+      "red": 96,
+      "jaccard": 0.818
+     }
+    }
+   },
+   {
+    "value": 7,
+    "results": {
+     "all": {
+      "flagged": 552,
+      "events": 35,
+      "red": 7625,
+      "jaccard": 0.77
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 42,
+      "events": 3,
+      "red": 1474,
+      "jaccard": 0.818
+     },
+     "Eastern Mediterranean": {
+      "flagged": 25,
+      "events": 1,
+      "red": 457,
+      "jaccard": 0.739
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 1,
+      "red": 488,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 29,
+      "events": 1,
+      "red": 101,
+      "jaccard": 0.818
+     }
+    }
+   },
+   {
+    "value": 8,
+    "results": {
+     "all": {
+      "flagged": 940,
+      "events": 56,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 29,
+      "events": 2,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 2,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 32,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 9,
+    "results": {
+     "all": {
+      "flagged": 3482,
+      "events": 211,
+      "red": 120228,
+      "jaccard": 0.299
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 97,
+      "jaccard": 0.0
+     },
+     "Baltic": {
+      "flagged": 45,
+      "events": 1,
+      "red": 2039,
+      "jaccard": 0.6
+     },
+     "Eastern Mediterranean": {
+      "flagged": 20,
+      "events": 2,
+      "red": 1140,
+      "jaccard": 0.379
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 1,
+      "red": 554,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 45,
+      "events": 2,
+      "red": 421,
+      "jaccard": 0.538
+     }
+    }
+   },
+   {
+    "value": 10,
+    "results": {
+     "all": {
+      "flagged": 2031,
+      "events": 106,
+      "red": 227982,
+      "jaccard": 0.093
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 102,
+      "jaccard": 0.0
+     },
+     "Baltic": {
+      "flagged": 21,
+      "events": 2,
+      "red": 2245,
+      "jaccard": 0.739
+     },
+     "Eastern Mediterranean": {
+      "flagged": 0,
+      "events": 0,
+      "red": 1290,
+      "jaccard": 0.212
+     },
+     "Black Sea": {
+      "flagged": 3,
+      "events": 1,
+      "red": 554,
+      "jaccard": 0.6
+     },
+     "Strait of Hormuz": {
+      "flagged": 0,
+      "events": 0,
+      "red": 553,
+      "jaccard": 0.212
+     }
+    }
+   }
+  ],
+  "bad_share": [
+   {
+    "value": 0.3,
+    "results": {
+     "all": {
+      "flagged": 1015,
+      "events": 64,
+      "red": 11440,
+      "jaccard": 0.869
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 45,
+      "events": 1,
+      "red": 1669,
+      "jaccard": 0.818
+     },
+     "Eastern Mediterranean": {
+      "flagged": 24,
+      "events": 2,
+      "red": 622,
+      "jaccard": 0.667
+     },
+     "Black Sea": {
+      "flagged": 12,
+      "events": 2,
+      "red": 529,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 34,
+      "events": 1,
+      "red": 153,
+      "jaccard": 0.818
+     }
+    }
+   },
+   {
+    "value": 0.4,
+    "results": {
+     "all": {
+      "flagged": 946,
+      "events": 61,
+      "red": 10566,
+      "jaccard": 0.961
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 35,
+      "events": 3,
+      "red": 1582,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 26,
+      "events": 3,
+      "red": 551,
+      "jaccard": 0.818
+     },
+     "Black Sea": {
+      "flagged": 12,
+      "events": 2,
+      "red": 511,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 30,
+      "events": 1,
+      "red": 122,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 0.5,
+    "results": {
+     "all": {
+      "flagged": 940,
+      "events": 56,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 29,
+      "events": 2,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 2,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 32,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 0.6,
+    "results": {
+     "all": {
+      "flagged": 858,
+      "events": 49,
+      "red": 8989,
+      "jaccard": 0.818
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 37,
+      "events": 2,
+      "red": 1435,
+      "jaccard": 0.667
+     },
+     "Eastern Mediterranean": {
+      "flagged": 37,
+      "events": 4,
+      "red": 423,
+      "jaccard": 0.739
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 2,
+      "red": 485,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 20,
+      "events": 1,
+      "red": 92,
+      "jaccard": 0.818
+     }
+    }
+   },
+   {
+    "value": 0.7,
+    "results": {
+     "all": {
+      "flagged": 819,
+      "events": 45,
+      "red": 8367,
+      "jaccard": 0.754
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 2,
+      "red": 1360,
+      "jaccard": 0.667
+     },
+     "Eastern Mediterranean": {
+      "flagged": 37,
+      "events": 3,
+      "red": 355,
+      "jaccard": 0.538
+     },
+     "Black Sea": {
+      "flagged": 13,
+      "events": 1,
+      "red": 477,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 20,
+      "events": 1,
+      "red": 76,
+      "jaccard": 0.6
+     }
+    }
+   }
+  ],
+  "min_aircraft": [
+   {
+    "value": 3,
+    "results": {
+     "all": {
+      "flagged": 1400,
+      "events": 84,
+      "red": 11810,
+      "jaccard": 0.46
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 1,
+      "jaccard": 0.0
+     },
+     "Baltic": {
+      "flagged": 51,
+      "events": 4,
+      "red": 1766,
+      "jaccard": 0.29
+     },
+     "Eastern Mediterranean": {
+      "flagged": 38,
+      "events": 4,
+      "red": 552,
+      "jaccard": 0.905
+     },
+     "Black Sea": {
+      "flagged": 15,
+      "events": 2,
+      "red": 571,
+      "jaccard": 0.905
+     },
+     "Strait of Hormuz": {
+      "flagged": 34,
+      "events": 1,
+      "red": 124,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 5,
+    "results": {
+     "all": {
+      "flagged": 940,
+      "events": 56,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 29,
+      "events": 2,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 2,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 32,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 8,
+    "results": {
+     "all": {
+      "flagged": 508,
+      "events": 19,
+      "red": 8429,
+      "jaccard": 0.493
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 24,
+      "events": 3,
+      "red": 1274,
+      "jaccard": 0.429
+     },
+     "Eastern Mediterranean": {
+      "flagged": 23,
+      "events": 2,
+      "red": 467,
+      "jaccard": 0.905
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 1,
+      "red": 436,
+      "jaccard": 0.538
+     },
+     "Strait of Hormuz": {
+      "flagged": 31,
+      "events": 1,
+      "red": 108,
+      "jaccard": 0.905
+     }
+    }
+   },
+   {
+    "value": 12,
+    "results": {
+     "all": {
+      "flagged": 317,
+      "events": 17,
+      "red": 6780,
+      "jaccard": 0.333
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 18,
+      "events": 3,
+      "red": 1027,
+      "jaccard": 0.29
+     },
+     "Eastern Mediterranean": {
+      "flagged": 17,
+      "events": 1,
+      "red": 418,
+      "jaccard": 0.818
+     },
+     "Black Sea": {
+      "flagged": 10,
+      "events": 2,
+      "red": 402,
+      "jaccard": 0.538
+     },
+     "Strait of Hormuz": {
+      "flagged": 29,
+      "events": 1,
+      "red": 101,
+      "jaccard": 0.818
+     }
+    }
+   },
+   {
+    "value": 20,
+    "results": {
+     "all": {
+      "flagged": 180,
+      "events": 10,
+      "red": 5235,
+      "jaccard": 0.183
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 16,
+      "events": 3,
+      "red": 774,
+      "jaccard": 0.053
+     },
+     "Eastern Mediterranean": {
+      "flagged": 15,
+      "events": 0,
+      "red": 353,
+      "jaccard": 0.6
+     },
+     "Black Sea": {
+      "flagged": 6,
+      "events": 1,
+      "red": 367,
+      "jaccard": 0.481
+     },
+     "Strait of Hormuz": {
+      "flagged": 26,
+      "events": 1,
+      "red": 92,
+      "jaccard": 0.739
+     }
+    }
+   }
+  ],
+  "z_min": [
+   {
+    "value": 2.5,
+    "results": {
+     "all": {
+      "flagged": 1647,
+      "events": 116,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 79,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 55,
+      "events": 4,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 27,
+      "events": 3,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 48,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 3.0,
+    "results": {
+     "all": {
+      "flagged": 1515,
+      "events": 109,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 57,
+      "events": 2,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 36,
+      "events": 4,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 23,
+      "events": 1,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 43,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 4.0,
+    "results": {
+     "all": {
+      "flagged": 940,
+      "events": 56,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 29,
+      "events": 2,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 2,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 32,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 5.0,
+    "results": {
+     "all": {
+      "flagged": 490,
+      "events": 20,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 23,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 16,
+      "events": 0,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 2,
+      "events": 0,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 21,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 6.0,
+    "results": {
+     "all": {
+      "flagged": 280,
+      "events": 9,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 12,
+      "events": 1,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 11,
+      "events": 0,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 1,
+      "events": 0,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 9,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   }
+  ],
+  "window": [
+   {
+    "value": 3,
+    "results": {
+     "all": {
+      "flagged": 881,
+      "events": 59,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 74,
+      "events": 9,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 35,
+      "events": 3,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 17,
+      "events": 1,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 23,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 5,
+    "results": {
+     "all": {
+      "flagged": 955,
+      "events": 59,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 47,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 34,
+      "events": 1,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 12,
+      "events": 2,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 24,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 7,
+    "results": {
+     "all": {
+      "flagged": 940,
+      "events": 56,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 29,
+      "events": 2,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 11,
+      "events": 2,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 32,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 10,
+    "results": {
+     "all": {
+      "flagged": 925,
+      "events": 52,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 26,
+      "events": 2,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 12,
+      "events": 1,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 32,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   },
+   {
+    "value": 14,
+    "results": {
+     "all": {
+      "flagged": 925,
+      "events": 52,
+      "red": 10282,
+      "jaccard": 1.0
+     },
+     "Amritsar / Jammu": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Delhi IGI": {
+      "flagged": 0,
+      "events": 0,
+      "red": 0,
+      "jaccard": 1.0
+     },
+     "Baltic": {
+      "flagged": 36,
+      "events": 3,
+      "red": 1555,
+      "jaccard": 1.0
+     },
+     "Eastern Mediterranean": {
+      "flagged": 26,
+      "events": 2,
+      "red": 526,
+      "jaccard": 1.0
+     },
+     "Black Sea": {
+      "flagged": 12,
+      "events": 1,
+      "red": 506,
+      "jaccard": 1.0
+     },
+     "Strait of Hormuz": {
+      "flagged": 32,
+      "events": 1,
+      "red": 117,
+      "jaccard": 1.0
+     }
+    }
+   }
+  ]
+ },
+ "joint": [
+  {
+   "params": {
+    "nacp_below": 7,
+    "z_min": 3.0
+   },
+   "results": {
+    "all": {
+     "flagged": 874,
+     "events": 60,
+     "red": 7625,
+     "jaccard": 0.77
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Baltic": {
+     "flagged": 58,
+     "events": 3,
+     "red": 1474,
+     "jaccard": 0.818
+    },
+    "Eastern Mediterranean": {
+     "flagged": 37,
+     "events": 5,
+     "red": 457,
+     "jaccard": 0.739
+    },
+    "Black Sea": {
+     "flagged": 21,
+     "events": 2,
+     "red": 488,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 42,
+     "events": 1,
+     "red": 101,
+     "jaccard": 0.818
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 7,
+    "z_min": 4.0
+   },
+   "results": {
+    "all": {
+     "flagged": 552,
+     "events": 35,
+     "red": 7625,
+     "jaccard": 0.77
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Baltic": {
+     "flagged": 42,
+     "events": 3,
+     "red": 1474,
+     "jaccard": 0.818
+    },
+    "Eastern Mediterranean": {
+     "flagged": 25,
+     "events": 1,
+     "red": 457,
+     "jaccard": 0.739
+    },
+    "Black Sea": {
+     "flagged": 11,
+     "events": 1,
+     "red": 488,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 29,
+     "events": 1,
+     "red": 101,
+     "jaccard": 0.818
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 7,
+    "z_min": 5.0
+   },
+   "results": {
+    "all": {
+     "flagged": 299,
+     "events": 16,
+     "red": 7625,
+     "jaccard": 0.77
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Baltic": {
+     "flagged": 29,
+     "events": 2,
+     "red": 1474,
+     "jaccard": 0.818
+    },
+    "Eastern Mediterranean": {
+     "flagged": 14,
+     "events": 1,
+     "red": 457,
+     "jaccard": 0.739
+    },
+    "Black Sea": {
+     "flagged": 4,
+     "events": 0,
+     "red": 488,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 17,
+     "events": 2,
+     "red": 101,
+     "jaccard": 0.818
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 8,
+    "z_min": 3.0
+   },
+   "results": {
+    "all": {
+     "flagged": 1515,
+     "events": 109,
+     "red": 10282,
+     "jaccard": 1.0
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Baltic": {
+     "flagged": 57,
+     "events": 2,
+     "red": 1555,
+     "jaccard": 1.0
+    },
+    "Eastern Mediterranean": {
+     "flagged": 36,
+     "events": 4,
+     "red": 526,
+     "jaccard": 1.0
+    },
+    "Black Sea": {
+     "flagged": 23,
+     "events": 1,
+     "red": 506,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 43,
+     "events": 1,
+     "red": 117,
+     "jaccard": 1.0
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 8,
+    "z_min": 4.0
+   },
+   "results": {
+    "all": {
+     "flagged": 940,
+     "events": 56,
+     "red": 10282,
+     "jaccard": 1.0
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Baltic": {
+     "flagged": 36,
+     "events": 3,
+     "red": 1555,
+     "jaccard": 1.0
+    },
+    "Eastern Mediterranean": {
+     "flagged": 29,
+     "events": 2,
+     "red": 526,
+     "jaccard": 1.0
+    },
+    "Black Sea": {
+     "flagged": 11,
+     "events": 2,
+     "red": 506,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 32,
+     "events": 1,
+     "red": 117,
+     "jaccard": 1.0
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 8,
+    "z_min": 5.0
+   },
+   "results": {
+    "all": {
+     "flagged": 490,
+     "events": 20,
+     "red": 10282,
+     "jaccard": 1.0
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Baltic": {
+     "flagged": 23,
+     "events": 3,
+     "red": 1555,
+     "jaccard": 1.0
+    },
+    "Eastern Mediterranean": {
+     "flagged": 16,
+     "events": 0,
+     "red": 526,
+     "jaccard": 1.0
+    },
+    "Black Sea": {
+     "flagged": 2,
+     "events": 0,
+     "red": 506,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 21,
+     "events": 1,
+     "red": 117,
+     "jaccard": 1.0
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 9,
+    "z_min": 3.0
+   },
+   "results": {
+    "all": {
+     "flagged": 5483,
+     "events": 390,
+     "red": 120228,
+     "jaccard": 0.299
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 1,
+     "events": 0,
+     "red": 97,
+     "jaccard": 0.0
+    },
+    "Baltic": {
+     "flagged": 65,
+     "events": 3,
+     "red": 2039,
+     "jaccard": 0.6
+    },
+    "Eastern Mediterranean": {
+     "flagged": 32,
+     "events": 3,
+     "red": 1140,
+     "jaccard": 0.379
+    },
+    "Black Sea": {
+     "flagged": 18,
+     "events": 2,
+     "red": 554,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 68,
+     "events": 3,
+     "red": 421,
+     "jaccard": 0.538
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 9,
+    "z_min": 4.0
+   },
+   "results": {
+    "all": {
+     "flagged": 3482,
+     "events": 211,
+     "red": 120228,
+     "jaccard": 0.299
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 97,
+     "jaccard": 0.0
+    },
+    "Baltic": {
+     "flagged": 45,
+     "events": 1,
+     "red": 2039,
+     "jaccard": 0.6
+    },
+    "Eastern Mediterranean": {
+     "flagged": 20,
+     "events": 2,
+     "red": 1140,
+     "jaccard": 0.379
+    },
+    "Black Sea": {
+     "flagged": 11,
+     "events": 1,
+     "red": 554,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 45,
+     "events": 2,
+     "red": 421,
+     "jaccard": 0.538
+    }
+   }
+  },
+  {
+   "params": {
+    "nacp_below": 9,
+    "z_min": 5.0
+   },
+   "results": {
+    "all": {
+     "flagged": 2100,
+     "events": 105,
+     "red": 120228,
+     "jaccard": 0.299
+    },
+    "Amritsar / Jammu": {
+     "flagged": 0,
+     "events": 0,
+     "red": 0,
+     "jaccard": 1.0
+    },
+    "Delhi IGI": {
+     "flagged": 0,
+     "events": 0,
+     "red": 97,
+     "jaccard": 0.0
+    },
+    "Baltic": {
+     "flagged": 33,
+     "events": 2,
+     "red": 2039,
+     "jaccard": 0.6
+    },
+    "Eastern Mediterranean": {
+     "flagged": 14,
+     "events": 1,
+     "red": 1140,
+     "jaccard": 0.379
+    },
+    "Black Sea": {
+     "flagged": 5,
+     "events": 1,
+     "red": 554,
+     "jaccard": 1.0
+    },
+    "Strait of Hormuz": {
+     "flagged": 31,
+     "events": 1,
+     "red": 421,
+     "jaccard": 0.538
+    }
+   }
+  }
+ ],
+ "note": "No incident labels yet: stability only, no recall or false alarm rate."
+}

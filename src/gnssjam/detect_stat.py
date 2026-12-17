@@ -46,15 +46,15 @@ def load_hex_days(pattern="hex_day_clean_*.parquet"):
     return series, pos
 
 
-def flag_hex_days(series, window=WINDOW, z_min=Z_MIN):
+def flag_hex_days(series, window=WINDOW, z_min=Z_MIN, min_aircraft=MIN_AIRCRAFT_PER_HEX):
     """Return a list of dicts: one per flagged hex-day."""
     out = []
     for h, days in series.items():
         for d, (pct, n) in days.items():
-            if n < MIN_AIRCRAFT_PER_HEX or pct < MIN_PCT:
+            if n < min_aircraft or pct < MIN_PCT:
                 continue
             past = [days[d - timedelta(k)][0] for k in range(1, window + 1)
-                    if (d - timedelta(k)) in days and days[d - timedelta(k)][1] >= MIN_AIRCRAFT_PER_HEX]
+                    if (d - timedelta(k)) in days and days[d - timedelta(k)][1] >= min_aircraft]
             if len(past) < MIN_HISTORY:
                 continue
             med = float(np.median(past))

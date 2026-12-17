@@ -4,8 +4,8 @@
 
 ## Run the backfill (from your own PowerShell window)
 
-It downloads about 3.4 GB per day and takes about 11 minutes per day on this connection. The full list in
-`scripts/backfill_days.txt` is 156 days: roughly 28 hours and up to 500 GB of downloads, so trim the file if that
+It downloads about 3.4 GB per day and takes 6 to 11 minutes per day on this connection. The full list in
+`scripts/backfill_days.txt` is 156 days: 16 to 28 hours and up to 500 GB of downloads, so trim the file if that
 is too much. Stop with Ctrl+C at any time; run it again to continue. Keep the PC awake while it runs.
 
 Use a normal folder (the session's copy of the repo may not be visible to your terminal):
@@ -62,7 +62,7 @@ are recalculated when those sessions start.
 | 2 | 1 | 2026-12-17 01:52 | Coverage states on every map: no coverage, too few aircraft, clean, degraded, suspected spoofing | `coverage.py`, `render.py`, `app/`, `make_gif.py`, tests | Why "no data" is not "clean" | 2 | [x] |
 | 3 | 1 | 2026-12-17 02:34 | `scripts/backfill.py`: resumable streaming aggregation, disk guard, log, raw deletion | `extract.py`, `scripts/`, tests | What each per-day table holds and why raw files can be deleted | 2 | [x] |
 | 4 | 1 | 2026-12-17 03:47 | Run backfill on 2 days, record size and time, India coverage, background command | `scripts/`, `docs/PLAN.md`, `docs/INDIA_COVERAGE.md` | How the sampling plan follows from the measurements | 1-2 | [x] |
-| 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [ ] |
+| 5 | 1 | 2026-12-17 04:31 | Threshold sensitivity sweep and plots (no label metrics yet) | `sensitivity.py`, `docs/SENSITIVITY.md`, tests | Which outputs are stable and which swing | 2 | [x] |
 | 6 | 1 | 2026-12-17 05:38 | Isolation Forest as a comparison: overlap and what the forest flags instead | `compare_ml.py`, `docs/DETECTOR_COMPARISON.md` | Why the simple detector held up | 1 | [ ] |
 | 7 | 1 | 2026-12-17 06:04 | Field guide base: `style.css`, `site.js`, `figures.js`, cover, chapters 00-02 | `docs/*.html`, `docs/assets/`, `scripts/guide_data.py` | Chapters 00-02 | 2-3 | [ ] |
 | 8 | 1 | 2026-12-17 07:13 | Field guide chapters 03-05, browser check at 1440px and 400px, phase 1 report | `docs/*.html`, `docs/assets/` | Chapters 03-05 | 2 | [ ] |
@@ -95,6 +95,11 @@ are recalculated when those sessions start.
   block have a shorter baseline.
 - **India.** No coverage at all around Amritsar/Jammu on the two days checked (`docs/INDIA_COVERAGE.md`), so only
   one India-period block is kept besides the Delhi one.
+- **UTC fix (chunk 5).** DuckDB was truncating timestamps in the PC's local zone (IST), splitting each day in two
+  and changing every published count. All queries now go through `gnssjam.db.connect()` (UTC), everything was
+  regenerated and the docs corrected.
+- **Sensitivity (A4).** Defaults kept. NACp cutoff and minimum aircraft are the sensitive ones
+  (`docs/SENSITIVITY.md`). Recall and false alarm rates wait for the labels in phase 2.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.
