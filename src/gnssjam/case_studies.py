@@ -53,6 +53,28 @@ def level(series, box, day):
     return (round(num / den, 2) if den else None), red, judged
 
 
+def full_res_jumps(day, box):
+    """Distinct aircraft with an impossible-speed jump inside box on a backfilled day (full-resolution track data).
+
+    Only days with a real jumps table (12 June and 5 November 2025) give a number, others None. Test addresses, shared-address
+    jumps over 3,000 km and network-computed positions are excluded, as in spoofing.py."""
+    from gnssjam import db
+    from gnssjam.spoofing import MAX_JUMP_KM, PLACEHOLDER_ICAOS, TRUSTED_SOURCES
+
+    path = DAYS_DIR / day.isoformat() / "jumps.parquet"
+    if not path.exists() or day not in LOCALISE_DAYS:
+        return None
+    la0, la1, lo0, lo1 = box
+    bad = ", ".join(f"'{i}'" for i in sorted(PLACEHOLDER_ICAOS))
+    ok = ", ".join(f"'{i}'" for i in sorted(TRUSTED_SOURCES))
+    km = ("12742 * asin(sqrt(least(1.0, pow(sin(radians(lat1 - lat0) / 2), 2) + cos(radians(lat1)) * cos(radians(lat0)) "
+          "* pow(sin(radians(lon1 - lon0) / 2), 2))))")
+    r = db.connect().execute(f"""select count(distinct icao) from (select *, {km} as km from read_parquet('{path.as_posix()}'))
+        where lat1 between {la0} and {la1} and lon1 between {lo0} and {lo1} and km <= {MAX_JUMP_KM} and icao not in ({bad})
+          and (source in ({ok}) or source is null)""").fetchone()
+    return int(r[0])
+
+
 def box_of(hx, boxes):
     lat, lon = h3.cell_to_latlng(hx)
     return [n for n, (a, b, c, d) in boxes.items() if a <= lat <= b and c <= lon <= d]
@@ -64,6 +86,7 @@ def build():
     series = sensitivity.hex_days(con, 8, 0.5)
     cov = json.loads((DOCS_DIR / "assets" / "data" / "region_coverage.json").read_text(encoding="utf-8"))["days"]
     spoof = spoof_report.hex_days()
+    scanned = {d for d, _ in spoof}  # days the spoofing scan has run on; others are unknown, not zero
     rows = labels.read_incidents()
     out = {"days": [d.isoformat() for d in days], "studies": {}, "controls": {}}
     for name, box in CONTROL_BOXES.items():
@@ -76,8 +99,9 @@ def build():
             for d in days:
                 lvl, red, judged = level(series, box, d)
                 c = cov.get(bname, {}).get(d.isoformat())
-                sp = sum(spoof_report.suspected(r) for (dd, hx), r in spoof.items() if dd == d and box_of(hx, {bname: box}))
-                per_day[d.isoformat()] = {"degraded_pct": lvl, "red_hexes": red, "judged_hexes": judged, "suspected_spoofing_hexes": sp,
+                sp = (sum(spoof_report.suspected(r) for (dd, hx), r in spoof.items() if dd == d and box_of(hx, {bname: box}))
+                      if d in scanned else None)
+                per_day[d.isoformat()] = {"degraded_pct": lvl, "red_hexes": red, "judged_hexes": judged, "suspected_spoofing_hexes": sp, "jump_aircraft_full_res": full_res_jumps(d, box),
                                           "coverage": c and {k: c[k] for k in ("no_coverage_pct", "too_few_pct", "judged_pct", "reports")}}
             entry["boxes"][bname] = {"bounds": list(box), "per_day": per_day, "localisation": [localise_box(d, box) for d in LOCALISE_DAYS],
                                      "events": [e for e in ev if any(box_of(h, {bname: box}) for h in e["hexes"])]}

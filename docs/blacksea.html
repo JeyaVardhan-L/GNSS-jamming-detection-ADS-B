@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: Black Sea · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">15 · Case study: Black Sea</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 15</span>
+  <h2>Case study: Black Sea</h2>
+  <p class="lede">Heavy and steady interference, one regulator source, and a localisation result that needs care.</p>
+</header>
+<div class="prose measure">
+<p><strong>What the sources say.</strong> The only source in the label file for this region is EASA's safety information bulletin 2022-02R3, which names the Black Sea region among those with GNSS interference reports. It gives no dates or counts for a specific event, so the label is an aggregate that cannot score the detector (<code>docs/LABELS.md</code>). No other Black Sea document was read for this project, so nothing more is claimed about who is responsible or where the sources sit.</p>
+<p><strong>What our data shows.</strong> The Black Sea box (41 to 46 N, 29 to 41 E) was <span data-n="cs_black_min">28%</span> to <span data-n="cs_black_max">35%</span> degraded on every day from 12 to 22 June 2025 and <span data-n="cs_black_nov">22%</span> on 5 November 2025. Only about a fifth of that box could be judged (most of it is sea or closed airspace with no receivers in range), so the figure describes the judged part, mostly the southwest and the Turkish coast. That is the highest steady level of the four regions, and about forty times the contiguous US control (<span data-n="cs_us_june">0.8%</span>).</p>
+</div>
+<figure class="fig" data-fig="casestudy" data-study="black_sea" data-boxes="Black Sea">
+  <span class="fig-label">FIG_013</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Degraded share per day</b>Pick a day to read coverage, red hexagons and the control that day.</figcaption>
+</figure>
+<div class="prose measure">
+<p><strong>Events.</strong> <span data-n="cs_black_events">2</span> events, both on 20 to 22 June, with a peak degraded share of <span data-n="cs_black_peak">94%</span> in the worst hexagon. They are rises on top of a high baseline.</p>
+<p><strong>Spoofing.</strong> No hexagon-day was flagged as suspected spoofing by the scan. In the full-resolution tracks for 12 June, <span data-n="cs_black_jumps_june">16</span> aircraft had an impossible-speed jump in the box, and <span data-n="cs_black_jumps_nov">17</span> on 5 November. Those are single-check counts, not a spoofing verdict, and the combined rule needs jumps, clusters and a share of aircraft together.</p>
+<p><strong>Localisation.</strong> On 12 June the multi-jammer fit gives <span data-n="cs_black_clusters">3</span> clusters, all between 41.5 and 42.5 N and 31.6 and 32.7 E, near the Turkish coast. The same area, roughly, appears on 5 November. Treat this as a caution, not a finding: aircraft cross the sea along a few airways, so transition points can pile up where the routes meet the edge of the affected zone, and the fit places a source near that edge. The 90% region and the weak-jammer failure case in chapter 12 apply here in full.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Why report a place for the interference if you do not trust it?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>I report the estimate with its limits. Where aircraft fly decides where the data can see, so a fit can say more about the routes than the source. I say that next to the number and never call it a jammer site.</p></div></div>
+</div>
+<nav class="pager measure"><a href="emed-hormuz.html">&larr; 14 · Case study: Eastern Mediterranean and the Strait of Hormuz</a><a href="india.html">16 · Case study: India &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

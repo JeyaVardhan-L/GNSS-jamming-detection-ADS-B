@@ -29,6 +29,7 @@
        "red_hexes": 129,
        "judged_hexes": 187,
        "suspected_spoofing_hexes": 6,
+       "jump_aircraft_full_res": 179,
        "coverage": {
         "no_coverage_pct": 10.4,
         "too_few_pct": 26.0,
@@ -41,6 +42,7 @@
        "red_hexes": 151,
        "judged_hexes": 202,
        "suspected_spoofing_hexes": 7,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 13.6,
         "too_few_pct": 20.1,
@@ -53,6 +55,7 @@
        "red_hexes": 145,
        "judged_hexes": 194,
        "suspected_spoofing_hexes": 8,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 15.6,
         "too_few_pct": 19.5,
@@ -65,6 +68,7 @@
        "red_hexes": 142,
        "judged_hexes": 188,
        "suspected_spoofing_hexes": 7,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 12.7,
         "too_few_pct": 23.7,
@@ -77,6 +81,7 @@
        "red_hexes": 149,
        "judged_hexes": 210,
        "suspected_spoofing_hexes": 8,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 11.0,
         "too_few_pct": 19.8,
@@ -89,6 +94,7 @@
        "red_hexes": 118,
        "judged_hexes": 214,
        "suspected_spoofing_hexes": 5,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 9.4,
         "too_few_pct": 15.9,
@@ -101,6 +107,7 @@
        "red_hexes": 156,
        "judged_hexes": 216,
        "suspected_spoofing_hexes": 7,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 8.4,
         "too_few_pct": 19.5,
@@ -113,6 +120,7 @@
        "red_hexes": 136,
        "judged_hexes": 190,
        "suspected_spoofing_hexes": 6,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 12.3,
         "too_few_pct": 20.1,
@@ -125,6 +133,7 @@
        "red_hexes": 150,
        "judged_hexes": 222,
        "suspected_spoofing_hexes": 9,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 10.1,
         "too_few_pct": 15.3,
@@ -137,6 +146,7 @@
        "red_hexes": 148,
        "judged_hexes": 230,
        "suspected_spoofing_hexes": 10,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 10.1,
         "too_few_pct": 13.0,
@@ -149,6 +159,7 @@
        "red_hexes": 131,
        "judged_hexes": 192,
        "suspected_spoofing_hexes": 2,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 9.4,
         "too_few_pct": 24.0,
@@ -160,7 +171,8 @@
        "degraded_pct": 6.52,
        "red_hexes": 68,
        "judged_hexes": 247,
-       "suspected_spoofing_hexes": 0,
+       "suspected_spoofing_hexes": null,
+       "jump_aircraft_full_res": 51,
        "coverage": {
         "no_coverage_pct": 7.5,
         "too_few_pct": 12.3,
@@ -277,6 +289,7 @@
        "red_hexes": 4,
        "judged_hexes": 127,
        "suspected_spoofing_hexes": 1,
+       "jump_aircraft_full_res": 40,
        "coverage": {
         "no_coverage_pct": 4.6,
         "too_few_pct": 12.4,
@@ -289,6 +302,7 @@
        "red_hexes": 61,
        "judged_hexes": 125,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 10.5,
         "too_few_pct": 7.8,
@@ -301,6 +315,7 @@
        "red_hexes": 52,
        "judged_hexes": 101,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.6,
         "too_few_pct": 12.4,
@@ -313,6 +328,7 @@
        "red_hexes": 49,
        "judged_hexes": 107,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 18.3,
         "too_few_pct": 10.5,
@@ -325,6 +341,7 @@
        "red_hexes": 53,
        "judged_hexes": 109,
        "suspected_spoofing_hexes": 4,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 14.4,
         "too_few_pct": 14.4,
@@ -337,6 +354,7 @@
        "red_hexes": 54,
        "judged_hexes": 112,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 14.4,
         "too_few_pct": 12.4,
@@ -349,6 +367,7 @@
        "red_hexes": 46,
        "judged_hexes": 118,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 10.5,
         "too_few_pct": 12.4,
@@ -361,6 +380,7 @@
        "red_hexes": 68,
        "judged_hexes": 119,
        "suspected_spoofing_hexes": 4,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 9.8,
         "too_few_pct": 11.8,
@@ -373,6 +393,7 @@
        "red_hexes": 68,
        "judged_hexes": 126,
        "suspected_spoofing_hexes": 8,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 7.2,
         "too_few_pct": 10.5,
@@ -385,6 +406,7 @@
        "red_hexes": 41,
        "judged_hexes": 122,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 11.1,
         "too_few_pct": 9.2,
@@ -397,6 +419,7 @@
        "red_hexes": 30,
        "judged_hexes": 124,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 9.8,
         "too_few_pct": 9.2,
@@ -408,7 +431,8 @@
        "degraded_pct": 1.04,
        "red_hexes": 2,
        "judged_hexes": 128,
-       "suspected_spoofing_hexes": 0,
+       "suspected_spoofing_hexes": null,
+       "jump_aircraft_full_res": 7,
        "coverage": {
         "no_coverage_pct": 5.2,
         "too_few_pct": 11.1,
@@ -502,6 +526,7 @@
        "red_hexes": 2,
        "judged_hexes": 74,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": 3,
        "coverage": {
         "no_coverage_pct": 19.3,
         "too_few_pct": 12.8,
@@ -514,6 +539,7 @@
        "red_hexes": 0,
        "judged_hexes": 52,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 39.4,
         "too_few_pct": 12.8,
@@ -526,6 +552,7 @@
        "red_hexes": 5,
        "judged_hexes": 48,
        "suspected_spoofing_hexes": 2,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 52.3,
         "too_few_pct": 3.7,
@@ -538,6 +565,7 @@
        "red_hexes": 2,
        "judged_hexes": 47,
        "suspected_spoofing_hexes": 1,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 53.2,
         "too_few_pct": 3.7,
@@ -550,6 +578,7 @@
        "red_hexes": 7,
        "judged_hexes": 47,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 48.6,
         "too_few_pct": 8.3,
@@ -562,6 +591,7 @@
        "red_hexes": 4,
        "judged_hexes": 49,
        "suspected_spoofing_hexes": 3,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 48.6,
         "too_few_pct": 6.4,
@@ -574,6 +604,7 @@
        "red_hexes": 20,
        "judged_hexes": 47,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 50.5,
         "too_few_pct": 6.4,
@@ -586,6 +617,7 @@
        "red_hexes": 16,
        "judged_hexes": 45,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 51.4,
         "too_few_pct": 7.3,
@@ -598,6 +630,7 @@
        "red_hexes": 16,
        "judged_hexes": 46,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 45.0,
         "too_few_pct": 12.8,
@@ -610,6 +643,7 @@
        "red_hexes": 19,
        "judged_hexes": 46,
        "suspected_spoofing_hexes": 1,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 42.2,
         "too_few_pct": 14.7,
@@ -622,6 +656,7 @@
        "red_hexes": 26,
        "judged_hexes": 52,
        "suspected_spoofing_hexes": 1,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 40.4,
         "too_few_pct": 11.9,
@@ -633,7 +668,8 @@
        "degraded_pct": 1.74,
        "red_hexes": 3,
        "judged_hexes": 91,
-       "suspected_spoofing_hexes": 0,
+       "suspected_spoofing_hexes": null,
+       "jump_aircraft_full_res": 0,
        "coverage": {
         "no_coverage_pct": 12.8,
         "too_few_pct": 3.7,
@@ -702,6 +738,7 @@
        "red_hexes": 46,
        "judged_hexes": 53,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": 16,
        "coverage": {
         "no_coverage_pct": 67.2,
         "too_few_pct": 13.9,
@@ -714,6 +751,7 @@
        "red_hexes": 49,
        "judged_hexes": 51,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 62.4,
         "too_few_pct": 19.9,
@@ -726,6 +764,7 @@
        "red_hexes": 46,
        "judged_hexes": 48,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 62.7,
         "too_few_pct": 20.6,
@@ -738,6 +777,7 @@
        "red_hexes": 45,
        "judged_hexes": 52,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 65.5,
         "too_few_pct": 16.4,
@@ -750,6 +790,7 @@
        "red_hexes": 48,
        "judged_hexes": 52,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 66.6,
         "too_few_pct": 15.3,
@@ -762,6 +803,7 @@
        "red_hexes": 47,
        "judged_hexes": 52,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 66.6,
         "too_few_pct": 15.3,
@@ -774,6 +816,7 @@
        "red_hexes": 47,
        "judged_hexes": 49,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 71.4,
         "too_few_pct": 11.5,
@@ -786,6 +829,7 @@
        "red_hexes": 49,
        "judged_hexes": 54,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 59.2,
         "too_few_pct": 22.0,
@@ -798,6 +842,7 @@
        "red_hexes": 55,
        "judged_hexes": 59,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 59.9,
         "too_few_pct": 19.5,
@@ -810,6 +855,7 @@
        "red_hexes": 37,
        "judged_hexes": 41,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 73.9,
         "too_few_pct": 11.8,
@@ -822,6 +868,7 @@
        "red_hexes": 37,
        "judged_hexes": 43,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 74.2,
         "too_few_pct": 10.8,
@@ -833,7 +880,8 @@
        "degraded_pct": 22.4,
        "red_hexes": 39,
        "judged_hexes": 44,
-       "suspected_spoofing_hexes": 0,
+       "suspected_spoofing_hexes": null,
+       "jump_aircraft_full_res": 17,
        "coverage": {
         "no_coverage_pct": 69.0,
         "too_few_pct": 15.7,
@@ -948,6 +996,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": 0,
        "coverage": {
         "no_coverage_pct": 28.6,
         "too_few_pct": 7.1,
@@ -960,6 +1009,7 @@
        "red_hexes": 0,
        "judged_hexes": 10,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 7.1,
@@ -972,6 +1022,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 14.3,
@@ -984,6 +1035,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 14.3,
         "too_few_pct": 21.4,
@@ -996,6 +1048,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 14.3,
         "too_few_pct": 21.4,
@@ -1008,6 +1061,7 @@
        "red_hexes": 0,
        "judged_hexes": 10,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 7.1,
@@ -1020,6 +1074,7 @@
        "red_hexes": 0,
        "judged_hexes": 10,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 7.1,
@@ -1032,6 +1087,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 14.3,
@@ -1044,6 +1100,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 14.3,
@@ -1056,6 +1113,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 14.3,
@@ -1068,6 +1126,7 @@
        "red_hexes": 0,
        "judged_hexes": 9,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 21.4,
         "too_few_pct": 14.3,
@@ -1079,7 +1138,8 @@
        "degraded_pct": 2.66,
        "red_hexes": 1,
        "judged_hexes": 12,
-       "suspected_spoofing_hexes": 0,
+       "suspected_spoofing_hexes": null,
+       "jump_aircraft_full_res": 8,
        "coverage": {
         "no_coverage_pct": 7.1,
         "too_few_pct": 7.1,
@@ -1142,6 +1202,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": 0,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1154,6 +1215,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1166,6 +1228,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1178,6 +1241,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1190,6 +1254,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1202,6 +1267,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1214,6 +1280,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1226,6 +1293,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1238,6 +1306,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1250,6 +1319,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1262,6 +1332,7 @@
        "red_hexes": 0,
        "judged_hexes": 0,
        "suspected_spoofing_hexes": 0,
+       "jump_aircraft_full_res": null,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,
@@ -1273,7 +1344,8 @@
        "degraded_pct": null,
        "red_hexes": 0,
        "judged_hexes": 0,
-       "suspected_spoofing_hexes": 0,
+       "suspected_spoofing_hexes": null,
+       "jump_aircraft_full_res": 0,
        "coverage": {
         "no_coverage_pct": 100.0,
         "too_few_pct": 0.0,

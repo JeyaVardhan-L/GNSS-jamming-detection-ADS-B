@@ -481,7 +481,7 @@
             out.body.textContent = k + ': ' + (pct === null ? 'no hexagon here had enough aircraft to judge, so nothing can be said.' :
               pct.toFixed(1) + '% of aircraft in judged hexagons were degraded, ' + v.red_hexes + ' of ' + v.judged_hexes + ' judged hexagons were red.') +
               (cov ? ' Coverage: ' + cov.no_coverage_pct + '% of the box heard nothing, ' + cov.too_few_pct + '% too few aircraft, ' + cov.judged_pct + '% judged.' : '') +
-              ' Suspected spoofing hexagons: ' + v.suspected_spoofing_hexes + '. Contiguous US control that day: ' + (ctl[k] === null ? 'n/a' : ctl[k].toFixed(1) + '%') + '.' +
+              (pct === null ? ' Spoofing cannot be assessed here.' : v.suspected_spoofing_hexes === null ? ' Spoofing scan not run on this day.' : ' Suspected spoofing hexagons: ' + v.suspected_spoofing_hexes + '.') + (v.jump_aircraft_full_res === null ? '' : ' Aircraft with an impossible-speed jump in full-resolution tracks: ' + v.jump_aircraft_full_res + '.') + ' Contiguous US control that day: ' + (ctl[k] === null ? 'n/a' : ctl[k].toFixed(1) + '%') + '.' +
               (k > '2025-07' ? ' This day stands alone: the detector has no 7-day history for it.' : '');
           }
           row.addEventListener('click', pick);
