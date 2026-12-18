@@ -48,6 +48,8 @@
   "spoof_baltic": 84,
   "spoof_emed": 39,
   "spoof_gulf": 9,
+  "spoof_total": 142,
+  "spoof_other": 10,
   "spoof_us": 0,
   "spoof_iberia": 0,
   "spoof_us_alt": "22,248",

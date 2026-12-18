@@ -564,6 +564,8 @@ window.SOURCE_DATA = [
 "        \"spoof_baltic\": spoof[\"regions\"][\"Baltic / Kaliningrad / Gulf of Finland\"][\"suspected_hex_days\"],",
 "        \"spoof_emed\": spoof[\"regions\"][\"Eastern Mediterranean / Levant\"][\"suspected_hex_days\"],",
 "        \"spoof_gulf\": spoof[\"regions\"][\"Strait of Hormuz\"][\"suspected_hex_days\"],",
+"        \"spoof_total\": spoof[\"suspected_hex_days\"],",
+"        \"spoof_other\": spoof[\"suspected_hex_days\"] - sum(spoof[\"regions\"][k][\"suspected_hex_days\"] for k in (\"Baltic / Kaliningrad / Gulf of Finland\", \"Eastern Mediterranean / Levant\", \"Strait of Hormuz\")),",
 "        \"spoof_us\": spoof[\"regions\"][\"Control: contiguous US\"][\"suspected_hex_days\"],",
 "        \"spoof_iberia\": spoof[\"regions\"][\"Control: Iberia + France\"][\"suspected_hex_days\"],",
 "        \"spoof_us_alt\": f\"{spoof['regions']['Control: contiguous US']['altitude']:,}\",",
@@ -681,7 +683,7 @@ window.SOURCE_DATA = [
 "         \"expect\": f\"A JSON block per detector. For the statistical detector: alerts {n['alerts_stat']}, recall 1.0 over {n['labels_scored']} scored labels, control false alarm rate {n['ctl_fa_stat']}. Rerunning on the same days reproduced the file exactly.\",",
 "         \"cost\": \"About 6 minutes.\"},",
 "        {\"title\": \"Spoofing summary\", \"cmd\": [\".\\\\.venv\\\\Scripts\\\\python.exe -X utf8 -m gnssjam.spoof_report\"],",
-"         \"expect\": f\"One line per region with jump, cluster and altitude counts, ending with 'all suspected hex-days: {n['spoof_baltic'] + n['spoof_emed'] + n['spoof_gulf']}' (Baltic {n['spoof_baltic']}, Eastern Mediterranean {n['spoof_emed']}, Gulf {n['spoof_gulf']}, none in the controls).\",",
+"         \"expect\": f\"One line per region with jump, cluster and altitude counts, ending with 'all suspected hex-days: {n['spoof_total']}' (Baltic {n['spoof_baltic']}, Eastern Mediterranean {n['spoof_emed']}, Gulf {n['spoof_gulf']}, none in the controls; the remaining {n['spoof_other']} are outside every named region).\",",
 "         \"cost\": \"A minute or two once the per-day spoofing files exist (python -m gnssjam.spoof_scan builds them, about 74 seconds per day).\"},",
 "        {\"title\": \"Case studies and trends\", \"cmd\": [\".\\\\.venv\\\\Scripts\\\\python.exe -X utf8 -m gnssjam.case_studies\", \".\\\\.venv\\\\Scripts\\\\python.exe -X utf8 -m gnssjam.trends\"],",
 "         \"expect\": f\"case_studies prints one line per region with the degraded share for every processed day. trends prints the blocks ({n['tr_blocks']}), the number of events ({n['tr_events']}) and the baseline comparison.\",",
@@ -743,27 +745,27 @@ window.SOURCE_DATA = [
 },
 {
 "start": 48,
-"end": 239,
+"end": 241,
 "note": "Returns (guide.json content, map.json content). Needs data/processed."
 },
 {
-"start": 240,
-"end": 250,
+"start": 242,
+"end": 252,
 "note": "Writes each number into its `data-n` span and each code excerpt into its `data-code` block, page by page. Returns how many pages changed."
 },
 {
-"start": 251,
-"end": 293,
+"start": 253,
+"end": 295,
 "note": "Steps of chapter 21: command, what to expect, cost. Observed figures come from the backfill log and guide numbers."
 },
 {
-"start": 294,
-"end": 312,
+"start": 296,
+"end": 314,
 "note": "Computes `guide.json`, `map.json` and `runbook.json`, then fills the pages. With `--fill` it skips the computation and only fills."
 },
 {
-"start": 313,
-"end": 314,
+"start": 315,
+"end": 316,
 "note": "Entry point: runs when the file is executed as a script."
 }
 ]
@@ -865,7 +867,7 @@ window.SOURCE_DATA = [
 "        f\"With a weak jammer. If the interference reaches only part of the radio horizon, the fixed-horizon fit is wrong by {n['loc_weak_fixed']} km. Fitting the scale fixes it on simulations. The residual of the fit is the only warning.\",",
 "        \"src/gnssjam/locate_nls.py#fit_nls\")",
 "    add(\"Localisation\", \"Why did you drop the old method?\",",
-"        f\"On real Baltic data two runs with the same settings gave locations hundreds of kilometres apart, and the second was {n['loc_real_dist']} km from the new method's estimate, because its subsample changed with database row order. A method that is not repeatable cannot be trusted. It remains in the repository for comparison.\",",
+"        f\"On real Baltic data, two runs with the same settings put it 459 km from the new method's estimate in one run and {n['loc_real_dist']} km in the next (the first figure is recorded in docs/LOCALISATION.md). Its subsample changed with database row order. A method that is not repeatable cannot be trusted. It remains in the repository for comparison.\",",
 "        \"src/gnssjam/locate.py#load_reports\")",
 "    add(\"Validation\", \"How did you validate the detector?\",",
 "        f\"With {n['labels_n']} labelled public incidents, of which {n['labels_scored']} have a date and place inside the data window. It found all four, with {n['ctl_fa_stat']} false alarms in quiet control regions. A plain red threshold raised {n['ctl_flagged_naive']} alerts there against {n['ctl_flagged_stat']}.\",",

@@ -159,7 +159,7 @@ window.QUESTIONS = [
  {
   "cat": "Localisation",
   "q": "Why did you drop the old method?",
-  "a": "<p>On real Baltic data two runs with the same settings gave locations hundreds of kilometres apart, and the second was 211 km from the new method's estimate, because its subsample changed with database row order. A method that is not repeatable cannot be trusted. It remains in the repository for comparison.</p>",
+  "a": "<p>On real Baltic data, two runs with the same settings put it 459 km from the new method's estimate in one run and 211 km in the next (the first figure is recorded in docs/LOCALISATION.md). Its subsample changed with database row order. A method that is not repeatable cannot be trusted. It remains in the repository for comparison.</p>",
   "src": "src/gnssjam/locate.py#load_reports"
  },
  {

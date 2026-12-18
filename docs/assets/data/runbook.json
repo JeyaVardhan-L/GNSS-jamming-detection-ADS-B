@@ -48,7 +48,7 @@
   "cmd": [
    ".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.spoof_report"
   ],
-  "expect": "One line per region with jump, cluster and altitude counts, ending with 'all suspected hex-days: 132' (Baltic 84, Eastern Mediterranean 39, Gulf 9, none in the controls).",
+  "expect": "One line per region with jump, cluster and altitude counts, ending with 'all suspected hex-days: 142' (Baltic 84, Eastern Mediterranean 39, Gulf 9, none in the controls; the remaining 10 are outside every named region).",
   "cost": "A minute or two once the per-day spoofing files exist (python -m gnssjam.spoof_scan builds them, about 74 seconds per day)."
  },
  {

@@ -90,7 +90,7 @@ def questions(n: dict) -> list:
         f"With a weak jammer. If the interference reaches only part of the radio horizon, the fixed-horizon fit is wrong by {n['loc_weak_fixed']} km. Fitting the scale fixes it on simulations. The residual of the fit is the only warning.",
         "src/gnssjam/locate_nls.py#fit_nls")
     add("Localisation", "Why did you drop the old method?",
-        f"On real Baltic data two runs with the same settings gave locations hundreds of kilometres apart, and the second was {n['loc_real_dist']} km from the new method's estimate, because its subsample changed with database row order. A method that is not repeatable cannot be trusted. It remains in the repository for comparison.",
+        f"On real Baltic data, two runs with the same settings put it 459 km from the new method's estimate in one run and {n['loc_real_dist']} km in the next (the first figure is recorded in docs/LOCALISATION.md). Its subsample changed with database row order. A method that is not repeatable cannot be trusted. It remains in the repository for comparison.",
         "src/gnssjam/locate.py#load_reports")
     add("Validation", "How did you validate the detector?",
         f"With {n['labels_n']} labelled public incidents, of which {n['labels_scored']} have a date and place inside the data window. It found all four, with {n['ctl_fa_stat']} false alarms in quiet control regions. A plain red threshold raised {n['ctl_flagged_naive']} alerts there against {n['ctl_flagged_stat']}.",
