@@ -114,6 +114,15 @@ LOCALISE_DAYS = [date(2025, 6, 12), date(2025, 11, 5)]  # days with full-resolut
 PAD_DEG = 4.0  # transitions up to about 400 km outside the box can belong to a jammer inside it
 
 
+MIN_BOOT = 12  # transitions needed near a cluster before a bootstrap region is reported
+
+
+def _near(t, m, tol_km=45.0):
+    """Transitions whose horizon circle passes within tol_km (3 sigma) of the cluster estimate."""
+    d = locate_nls.haversine_km(t["lat"], t["lon"], m["lat"], m["lon"])
+    return abs(d - locate_nls.horizon_km(t["alt_m"])) < tol_km
+
+
 def localise_box(day, box, pad=PAD_DEG):
     """Transition-point localisation for one box and day. Returns None when too few transitions.
 
@@ -130,8 +139,13 @@ def localise_box(day, box, pad=PAD_DEG):
     out["single_rms_km"] = round(single["rms_km"], 1)
     for m in locate_nls.fit_multi(t["lat"], t["lon"], t["alt_m"]):
         inside = la0 <= m["lat"] <= la1 and lo0 <= m["lon"] <= lo1
+        near = _near(t, m)
+        radius = None
+        if near.sum() >= MIN_BOOT:
+            b = locate_nls.bootstrap_region(t["lat"][near], t["lon"][near], t["alt_m"][near], n_boot=60)
+            radius = round(b["radius_km"], 0)
         out["clusters"].append({"lat": round(m["lat"], 2), "lon": round(m["lon"], 2), "inliers": m["inliers"], "rms_km": round(m["rms_km"], 1),
-                                "inside_box": bool(inside)})
+                                "radius90_km": radius, "inside_box": bool(inside)})
     return out
 
 

@@ -31,6 +31,19 @@ def load():
     return hexes, events, jam, meta, cov
 
 
+STUDY_NAMES = {"baltic": "Baltic / Kaliningrad", "emed_mideast": "Eastern Mediterranean and Hormuz",
+               "black_sea": "Black Sea", "india": "India (Delhi, Amritsar / Jammu)"}
+
+
+@st.cache_data
+def load_case_studies():
+    cs = json.loads((DEMO / "case_studies.json").read_text(encoding="utf-8"))
+    val = json.loads((DEMO / "validation.json").read_text(encoding="utf-8"))
+    src = json.loads((DEMO / "sources.json").read_text(encoding="utf-8"))
+    loc = pd.read_parquet(DEMO / "localisation.parquet")
+    return cs, val, src, loc
+
+
 @st.cache_data
 def load_spoofing():
     p = DEMO / "spoofing.parquet"
@@ -50,6 +63,7 @@ def no_coverage_lines(day):
 
 
 hexes, events, jam, meta, cov = load()
+cs, val, src, loc = load_case_studies()
 days = sorted(hexes["day"].unique())
 
 st.title("📡 Where is satellite navigation being jammed?")
@@ -75,11 +89,14 @@ LEGEND = "".join([
 
 with st.sidebar:
     st.header("Controls")
+    study = st.selectbox("View", ["world"] + list(STUDY_NAMES), format_func=lambda k: "World" if k == "world" else STUDY_NAMES[k])
     day = st.select_slider("Day (UTC)", options=days, value=date(2025, 6, 15), format_func=lambda d: d.strftime("%d %b %Y"))
     show_cov = st.checkbox("Coverage (where we could judge at all)", True)
     show_hex = st.checkbox("Degraded hexes", True)
     show_events = st.checkbox("Detected new events (outlined)", True)
-    show_jam = st.checkbox("Jammer estimates + uncertainty", True)
+    show_jam = st.checkbox("Interference source estimates (blue) with 90% region", True)
+    loc_day = st.selectbox("Estimates from day", cs["days"] and [d for d in cs["days"] if d in set(loc["day"])],
+                           format_func=lambda d: pd.Timestamp(d).strftime("%d %b %Y"))
     show_spoof = st.checkbox("Suspected spoofing (separate layer)", True)
     only_confirmed = st.checkbox("Only events confirmed by ML too", False)
     st.markdown(LEGEND, unsafe_allow_html=True)
@@ -110,15 +127,20 @@ if show_hex:
         get_hexagon="hex", get_fill_color="fill", get_line_color="line" if show_events else [0, 0, 0, 0],
         line_width_min_pixels=2, stroked=True, filled=True, extruded=False, pickable=True,
     ))
-if show_jam and len(jam):
-    j = jam.copy()
-    j["radius_m"] = j["radius_km"] * 1000
-    j["tip"] = j.apply(lambda r: f"{r['label']}: ({r['lat']:.2f}, {r['lon']:.2f}) ± {r['radius_km']:.0f} km", axis=1)
-    layers.append(pdk.Layer("ScatterplotLayer", j, get_position=["lon", "lat"], get_radius="radius_m",
-                            get_fill_color=[52, 152, 219, 50], get_line_color=[52, 152, 219, 255],
-                            stroked=True, line_width_min_pixels=2, pickable=True))
-    layers.append(pdk.Layer("ScatterplotLayer", j, get_position=["lon", "lat"], get_radius=4000,
-                            radius_min_pixels=4, get_fill_color=[255, 255, 255, 255], pickable=True))
+if show_jam:
+    j = loc[loc["day"] == loc_day]
+    if study != "world":
+        j = j[j["study"] == study]
+    j = j.assign(radius_m=j["radius90_km"].fillna(0) * 1000,
+                 tip=j.apply(lambda r: f"({r['lat']:.2f}, {r['lon']:.2f}), 90% region "
+                             + (f"{r['radius90_km']:.0f} km" if pd.notna(r["radius90_km"]) else "not computed (too few transitions)")
+                             + f", {r['inliers']} transitions", axis=1))
+    if len(j):
+        layers.append(pdk.Layer("ScatterplotLayer", j[j["radius_m"] > 0], get_position=["lon", "lat"], get_radius="radius_m",
+                                get_fill_color=[52, 152, 219, 50], get_line_color=[52, 152, 219, 255],
+                                stroked=True, line_width_min_pixels=2, pickable=True))
+        layers.append(pdk.Layer("ScatterplotLayer", j, get_position=["lon", "lat"], get_radius=4000,
+                                radius_min_pixels=4, get_fill_color=[255, 255, 255, 255], pickable=True))
 
 if show_spoof:
     sp = load_spoofing()
@@ -128,7 +150,12 @@ if show_spoof:
                                 get_line_color=[142, 91, 208, 255], stroked=True, line_width_min_pixels=2, filled=True, extruded=False))
 
 tooltip = {"html": "<b>{pct_txt}%</b> of {n_aircraft} aircraft degraded<br/>{tip}", "style": {"color": "white"}}
-view = pdk.ViewState(latitude=40, longitude=35, zoom=3.2)
+if study == "world":
+    view = pdk.ViewState(latitude=40, longitude=35, zoom=3.2)
+else:
+    bounds = [b["bounds"] for b in cs["studies"][study]["boxes"].values()]
+    view = pdk.ViewState(latitude=sum(b[0] + b[1] for b in bounds) / (2 * len(bounds)),
+                         longitude=sum(b[2] + b[3] for b in bounds) / (2 * len(bounds)), zoom=5 if study != "emed_mideast" else 4.2)
 st.pydeck_chart(pdk.Deck(layers=layers, initial_view_state=view, map_style="dark", tooltip=tooltip), use_container_width=True)
 
 c1, c2, c3 = st.columns(3)
@@ -147,11 +174,50 @@ with left:
     else:
         st.info("No new event active on this day. Persistently jammed areas are not 'new events'; they show as hexes.")
 with right:
-    st.subheader("Jammer location estimates")
-    t = jam.assign(**{"±km": jam["radius_km"].round(0)}).sort_values("radius_km")[["label", "day", "lat", "lon", "±km"]]
+    st.subheader("Source estimates (transition-point fit)")
+    t = loc if study == "world" else loc[loc["study"] == study]
+    t = t[["box", "day", "lat", "lon", "radius90_km", "inliers", "inside_box"]].rename(columns={"radius90_km": "90% km", "inside_box": "in box"})
     st.dataframe(t.round(2), hide_index=True, use_container_width=True)
-    st.caption("Circle = 95% likelihood region under a one-source, line-of-sight model. Wide circles mean the data "
-               "do not pin the source down.")
+    st.caption("Estimates under a strong-jammer, line-of-sight assumption with no ground truth. The 90% region comes from a bootstrap "
+               "of the transitions and ignores model error, so it is optimistic. These are not confirmed jammer sites.")
+
+if study != "world":
+    st.header(STUDY_NAMES[study])
+    st.markdown(
+        "The case-study boxes are ours, drawn only to summarise. **The processed days are 12 to 22 June 2025 and 5 November 2025. "
+        "Every other day is unsampled, which means unknown, not clean.**"
+    )
+    tab_time, tab_cov, tab_src, tab_val = st.tabs(["Over time", "Coverage and spoofing", "What the sources say", "Validation"])
+    boxes = cs["studies"][study]["boxes"]
+    with tab_time:
+        frame = pd.DataFrame({name: {pd.Timestamp(d): v["degraded_pct"] for d, v in b["per_day"].items()} for name, b in boxes.items()})
+        st.line_chart(frame, y_label="% of aircraft degraded (judged hexagons)")
+        st.caption("A missing point means no hexagon in the box had enough aircraft to judge that day.")
+        for name, b in boxes.items():
+            for e in b["events"]:
+                st.write(f"Event in {name}: {e['start']} to {e['end']}, {e['n_hexes']} hexagons, peak {e['peak_pct']}%")
+    with tab_cov:
+        rows = []
+        for name, b in boxes.items():
+            for d, v in b["per_day"].items():
+                c = v["coverage"] or {}
+                rows.append({"box": name, "day": d, "no coverage %": c.get("no_coverage_pct"), "too few %": c.get("too_few_pct"),
+                             "judged %": c.get("judged_pct"), "red hexes": v["red_hexes"],
+                             "suspected spoofing hexes": v["suspected_spoofing_hexes"], "aircraft with a jump": v["jump_aircraft_full_res"]})
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        st.caption("Blank spoofing means the spoofing scan was not run that day. Jump counts exist only for the two full-resolution days.")
+    with tab_src:
+        for r in [r for r in src if r["case_study"] == study]:
+            dates = f"{r['start']} to {r['end']}" if r["start"] else "dates not given"
+            st.markdown(f"**{r['id']}** ({r['confidence']} confidence, {r['granularity']}, {dates}): "
+                        f"[{r['source_title']}]({r['source_url']}). {r['notes']}")
+        st.caption("Aggregate reports are context only. They are never used as recall or false-alarm truth.")
+    with tab_val:
+        st.write(f"Dated and located incidents inside the data window: {sum(1 for p in val['per_incident'])}. "
+                 f"Detected: {sum(p['detected'] for p in val['per_incident'])}.")
+        st.dataframe(pd.DataFrame(val["per_incident"]), hide_index=True, use_container_width=True)
+        st.dataframe(pd.DataFrame(val["controls"]), hide_index=True, use_container_width=True)
+        st.caption("Control regions are places with good coverage and no reported interference. See docs/VALIDATION.md.")
 
 with st.expander("How to read this, and limits"):
     st.markdown(

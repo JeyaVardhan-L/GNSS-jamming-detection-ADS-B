@@ -8,5 +8,19 @@
   "degraded_nacp_below": 8,
   "source": "adsb.lol globe_history (ODbL 1.0), 2025-06-12..2025-06-22, faulty transponders removed",
   "n_events": 56,
-  "n_jammer_estimates": 13
+  "n_jammer_estimates": 13,
+  "case_study_days": [
+    "2025-06-12",
+    "2025-06-13",
+    "2025-06-14",
+    "2025-06-15",
+    "2025-06-16",
+    "2025-06-17",
+    "2025-06-18",
+    "2025-06-19",
+    "2025-06-20",
+    "2025-06-21",
+    "2025-06-22",
+    "2025-11-05"
+  ]
 }

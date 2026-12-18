@@ -192,6 +192,7 @@
          "lon": 19.37,
          "inliers": 139,
          "rms_km": 21.9,
+         "radius90_km": 9.0,
          "inside_box": true
         },
         {
@@ -199,6 +200,7 @@
          "lon": 19.47,
          "inliers": 121,
          "rms_km": 7.3,
+         "radius90_km": 9.0,
          "inside_box": true
         },
         {
@@ -206,6 +208,7 @@
          "lon": 19.83,
          "inliers": 166,
          "rms_km": 11.2,
+         "radius90_km": 5.0,
          "inside_box": true
         },
         {
@@ -213,6 +216,7 @@
          "lon": 19.8,
          "inliers": 57,
          "rms_km": 5.8,
+         "radius90_km": 5.0,
          "inside_box": true
         }
        ],
@@ -228,6 +232,7 @@
          "lon": 22.09,
          "inliers": 52,
          "rms_km": 21.5,
+         "radius90_km": 14.0,
          "inside_box": true
         },
         {
@@ -235,6 +240,7 @@
          "lon": 22.91,
          "inliers": 27,
          "rms_km": 12.1,
+         "radius90_km": 28.0,
          "inside_box": true
         }
        ],
@@ -452,6 +458,7 @@
          "lon": 33.45,
          "inliers": 40,
          "rms_km": 21.2,
+         "radius90_km": 8.0,
          "inside_box": true
         }
        ],
@@ -467,6 +474,7 @@
          "lon": 33.39,
          "inliers": 38,
          "rms_km": 14.6,
+         "radius90_km": 11.0,
          "inside_box": true
         },
         {
@@ -474,6 +482,7 @@
          "lon": 32.26,
          "inliers": 14,
          "rms_km": 19.3,
+         "radius90_km": 22.0,
          "inside_box": true
         },
         {
@@ -481,6 +490,7 @@
          "lon": 29.81,
          "inliers": 9,
          "rms_km": 16.1,
+         "radius90_km": 48.0,
          "inside_box": false
         },
         {
@@ -488,6 +498,7 @@
          "lon": 30.9,
          "inliers": 7,
          "rms_km": 13.8,
+         "radius90_km": null,
          "inside_box": true
         }
        ],
@@ -689,6 +700,7 @@
          "lon": 56.11,
          "inliers": 10,
          "rms_km": 7.5,
+         "radius90_km": null,
          "inside_box": true
         }
        ],
@@ -901,6 +913,7 @@
          "lon": 32.72,
          "inliers": 228,
          "rms_km": 21.7,
+         "radius90_km": 10.0,
          "inside_box": true
         },
         {
@@ -908,6 +921,7 @@
          "lon": 31.64,
          "inliers": 151,
          "rms_km": 20.0,
+         "radius90_km": 8.0,
          "inside_box": true
         },
         {
@@ -915,6 +929,7 @@
          "lon": 32.03,
          "inliers": 109,
          "rms_km": 3.9,
+         "radius90_km": 7.0,
          "inside_box": true
         }
        ],
@@ -930,6 +945,7 @@
          "lon": 35.05,
          "inliers": 60,
          "rms_km": 20.4,
+         "radius90_km": 24.0,
          "inside_box": true
         },
         {
@@ -937,6 +953,7 @@
          "lon": 32.99,
          "inliers": 103,
          "rms_km": 23.3,
+         "radius90_km": 11.0,
          "inside_box": true
         },
         {
@@ -944,6 +961,7 @@
          "lon": 34.35,
          "inliers": 64,
          "rms_km": 13.6,
+         "radius90_km": 13.0,
          "inside_box": true
         },
         {
@@ -951,6 +969,7 @@
          "lon": 31.57,
          "inliers": 126,
          "rms_km": 21.3,
+         "radius90_km": 11.0,
          "inside_box": true
         }
        ],
@@ -1159,6 +1178,7 @@
          "lon": 80.37,
          "inliers": 8,
          "rms_km": 14.5,
+         "radius90_km": null,
          "inside_box": false
         }
        ],
@@ -1174,6 +1194,7 @@
          "lon": 80.76,
          "inliers": 17,
          "rms_km": 18.9,
+         "radius90_km": 27.0,
          "inside_box": false
         },
         {
@@ -1181,6 +1202,7 @@
          "lon": 78.8,
          "inliers": 7,
          "rms_km": 23.2,
+         "radius90_km": null,
          "inside_box": false
         }
        ],
@@ -1365,6 +1387,7 @@
          "lon": 80.37,
          "inliers": 8,
          "rms_km": 14.5,
+         "radius90_km": null,
          "inside_box": false
         }
        ],
@@ -1380,6 +1403,7 @@
          "lon": 79.3,
          "inliers": 11,
          "rms_km": 13.5,
+         "radius90_km": null,
          "inside_box": false
         }
        ],
