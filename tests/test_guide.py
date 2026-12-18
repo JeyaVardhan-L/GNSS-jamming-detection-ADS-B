@@ -55,3 +55,14 @@ def test_runbook_steps_have_commands_and_expectations():
 
     steps = json.loads((DOCS / "assets" / "data" / "runbook.json").read_text(encoding="utf-8"))
     assert len(steps) >= 10 and all(s["cmd"] and s["expect"] and s["cost"] for s in steps)
+
+
+def test_every_chapter_has_a_figure_and_a_question():
+    """Chapters 00 to 22 and the glossary each need at least one interactive figure and one IN/OUT question."""
+    own = {"index.html", "source.html", "questions.html"}
+    for page in sorted(DOCS.glob("*.html")):
+        if page.name in own:
+            continue
+        html = page.read_text(encoding="utf-8")
+        assert 'data-fig="' in html, f"{page.name} has no figure"
+        assert 'class="qa' in html, f"{page.name} has no IN/OUT question"

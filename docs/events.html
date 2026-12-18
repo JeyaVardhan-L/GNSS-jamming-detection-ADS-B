@@ -32,6 +32,11 @@
 <p>Over the 11 days, <span data-n="events">56</span> events of three or more hexagons. <span data-n="events_ml">34</span> of them were also flagged by the Isolation Forest comparison model (chapter 18). The largest ran from <span data-n="big_start">16 June 2025</span> to <span data-n="big_end">21 June 2025</span> over the Strait of Hormuz and the southern Persian Gulf: <span data-n="big_hexes">17</span> hexagons, <span data-n="big_aircraft">6,444</span> aircraft, peaking at <span data-n="big_peak">44%</span> degraded. That period matches what UKMTO and JMIC described for the Gulf (chapter 17), with the caveat that their maps are built from the same kind of data.</p>
 <p>The detector needs three days of history, so it cannot flag anything on 12 to 14 June, the first days of the window.</p>
 </div>
+<figure class="fig" data-fig="zscore">
+  <span class="fig-label">FIG_024</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Robust z-score</b>Move the two sliders. A hexagon-day is flagged only when all three conditions hold. The week of history here is made up to show the arithmetic, not data from a real hexagon.</figcaption>
+</figure>
 <div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/detect_stat.py</span><span>the z-score, as written in the detector</span></div>
 <pre data-code="src/gnssjam/detect_stat.py|z = (pct - med)|4"><code>            z = (pct - med) / max(1.4826 * mad, SIGMA_FLOOR)
             if z &gt;= z_min and pct - med &gt;= MIN_JUMP:

@@ -35,6 +35,11 @@
 <p>An aircraft that is degraded <em>only</em> in the one place where it flew through real interference, with no neighbours nearby, is not judged faulty, so it is kept. An aircraft with a broken receiver that always flies with a jammed crowd looks regional. The rule also needs neighbours, so over open ocean with one aircraft per hour it decides nothing. Not tested: how many truly faulty aircraft are missed. There is no list of known-faulty transponders to compare against.</p>
 <p>Chapter 09 shows how the results move when these cut-offs change; the 60% and 10% limits themselves are not in that sweep.</p>
 </div>
+<figure class="fig" data-fig="faulty">
+  <span class="fig-label">FIG_023</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Leave-one-out</b>Mark aircraft as degraded. One alone looks faulty; several together look like interference. The limits are the ones in the code excerpt below.</figcaption>
+</figure>
 <div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/noise.py</span><span>the cut-offs for the rule</span></div>
 <pre data-code="src/gnssjam/noise.py|MIN_REPORTS|6"><code>MIN_REPORTS = 20        # need enough evidence about an aircraft
 MIN_PEER_REPORTS = 10   # ... and enough reports in cells that had peers to compare against

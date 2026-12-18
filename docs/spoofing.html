@@ -37,6 +37,11 @@
 <p>That agrees with where EASA and the EU member states say spoofing happens, and the quiet controls show none. It is a consistency check and not a validation. None of the sources read for this project gives a dated, located spoofing event inside these days, so there is nothing to score recall against. Short offsets also hide: with one-minute data a jump needs more than about 31 km per step.</p>
 <p>The first scan counted aircraft that use test addresses, and "jumps" of over 3,000 km that are two aircraft sharing one address. Both were removed after seeing the examples. The regional numbers hardly moved, but the top examples were meaningless before.</p>
 </div>
+<figure class="fig" data-fig="jump">
+  <span class="fig-label">FIG_025</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Jump check</b>Set the distance and the time between two consecutive reports. The three limits are the constants in the excerpt below.</figcaption>
+</figure>
 <div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/spoofing.py</span><span>the limits of the jump check</span></div>
 <pre data-code="src/gnssjam/spoofing.py|MAX_PLAUSIBLE_KT|8"><code>MAX_PLAUSIBLE_KT = 1000.0   # faster than this is not a civil aircraft
 SPEED_MISMATCH_KT = 300.0   # implied speed this far from the reported ground speed is inconsistent

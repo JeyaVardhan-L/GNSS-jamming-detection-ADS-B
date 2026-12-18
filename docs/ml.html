@@ -31,6 +31,11 @@
 <h3>Why the statistical rule is the default</h3>
 <p>It can be read in ten lines, its output explains itself (this hexagon, this baseline, this z), and the forest adds no label-visible advantage. It is not claimed to be more accurate. Not tested: other forest features, other models, or a model trained on labelled events, of which there are too few.</p>
 </div>
+<figure class="fig" data-fig="overlap">
+  <span class="fig-label">FIG_026</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Rule against forest</b>At the same alert count the two detectors share few hexagon-days. Pick a group to see what its hexagon-days look like. Numbers come from <code>compare_ml.json</code>.</figcaption>
+</figure>
 <div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/detect_ml.py</span><span>what the forest sees</span></div>
 <pre data-code="src/gnssjam/detect_ml.py|FEATURES|3"><code>FEATURES = ["pct", "delta", "past_mad", "log_n", "nb_mean"]
 RATE = 0.003  # flag the top 0.3% of hex-days (similar volume to the statistical detector)

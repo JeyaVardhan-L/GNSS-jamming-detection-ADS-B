@@ -36,6 +36,11 @@
 <h3>What this is not</h3>
 <p>It is not a live monitor and not a complete record. The adsb.lol network is volunteer receivers, so coverage follows where people put antennas. The results in this guide use 12 to 22 June 2025, with 5 November 2025 also processed in full. Trends over months need the long backfill, which is run separately and is not part of any result here.</p>
 </div>
+<figure class="fig" data-fig="pipeline">
+  <span class="fig-label">FIG_022</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Pipeline counts</b>Step through the five stages. Bars use a logarithmic scale because the counts span five orders of magnitude.</figcaption>
+</figure>
 <div class="excerpt measure"><div class="excerpt-head"><span>src/gnssjam/extract.py</span><span>what counts as a jump or a gap</span></div>
 <pre data-code="src/gnssjam/extract.py|MAX_GAP_S|4"><code>MAX_GAP_S = 120          # two points further apart than this are not "consecutive"
 JUMP_KT = 1200.0         # implied speed above this is implausible for the aircraft we care about

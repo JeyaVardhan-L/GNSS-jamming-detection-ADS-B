@@ -664,6 +664,155 @@
     });
   };
 
+  // ---------- pipeline funnel (chapter 06) ----------
+  figures.pipeline = function (body) {
+    return json('assets/data/guide.json').then(function (g) {
+      var n = g.numbers;
+      function num(s) { return typeof s === 'number' ? s : /million/.test(s) ? parseFloat(s) * 1e6 : parseFloat(String(s).replace(/,/g, '')); }
+      var stages = [
+        ['Parse', num(n.rows_day), 'reports kept at one per aircraft per minute, ' + n.rows_day + ' rows from ' + n.aircraft_day + ' aircraft.'],
+        ['Bin', num(n.hexes_seen), 'hexagons that at least one report fell in (' + n.hexes_seen + ' of ' + n.hexes_world + ', ' + n.seen_share + ' of the Earth).'],
+        ['Judge', num(n.judged), 'hexagons with enough aircraft to be judged (' + n.judged + '). The rest stay grey.'],
+        ['Clean', num(n.red), 'red hexagons after faulty aircraft are removed: ' + n.red + ', down from ' + n.red_before + ' with them in (' + n.faulty + ' aircraft removed).'],
+        ['Keep', num(n.events), 'events over the ' + n.n_days + ' processed days (' + n.events + '). Only the compact tables are kept; the raw day is deleted.']
+      ];
+      var W = 900, H = 230, svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-label': 'Counts at each pipeline stage on a logarithmic scale' }), out = readout('Stage'), rows = [];
+      var max = Math.log10(stages[0][1]);
+      stages.forEach(function (s, i) {
+        var y = 14 + i * 42, w = Math.max(6, Math.log10(Math.max(1, s[1])) / max * 640);
+        var bar = sv('rect', { x: 150, y: y, width: w, height: 26, class: 's-box-soft' });
+        var label = sv('text', { class: 's-text', x: 0, y: y + 18, text: (i + 1) + '  ' + s[0] });
+        var val = sv('text', { class: 's-text-sm', x: 150 + w + 8, y: y + 18, text: fmt(s[1]) });
+        rows.push([bar, label]);
+        [bar, label, val].forEach(function (x) { svg.appendChild(x); });
+      });
+      svg.appendChild(sv('text', { class: 's-text-sm', x: 150, y: H - 4, text: 'LOGARITHMIC SCALE: EACH STEP IS A DIFFERENT KIND OF THING, SO COMPARE THE ORDER OF MAGNITUDE' }));
+      var st = stepper(stages.length, function (i) {
+        rows.forEach(function (r, k) { r[0].setAttribute('class', k === i ? 's-fill' : 's-box-soft'); });
+        out.body.textContent = stages[i][0] + ': ' + stages[i][2];
+      });
+      body.appendChild(st.node); body.appendChild(svg); body.appendChild(out.node);
+      st.go(0);
+    });
+  };
+
+  // ---------- leave-one-out (chapter 07) ----------
+  figures.faulty = function (body) {
+    var N = 8, bad = [true, false, false, false, false, false, false, false], FB = 0.6, FP = 0.10;
+    var svg = sv('svg', { viewBox: '0 0 900 150', 'aria-label': 'Aircraft in one hexagon, click to mark as degraded' }), out = readout('Verdict');
+    var nodes = [], labels = [];
+    function draw() {
+      var verdict = [];
+      bad.forEach(function (b, i) {
+        var peers = bad.filter(function (x, k) { return k !== i && x; }).length / (N - 1);
+        verdict[i] = !b ? 'good' : peers <= FP ? 'faulty' : 'regional';
+        var c = nodes[i];
+        c.setAttribute('class', verdict[i] === 'good' ? 's-box-soft drag' : verdict[i] === 'faulty' ? 's-bad drag' : 's-fill drag');
+        c.setAttribute('aria-label', 'Aircraft ' + (i + 1) + ', ' + (b ? 'degraded' : 'normal') + ', ' + verdict[i] + '. Press to toggle.');
+        c.setAttribute('aria-pressed', String(b));
+        labels[i].style.fill = verdict[i] === 'regional' ? '#fff' : '';
+      });
+      var nb = bad.filter(Boolean).length, f = verdict.filter(function (v) { return v === 'faulty'; }).length;
+      out.body.innerHTML = '';
+      out.body.appendChild(el('span', { class: 'formula', text: nb + ' of ' + N + ' aircraft degraded. Each is judged against the other ' + (N - 1) + '.' }));
+      bad.forEach(function (b, i) {
+        if (!b) return;
+        var peers = bad.filter(function (x, k) { return k !== i && x; }).length;
+        out.body.appendChild(el('span', { class: 'formula', text: 'Aircraft ' + (i + 1) + ': peers degraded ' + peers + ' of ' + (N - 1) + ' = ' + Math.round(100 * peers / (N - 1)) + '%, limit ' + Math.round(100 * FP) + '% → ' + verdict[i] }));
+      });
+      out.body.appendChild(el('p', { text: f ? f + ' aircraft would be removed as faulty. The hexagon is then judged on the rest.' : nb ? 'Nothing is removed. Aircraft that are bad together are treated as real interference.' : 'Everything normal.' }));
+    }
+    for (var i = 0; i < N; i++) (function (i) {
+      var g = sv('g', { role: 'button', tabindex: '0', transform: 'translate(' + (80 + i * 106) + ',60)' }, [sv('circle', { r: 28, cx: 0, cy: 0 }), sv('text', { class: 's-text-sm', 'text-anchor': 'middle', y: 4, text: String(i + 1) })]);
+      var circle = g.firstChild; circle.setAttribute('class', 's-box-soft');
+      nodes.push(circle); labels.push(g.lastChild);
+      function flip() { bad[i] = !bad[i]; draw(); }
+      g.addEventListener('click', flip);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+      svg.appendChild(g);
+    })(i);
+    svg.appendChild(sv('text', { class: 's-text-sm', x: 0, y: 140, text: 'CLICK AN AIRCRAFT TO MARK IT DEGRADED. RED OUTLINE = LOOKS FAULTY. BLUE = BAD TOGETHER WITH ITS PEERS.' }));
+    body.appendChild(svg); body.appendChild(out.node);
+    draw();
+  };
+
+  // ---------- robust z-score (chapter 08) ----------
+  figures.zscore = function (body) {
+    var past = [3, 4, 2, 5, 3, 6, 4], today = 28, Z = 4, MINPCT = 10, MINJUMP = 10, FLOOR = 3.0;
+    var svg = sv('svg', { viewBox: '0 0 900 200', 'aria-label': 'Seven days of history and today' }), out = readout('The calculation');
+    function med(a) { var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var m = med(past), mad = med(past.map(function (v) { return Math.abs(v - m); })), sigma = Math.max(1.4826 * mad, FLOOR), z = (today - m) / sigma;
+      var flagged = z >= Z && today >= MINPCT && today - m >= MINJUMP;
+      var vals = past.concat([today]);
+      vals.forEach(function (v, i) {
+        var h = v / 100 * 150, isT = i === past.length;
+        svg.appendChild(sv('rect', { x: 20 + i * 100, y: 170 - h, width: 70, height: h, class: isT ? (flagged ? 's-fill-red' : 's-fill') : 's-fill-soft' }));
+        svg.appendChild(sv('text', { class: 's-text-sm', x: 20 + i * 100 + 35, y: 188, 'text-anchor': 'middle', text: isT ? 'today' : 'day −' + (past.length - i) }));
+      });
+      svg.appendChild(sv('line', { class: 's-dash', x1: 0, x2: 900, y1: 170 - m / 100 * 150, y2: 170 - m / 100 * 150 }));
+      svg.appendChild(sv('text', { class: 's-text-sm', x: 4, y: 164 - m / 100 * 150, text: 'own median ' + m.toFixed(1) + '%' }));
+      out.body.innerHTML = '';
+      ['median of the last 7 days = ' + m.toFixed(1) + '%', 'MAD (median distance from the median) = ' + mad.toFixed(1) + ', sigma = max(1.4826 × MAD, ' + FLOOR.toFixed(1) + ') = ' + sigma.toFixed(2),
+        'z = (' + today + ' − ' + m.toFixed(1) + ') / ' + sigma.toFixed(2) + ' = ' + z.toFixed(1) + '   (need ' + Z + ')',
+        'level ' + today + '% (need ' + MINPCT + '%), ' + (today - m).toFixed(1) + ' points above own median (need ' + MINJUMP + ')'].forEach(function (t) { out.body.appendChild(el('span', { class: 'formula', text: t })); });
+      out.body.appendChild(el('p', { text: flagged ? 'All three conditions hold: this hexagon-day is flagged.' : 'Not flagged: at least one condition fails.' }));
+    }
+    body.appendChild(el('div', { class: 'sliders' }, [
+      slider('Today, % of aircraft degraded', 0, 100, 1, today, function (v) { return v + '%'; }, function (v) { today = v; draw(); }),
+      slider('Normal level of the past week', 0, 100, 1, 4, function (v) { return v + '%'; }, function (v) { past = [-1, 0, 1, -1, 1, 0, 2].map(function (d) { return Math.max(0, Math.min(100, v + d)); }); draw(); })]));
+    body.appendChild(svg); body.appendChild(out.node);
+    draw();
+  };
+
+  // ---------- impossible jump (chapter 11) ----------
+  figures.jump = function (body) {
+    var km = 15, s = 60, MAXKT = 1000, MINKM = 10, MAXKM = 3000, MAXS = 300;
+    var out = readout('Check'), svg = sv('svg', { viewBox: '0 0 900 90', 'aria-label': 'Implied speed against the limit' });
+    var bar = sv('rect', { x: 0, y: 30, height: 26, class: 's-fill' });
+    function X(v) { return Math.min(900, v / 3000 * 900); }
+    [sv('rect', { x: 0, y: 30, width: 900, height: 26, class: 's-box' }), bar, sv('line', { class: 's-bad', x1: X(MAXKT), x2: X(MAXKT), y1: 16, y2: 70 }),
+      sv('text', { class: 's-text-red', x: X(MAXKT) + 6, y: 84, text: 'limit 1,000 kt' }), sv('text', { class: 's-text-sm', x: 0, y: 14, text: 'IMPLIED SPEED, 0 TO 3,000 KNOTS' })].forEach(function (x) { svg.appendChild(x); });
+    function draw() {
+      var kt = km / 1.852 / (s / 3600);
+      bar.setAttribute('width', X(kt));
+      var inRange = km >= MINKM && km <= MAXKM && s <= MAXS, hit = inRange && kt > MAXKT;
+      out.body.innerHTML = '';
+      ['implied speed = ' + km + ' km / 1.852 / (' + s + ' s / 3600) = ' + fmt(kt) + ' kt'].forEach(function (t) { out.body.appendChild(el('span', { class: 'formula', text: t })); });
+      out.body.appendChild(el('p', { text: km < MINKM ? 'Under 10 km: ignored as ordinary position noise.' : km > MAXKM ? 'Over 3,000 km: excluded. This is two aircraft sharing one address, not a moved position.' : s > MAXS ? 'More than 5 minutes apart: not consecutive, so no verdict.' : hit ? 'Faster than any civil aircraft: this step counts as a jump.' : 'Plausible: no jump.' }));
+    }
+    body.appendChild(el('div', { class: 'sliders' }, [
+      slider('Distance between two reports', 1, 3500, 1, km, function (v) { return fmt(v) + ' km'; }, function (v) { km = v; draw(); }),
+      slider('Time between them', 5, 400, 5, s, function (v) { return v + ' s'; }, function (v) { s = v; draw(); })]));
+    body.appendChild(svg); body.appendChild(out.node);
+    draw();
+  };
+
+  // ---------- forest against rule (chapter 09) ----------
+  figures.overlap = function (body) {
+    return json('assets/data/compare_ml.json').then(function (d) {
+      var groups = [['both', 'Both flag it'], ['statistics_only', 'Only the statistical rule'], ['forest_only', 'Only the forest']], out = readout('Who flags what');
+      var total = d.shared + d.statistics_only.count + d.forest_only.count, svg = sv('svg', { viewBox: '0 0 900 70', 'aria-label': 'Hexagon-days flagged by each detector' }), x = 0, rects = [];
+      groups.forEach(function (g, i) {
+        var w = d[g[0]].count / total * 900, r = sv('rect', { x: x, y: 10, width: w, height: 36, class: 's-box-soft' });
+        rects.push(r); svg.appendChild(r);
+        svg.appendChild(sv('text', { class: 's-text-sm', x: x + 6, y: 64, text: d[g[0]].count + '' }));
+        x += w;
+      });
+      function show(k) {
+        var g = d[k];
+        rects.forEach(function (r, i) { r.setAttribute('class', groups[i][0] === k ? 's-fill' : 's-box-soft'); });
+        out.body.innerHTML = '';
+        [['Hexagon-days', g.count], ['Median share degraded', g.median_pct_degraded + '%'], ['Median points above own normal', g.median_points_above_own_normal], ['Median aircraft', g.median_aircraft],
+          ['Usually degraded already', Math.round(100 * g.share_usually_degraded) + '%']].forEach(function (p) { out.body.appendChild(el('span', { class: 'formula', text: p[0] + ': ' + p[1] })); });
+      }
+      body.appendChild(segmented(groups.map(function (g) { return [g[0], g[1]]; }), 'both', show));
+      body.appendChild(svg); body.appendChild(out.node);
+      show('both');
+    });
+  };
+
   // ---------- loader ----------
   function fail(body, err) {
     body.innerHTML = '';
