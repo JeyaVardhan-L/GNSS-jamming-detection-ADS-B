@@ -1,0 +1,97 @@
+[
+ {
+  "title": "Get the code and install it",
+  "cmd": [
+   "git clone https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B.git",
+   "cd GNSS-jamming-detection-ADS-B",
+   "py -m venv .venv",
+   ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+  ],
+  "expect": "pip ends with 'Successfully installed' and a long list that includes duckdb, h3, pyarrow and streamlit.",
+  "cost": "A few minutes. Python 3.12 or newer."
+ },
+ {
+  "title": "Run the tests",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -m ruff check .",
+   ".\\.venv\\Scripts\\python.exe -m pytest -q"
+  ],
+  "expect": "ruff prints 'All checks passed!'. pytest ends with a line such as 'N passed' and no failures or errors.",
+  "cost": "About one minute. No network, no data."
+ },
+ {
+  "title": "Download and process one day",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -u scripts\\backfill.py --dates 2025-06-12"
+  ],
+  "expect": "A progress line per stage, then a row in data/backfill_log.csv with status ok. The median over the 'ok' days in the log is 3.4 GB downloaded, 6 minutes and 22 MB kept. The download is deleted afterwards.",
+  "cost": "About 3.4 GB of free disk during the run, about 6 minutes. It refuses to start with under 15 GB free and resumes if interrupted."
+ },
+ {
+  "title": "Run the long backfill (optional)",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -u scripts\\backfill.py"
+  ],
+  "expect": "One log row per day from scripts/backfill_days.txt. Days missing from the archive are logged as missing, not retried.",
+  "cost": "156 planned days: 16 to 28 hours. Trim scripts/backfill_days.txt first if that is too long. Run it in its own PowerShell window."
+ },
+ {
+  "title": "Score the detectors against the labels",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.label_metrics"
+  ],
+  "expect": "A JSON block per detector. For the statistical detector: alerts 940, recall 1.0 over 4 scored labels, control false alarm rate 0.046%. Rerunning on the same days reproduced the file exactly.",
+  "cost": "About 6 minutes."
+ },
+ {
+  "title": "Spoofing summary",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.spoof_report"
+  ],
+  "expect": "One line per region with jump, cluster and altitude counts, ending with 'all suspected hex-days: 132' (Baltic 84, Eastern Mediterranean 39, Gulf 9, none in the controls).",
+  "cost": "A minute or two once the per-day spoofing files exist (python -m gnssjam.spoof_scan builds them, about 74 seconds per day)."
+ },
+ {
+  "title": "Case studies and trends",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.case_studies",
+   ".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.trends"
+  ],
+  "expect": "case_studies prints one line per region with the degraded share for every processed day. trends prints the blocks (2), the number of events (56) and the baseline comparison.",
+  "cost": "A few minutes. Both write JSON under docs/assets/data/."
+ },
+ {
+  "title": "Rebuild the app data and the guide numbers",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -m gnssjam.build_demo",
+   ".\\.venv\\Scripts\\python.exe -m gnssjam.demo_extras",
+   ".\\.venv\\Scripts\\python.exe scripts\\guide_data.py"
+  ],
+  "expect": "demo_extras lists the files in data/demo/ with sizes: together under one megabyte. guide_data ends with 'pages updated: N'.",
+  "cost": "A few minutes."
+ },
+ {
+  "title": "Run the app",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -m streamlit run app/streamlit_app.py"
+  ],
+  "expect": "A local URL. The map shows hatched grey over oceans, and the View box lists World and the four case studies.",
+  "cost": "Seconds."
+ },
+ {
+  "title": "Preview the guide",
+  "cmd": [
+   ".\\.venv\\Scripts\\python.exe -m http.server -d docs 8000"
+  ],
+  "expect": "Open http://localhost:8000. The contents page lists chapters 00 to 22. Figures load from assets/ and numbers are filled in.",
+  "cost": "Seconds."
+ },
+ {
+  "title": "Deploy",
+  "cmd": [
+   "See docs/DEPLOY.md"
+  ],
+  "expect": "Two sign-ins by you: Streamlit Community Cloud for the app and GitHub Pages for the guide.",
+  "cost": "About ten minutes."
+ }
+]

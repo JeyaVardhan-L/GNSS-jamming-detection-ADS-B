@@ -576,6 +576,71 @@
     });
   };
 
+  // ---------- ledger of fixed, gap and risk (chapter 20) ----------
+  figures.ledger = function (body) {
+    return json('assets/data/ledger.json').then(function (d) {
+      var holder = el('div'), out = readout('Item'), names = { all: 'All', fixed: 'Fixed', gap: 'Gap', risk: 'Risk' };
+      function show(kind) {
+        var rows = el('div', { role: 'list' });
+        d.items.filter(function (i) { return kind === 'all' || i.status === kind; }).forEach(function (i) {
+          var row = el('button', { type: 'button', class: 'btn', style: 'display:flex;gap:12px;width:100%;text-align:left;margin:2px 0' }, [
+            el('span', { style: 'display:inline-block;width:56px;color:var(--blue)', text: names[i.status] }), el('span', { text: i.title })]);
+          row.addEventListener('click', function () {
+            out.body.innerHTML = '';
+            out.body.appendChild(el('p', { text: i.what }));
+            out.body.appendChild(el('p', { text: i.limit }));
+            out.body.appendChild(el('p', { class: 's-text-sm', text: 'Where: ' + i.where }));
+          });
+          rows.appendChild(row);
+        });
+        holder.innerHTML = ''; holder.appendChild(rows);
+        out.body.textContent = 'Pick an item.';
+      }
+      body.appendChild(segmented(Object.keys(names).map(function (k) { return [k, names[k]]; }), 'all', show));
+      body.appendChild(holder); body.appendChild(out.node);
+      show('all');
+    });
+  };
+
+  // ---------- step through the commands (chapter 21) ----------
+  figures.runbook = function (body) {
+    return json('assets/data/runbook.json').then(function (steps) {
+      var title = el('h4'), pre = el('pre', { tabindex: '0', style: 'overflow-x:auto;margin:8px 0' }), copy = btn('Copy commands', function () {}),
+        out = readout('Expect'), cost = el('p', { class: 's-text-sm' }), current = 0;
+      var st = stepper(steps.length, function (i) {
+        current = i;
+        title.textContent = (i + 1) + '. ' + steps[i].title;
+        pre.textContent = steps[i].cmd.join('\n');
+        out.body.textContent = steps[i].expect;
+        cost.textContent = 'Cost: ' + steps[i].cost;
+        copy.textContent = 'Copy commands';
+      });
+      copy.addEventListener('click', function () {
+        var text = steps[current].cmd.join('\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = 'Select the text and copy'; });
+        else copy.textContent = 'Select the text and copy';
+      });
+      body.appendChild(st.node); body.appendChild(title); body.appendChild(pre); body.appendChild(copy); body.appendChild(out.node); body.appendChild(cost);
+      st.go(0);
+    });
+  };
+
+  // ---------- related work (chapter 22) ----------
+  figures.related = function (body) {
+    return json('assets/data/ledger.json').then(function (d) {
+      var out = readout('Work'), opts = d.related.map(function (r, i) { return [String(i), r.name]; });
+      function show(k) {
+        var r = d.related[+k];
+        out.body.innerHTML = '';
+        [['Citation', r.cite], ['What it does', r.does], ['What I read', r.read], ['Against this project', r.versus]].forEach(function (p) {
+          out.body.appendChild(el('p', {}, [el('strong', { text: p[0] + ': ' }), p[1]]));
+        });
+      }
+      body.appendChild(segmented(opts, '0', show)); body.appendChild(out.node);
+      show('0');
+    });
+  };
+
   // ---------- loader ----------
   function fail(body, err) {
     body.innerHTML = '';

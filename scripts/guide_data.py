@@ -96,6 +96,7 @@ def compute() -> tuple[dict, dict]:
         v = cs_vals(study, box, lo, hi, key)
         return sum(v) / len(v)
 
+    led = json.loads((DATA / "ledger.json").read_text(encoding="utf-8"))["items"]
     tr = json.loads((DATA / "trends.json").read_text(encoding="utf-8"))
     real = json.loads((DATA / "localisation_real.json").read_text(encoding="utf-8"))
 
@@ -200,6 +201,8 @@ def compute() -> tuple[dict, dict]:
         "cs_black_peak": f"{max(e['peak_pct'] for e in cs_box('black_sea', 'Black Sea')['events']):.0f}%",
         "cs_india_other_min": f"{min(sum(x for k, x in v.items() if k < '2025-07' and x is not None) / sum(1 for k, x in v.items() if k < '2025-07' and x is not None) for v in cs['india_others'].values()):.1f}%",
         "cs_india_other_max": f"{max(sum(x for k, x in v.items() if k < '2025-07' and x is not None) / sum(1 for k, x in v.items() if k < '2025-07' and x is not None) for v in cs['india_others'].values()):.1f}%",
+        "led_fixed": sum(i["status"] == "fixed" for i in led), "led_gap": sum(i["status"] == "gap" for i in led),
+        "led_risk": sum(i["status"] == "risk" for i in led),
         "tr_days": len(tr["days"]), "tr_blocks": len(tr["blocks"]), "tr_unsampled": tr["unsampled_days_in_calendar"],
         "tr_cal_days": len(tr["calendar"]), "tr_events": tr["n_events"], "tr_edge": tr["durations"]["touching_block_edge"],
         "tr_dur_1": tr["durations"]["days"].get("1", 0), "tr_dur_2": tr["durations"]["days"].get("2", 0),
@@ -245,6 +248,49 @@ def fill_pages(numbers: dict) -> int:
     return changed
 
 
+def runbook(numbers: dict) -> list:
+    """Steps of chapter 21: command, what to expect, cost. Observed figures come from the backfill log and guide numbers."""
+    import csv
+    import statistics
+
+    log = [r for r in csv.DictReader(open(DOCS.parent / "data" / "backfill_log.csv", encoding="utf-8")) if r["status"] == "ok"]
+    gb = statistics.median(float(r["raw_mb"]) for r in log) / 1000
+    mins = statistics.median(float(r["seconds"]) for r in log) / 60
+    mb = statistics.median(float(r["output_mb"]) for r in log)
+    n = numbers
+    return [
+        {"title": "Get the code and install it", "cmd": ["git clone https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B.git", "cd GNSS-jamming-detection-ADS-B",
+                                                       "py -m venv .venv", ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt"],
+         "expect": "pip ends with 'Successfully installed' and a long list that includes duckdb, h3, pyarrow and streamlit.", "cost": "A few minutes. Python 3.12 or newer."},
+        {"title": "Run the tests", "cmd": [".\\.venv\\Scripts\\python.exe -m ruff check .", ".\\.venv\\Scripts\\python.exe -m pytest -q"],
+         "expect": "ruff prints 'All checks passed!'. pytest ends with a line such as 'N passed' and no failures or errors.", "cost": "About one minute. No network, no data."},
+        {"title": "Download and process one day", "cmd": [".\\.venv\\Scripts\\python.exe -u scripts\\backfill.py --dates 2025-06-12"],
+         "expect": f"A progress line per stage, then a row in data/backfill_log.csv with status ok. The median over the 'ok' days in the log is {gb:.1f} GB downloaded, {mins:.0f} minutes and {mb:.0f} MB kept. The download is deleted afterwards.",
+         "cost": f"About {gb:.1f} GB of free disk during the run, about {mins:.0f} minutes. It refuses to start with under 15 GB free and resumes if interrupted."},
+        {"title": "Run the long backfill (optional)", "cmd": [".\\.venv\\Scripts\\python.exe -u scripts\\backfill.py"],
+         "expect": "One log row per day from scripts/backfill_days.txt. Days missing from the archive are logged as missing, not retried.",
+         "cost": "156 planned days: 16 to 28 hours. Trim scripts/backfill_days.txt first if that is too long. Run it in its own PowerShell window."},
+        {"title": "Score the detectors against the labels", "cmd": [".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.label_metrics"],
+         "expect": f"A JSON block per detector. For the statistical detector: alerts {n['alerts_stat']}, recall 1.0 over {n['labels_scored']} scored labels, control false alarm rate {n['ctl_fa_stat']}. Rerunning on the same days reproduced the file exactly.",
+         "cost": "About 6 minutes."},
+        {"title": "Spoofing summary", "cmd": [".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.spoof_report"],
+         "expect": f"One line per region with jump, cluster and altitude counts, ending with 'all suspected hex-days: {n['spoof_baltic'] + n['spoof_emed'] + n['spoof_gulf']}' (Baltic {n['spoof_baltic']}, Eastern Mediterranean {n['spoof_emed']}, Gulf {n['spoof_gulf']}, none in the controls).",
+         "cost": "A minute or two once the per-day spoofing files exist (python -m gnssjam.spoof_scan builds them, about 74 seconds per day)."},
+        {"title": "Case studies and trends", "cmd": [".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.case_studies", ".\\.venv\\Scripts\\python.exe -X utf8 -m gnssjam.trends"],
+         "expect": f"case_studies prints one line per region with the degraded share for every processed day. trends prints the blocks ({n['tr_blocks']}), the number of events ({n['tr_events']}) and the baseline comparison.",
+         "cost": "A few minutes. Both write JSON under docs/assets/data/."},
+        {"title": "Rebuild the app data and the guide numbers", "cmd": [".\\.venv\\Scripts\\python.exe -m gnssjam.build_demo", ".\\.venv\\Scripts\\python.exe -m gnssjam.demo_extras", ".\\.venv\\Scripts\\python.exe scripts\\guide_data.py"],
+         "expect": "demo_extras lists the files in data/demo/ with sizes: together under one megabyte. guide_data ends with 'pages updated: N'.",
+         "cost": "A few minutes."},
+        {"title": "Run the app", "cmd": [".\\.venv\\Scripts\\python.exe -m streamlit run app/streamlit_app.py"],
+         "expect": "A local URL. The map shows hatched grey over oceans, and the View box lists World and the four case studies.", "cost": "Seconds."},
+        {"title": "Preview the guide", "cmd": [".\\.venv\\Scripts\\python.exe -m http.server -d docs 8000"],
+         "expect": "Open http://localhost:8000. The contents page lists chapters 00 to 22. Figures load from assets/ and numbers are filled in.", "cost": "Seconds."},
+        {"title": "Deploy", "cmd": ["See docs/DEPLOY.md"],
+         "expect": "Two sign-ins by you: Streamlit Community Cloud for the app and GitHub Pages for the guide.", "cost": "About ten minutes."},
+    ]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--fill", action="store_true", help="only fill the pages from the existing guide.json")
@@ -254,6 +300,7 @@ def main():
         (DATA / "guide.json").write_text(json.dumps(guide, indent=1), encoding="utf-8", newline="\n")
         (DATA / "map.json").write_text(json.dumps(day_map, separators=(",", ":")), encoding="utf-8", newline="\n")
     numbers = json.loads((DATA / "guide.json").read_text(encoding="utf-8"))["numbers"]
+    (DATA / "runbook.json").write_text(json.dumps(runbook(numbers), indent=1), encoding="utf-8", newline="\n")
     print("pages updated:", fill_pages(numbers))
 
 

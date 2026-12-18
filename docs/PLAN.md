@@ -136,7 +136,7 @@ are recalculated when those sessions start.
 | 17 | 3 | 2026-12-18 23:37 | Case studies: Black Sea, India; trends and calendar heatmap | `trends.py`, `docs/` | Limits of aggregate labels | 2-3 | [x] |
 | 18 | 3 | 2026-12-19 00:05 | Chapters 13-16 and 19 (written in chunks 16 and 17) | `docs/` | Those chapters | 2 | [x] |
 | 19 | 3 | 2026-12-19 00:05 | Demo data, app with case-study picker, deploy steps, README | `app/`, `data/demo/`, `README.md`, `docs/DEPLOY.md` | The deploy steps | 3 | [x] |
-| 20 | 3 | 2026-12-19 00:45 | Chapters 20 (limitations ledger), 21 (run everything), 22 (comparison with existing work); update chapter 00 | `docs/`, `scripts/guide_data.py` | Chapters 20 to 22 | 2 | [ ] |
+| 20 | 3 | 2026-12-19 00:45 | Chapters 20 (limitations ledger), 21 (run everything), 22 (comparison with existing work); update chapter 00 | `docs/`, `scripts/guide_data.py` | Chapters 20 to 22 | 2 | [x] |
 | 21 | 3 | 2026-12-19 01:30 | `tools/guide/build.py`, annotations, `source.html`, `questions.html`, glossary, CI `--check` | `tools/`, `docs/`, `.github/` | `questions.html` | 3 | [ ] |
 | 22 | 3 | 2026-12-19 02:25 | Final checks at 1440 and 400 px, CI, "Phase 3 done" and "What I need to do now" | `docs/PLAN.md` | PLAN.md top | 1-2 | [ ] |
 

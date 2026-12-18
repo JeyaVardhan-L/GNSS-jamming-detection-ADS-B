@@ -38,3 +38,20 @@ def test_local_links_exist():
     for page in PAGES:
         for href in re.findall(r'(?:href|src)="([^"#:]+)"', page.read_text(encoding="utf-8")):
             assert (DOCS / href).exists(), f"{page.name}: broken link {href}"
+
+
+def test_ledger_and_related_work_files_are_complete():
+    import json
+
+    data = json.loads((DOCS / "assets" / "data" / "ledger.json").read_text(encoding="utf-8"))
+    assert {i["status"] for i in data["items"]} == {"fixed", "gap", "risk"}
+    assert all(i["title"] and i["what"] and i["limit"] and i["where"] for i in data["items"])
+    assert all(r["name"] and r["read"] for r in data["related"])
+    assert any("Not opened" in r["does"] or "Not read" in r["read"] for r in data["related"])  # EUROCONTROL stays flagged
+
+
+def test_runbook_steps_have_commands_and_expectations():
+    import json
+
+    steps = json.loads((DOCS / "assets" / "data" / "runbook.json").read_text(encoding="utf-8"))
+    assert len(steps) >= 10 and all(s["cmd"] and s["expect"] and s["cost"] for s in steps)

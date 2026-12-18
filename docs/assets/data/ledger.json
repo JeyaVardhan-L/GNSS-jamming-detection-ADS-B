@@ -1,0 +1,181 @@
+{
+ "items": [
+  {
+   "status": "fixed",
+   "title": "Labelled incidents",
+   "what": "The project had no list of real incidents. There is now one with 18 sourced rows, split into dated and located events and aggregate reports, plus quiet control regions.",
+   "limit": "Scope: only four rows are dated and located inside the data window, all at Hormuz.",
+   "where": "data/labels/incidents.csv, docs/LABELS.md, chapter 17"
+  },
+  {
+   "status": "fixed",
+   "title": "Global scope",
+   "what": "The pipeline now aggregates the whole world per day, not one region, and logs every day.",
+   "limit": "Scope: only 12 days have been processed.",
+   "where": "scripts/backfill.py, src/gnssjam/extract.py, chapter 06"
+  },
+  {
+   "status": "fixed",
+   "title": "Threshold sensitivity",
+   "what": "Each threshold is swept alone and in a small joint grid, with recall and control false alarms.",
+   "limit": "The defaults are kept and are not shown to be optimal.",
+   "where": "src/gnssjam/sensitivity.py, chapter 09"
+  },
+  {
+   "status": "fixed",
+   "title": "Spoofing kept apart from jamming",
+   "what": "A separate layer of track checks (jumps, clusters, altitude, confident but wrong) with a stated rule for a suspected hexagon-day.",
+   "limit": "Heuristics. No dated spoofing label exists inside the window, so it is not validated.",
+   "where": "src/gnssjam/spoofing.py, chapter 11"
+  },
+  {
+   "status": "fixed",
+   "title": "Localisation that survives real data",
+   "what": "A transition-point least-squares method with multi-jammer clustering and a bootstrap region, calibrated on simulations. The old method was not repeatable on real data.",
+   "limit": "Best case on simulations. Real results have no ground truth.",
+   "where": "src/gnssjam/locate_nls.py, chapter 12"
+  },
+  {
+   "status": "fixed",
+   "title": "Isolation Forest as comparison",
+   "what": "The forest is a baseline only, compared with the statistical rule on the same labels.",
+   "limit": "One data window and four labels.",
+   "where": "src/gnssjam/compare_ml.py, chapter 18"
+  },
+  {
+   "status": "fixed",
+   "title": "No data looked like no jamming",
+   "what": "Every map has five states and a legend. Empty areas are never drawn as clean.",
+   "limit": "Needs the coverage tables to be built; older output files do not have them.",
+   "where": "src/gnssjam/coverage.py, chapter 10"
+  },
+  {
+   "status": "fixed",
+   "title": "Versions, CI and tests",
+   "what": "Pinned versions, a GitHub Actions run of ruff and pytest, and tests for every new module.",
+   "limit": "Tests use small fixtures. They do not exercise the multi-gigabyte download.",
+   "where": "tests/, .github/workflows/ci.yml, chapter 21"
+  },
+  {
+   "status": "gap",
+   "title": "Backfill not run",
+   "what": "The 156-day plan has not been run. The processed data is 12 to 22 June 2025 and 5 November 2025. Trends, durations and recurring hotspots cannot be read yet.",
+   "limit": "Run the command at the top of docs/PLAN.md, then rerun the analyses.",
+   "where": "scripts/backfill.py, chapter 19"
+  },
+  {
+   "status": "gap",
+   "title": "One region with dated labels",
+   "what": "Only the Hormuz advisories give dates and places inside the window. Baltic, Black Sea and Eastern Mediterranean sources are aggregates or outside the window.",
+   "limit": "More days around documented incidents would help, with new labels.",
+   "where": "docs/LABELS.md, chapters 13 to 15"
+  },
+  {
+   "status": "gap",
+   "title": "India cannot be confirmed",
+   "what": "Official Indian replies are aggregates. Amritsar and Jammu have no ADS-B reports in this data. Delhi has partial coverage and one November day.",
+   "limit": "Not fixable here: no receiver coverage and no per-incident public record.",
+   "where": "docs/INDIA_COVERAGE.md, chapter 16"
+  },
+  {
+   "status": "gap",
+   "title": "Literature read in part",
+   "what": "Schaefer et al. was read in full. The Stanford paper was read only through section 2.3.2. No EUROCONTROL document was opened.",
+   "limit": "Read the rest before claiming anything about their results.",
+   "where": "docs/LOCALISATION_LITERATURE.md, chapter 22"
+  },
+  {
+   "status": "gap",
+   "title": "Transition points on two days",
+   "what": "Full-resolution transitions were stored only for 12 June and 5 November 2025, so localisation exists for those days.",
+   "limit": "The backfill stores them for every new day.",
+   "where": "src/gnssjam/extract.py, chapter 12"
+  },
+  {
+   "status": "gap",
+   "title": "Not deployed",
+   "what": "The Streamlit app and the GitHub Pages site are not live. Both need the owner's login.",
+   "limit": "Follow docs/DEPLOY.md.",
+   "where": "docs/DEPLOY.md, chapter 21"
+  },
+  {
+   "status": "risk",
+   "title": "Labels are not independent",
+   "what": "The Hormuz label sources include maps drawn from ADS-B, the same signal this project uses. Agreement is not independent proof.",
+   "limit": "Use independent sources such as ship position data when available.",
+   "where": "docs/LABELS.md, chapters 14 and 17"
+  },
+  {
+   "status": "risk",
+   "title": "Controls may not be quiet",
+   "what": "False alarm rates assume the control regions had no interference. Absence of a report is not proof of absence.",
+   "limit": "Treat the rates as upper bounds on false alarms, if some alarms were real.",
+   "where": "chapter 17"
+  },
+  {
+   "status": "risk",
+   "title": "Hand-picked thresholds",
+   "what": "NACp below 8, a 50% share, 5 aircraft and a z of 4 were chosen by hand. The NACp cutoff changes the picture a lot.",
+   "limit": "Keep reporting the sweep next to any result.",
+   "where": "chapter 09"
+  },
+  {
+   "status": "risk",
+   "title": "Localisation assumptions",
+   "what": "One strong, stationary, line-of-sight source. A weak jammer breaks it. Aircraft routes shape where transitions fall. The bootstrap region ignores model error.",
+   "limit": "Never present an estimate as a jammer site.",
+   "where": "chapter 12"
+  },
+  {
+   "status": "risk",
+   "title": "Unexplained hotspots",
+   "what": "A group of hexagons in southern Alaska is red on every processed day. It was not investigated and could be equipment, not interference.",
+   "limit": "Look at the aircraft behind them before using them.",
+   "where": "chapter 19"
+  },
+  {
+   "status": "risk",
+   "title": "Daily resolution",
+   "what": "Detectors work on days. Hour-scale events are not tested.",
+   "limit": "Hour-level tables exist; the detectors do not use them yet.",
+   "where": "chapter 08"
+  },
+  {
+   "status": "risk",
+   "title": "Data licence",
+   "what": "Derived tables are ODbL aggregates of adsb.lol data. Sharing them needs the same licence and credit.",
+   "limit": "Keep the credit line in every output.",
+   "where": "README, LICENSE"
+  }
+ ],
+ "related": [
+  {
+   "name": "GPSJAM",
+   "cite": "gpsjam.org, John Wiseman",
+   "does": "Daily maps of GNSS interference from ADS-B in hexagons. The idea and the 2% and 10% colour classes come from it.",
+   "read": "Public maps, read as a user. Its source code and any paper were not used.",
+   "versus": "Not new: the hexagon map. New here: coverage states, validation, spoofing layer, localisation with uncertainty."
+  },
+  {
+   "name": "Schaefer et al.",
+   "cite": "Schaefer, Soeruer, Kippak, Sadrak. Jammer on the Horizon. ION GNSS+ 2023",
+   "does": "Locates GPS jammers from where aircraft lose and regain integrity, using radio-horizon circles.",
+   "read": "Read in full.",
+   "versus": "Not new: the transition-point and horizon-circle idea. New here: a robust least-squares solver, DBSCAN for several jammers, a bootstrap region checked on simulations."
+  },
+  {
+   "name": "Stanford GPS Lab",
+   "cite": "Liu, Lo, Blanch, Chen, Walter. Locating GNSS Interference Sources using ADS-B with Non-linear Least Squares. NAVIGATION 72(3), 2025",
+   "does": "Non-linear least squares on received jamming power predicted from NIC, with a free-space model and an antenna pattern.",
+   "read": "Read in part: abstract, introduction and the method up to section 2.3.2. Results were not read.",
+   "versus": "Different model: this project uses horizon circles from transition points, not a power model. Nothing is said about their results."
+  },
+  {
+   "name": "EUROCONTROL",
+   "cite": "EUROCONTROL work on GNSS interference",
+   "does": "Not opened.",
+   "read": "Not read.",
+   "versus": "Nothing is claimed about it."
+  }
+ ]
+}

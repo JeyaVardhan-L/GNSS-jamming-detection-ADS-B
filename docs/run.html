@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to run everything from scratch · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">21 · How to run everything from scratch</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 21</span>
+  <h2>How to run everything from scratch</h2>
+  <p class="lede">Install, test, process a day, rerun each analysis, preview the guide, deploy. Commands in order, with what to expect.</p>
+</header>
+<div class="prose measure">
+<p>This chapter is for the day you have forgotten all of it. Step through the list below. Each step gives the commands for Windows PowerShell, what the output should look like, and the cost in time and disk. Expected numbers are read from the repository's own outputs, so they match the last run: <span data-n="tr_days">12</span> processed days, <span data-n="events">56</span> events, <span data-n="alerts_stat">940</span> statistical alerts.</p>
+</div>
+<figure class="fig" data-fig="runbook">
+  <span class="fig-label">FIG_019</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>The commands, step by step</b>Use Prev and Next. The Copy button puts the commands on the clipboard.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>Where things are</h3>
+<ul>
+<li><code>src/gnssjam/</code> holds the library. <code>scripts/</code> holds the command-line tools. <code>app/</code> holds the Streamlit app. <code>docs/</code> holds this guide and the written studies.</li>
+<li><code>data/raw</code> and <code>data/processed</code> are not in git. <code>data/demo</code>, <code>data/sample</code> and <code>data/labels</code> are.</li>
+<li><code>docs/PLAN.md</code> has the schedule, the decisions, the backfill command and the list of what to do next.</li>
+<li>The annotated source reader (<code>source.html</code>, being added) will explain every file in <code>src/gnssjam/</code>, <code>scripts/</code> and <code>app/</code>.</li>
+</ul>
+<h3>When something fails</h3>
+<p>A run that stops because of low disk is safe: rerun it and it resumes. A day logged as <code>missing</code> is a 404 from the archive and is not retried unless you pass <code>--retry-missing</code>. If the numbers in a guide page show as three dots, run <code>python scripts/guide_data.py</code>. If a test fails after you change a threshold, read the failing test: several check the documented defaults.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Walk me through reproducing the headline result.</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>Install, run the tests, process one day with the backfill script, then run the label scoring and the case-study module. Each step writes a JSON file that the guide and the app read. The long backfill adds days; nothing else changes.</p></div></div>
+</div>
+<nav class="pager measure"><a href="limitations.html">&larr; 20 · Limitations and honest gaps</a><a href="related-work.html">22 · How this compares to existing work &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

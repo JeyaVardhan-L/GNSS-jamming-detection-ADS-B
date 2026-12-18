@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How this compares to existing work · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">22 · How this compares to existing work</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 22</span>
+  <h2>How this compares to existing work</h2>
+  <p class="lede">What is borrowed, what is added, and what was not read.</p>
+</header>
+<div class="prose measure">
+<p>This project did not invent the idea. Interference maps from ADS-B exist, a transition-point method for locating jammers has been published, and the statistical tools are standard. The list below says, for each piece of related work, what it does, how much of it was read, and how this project differs. Where a source was not read, the page says nothing about its contents.</p>
+</div>
+<figure class="fig" data-fig="related">
+  <span class="fig-label">FIG_020</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Related work</b>Pick a work to see what it does, what I read, and the difference.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>What is new here</h3>
+<p>These pieces are new in this repository, which does not mean new to the field. Validation against labelled public incidents with control regions. A spoofing layer built from track checks and kept apart from jamming. Multi-jammer localisation with a bootstrap region whose calibration is tested on simulations. Maps that keep no coverage, too few aircraft and clean apart. A case study of India that uses official sources and says plainly where coverage is too thin.</p>
+<h3>What is not new</h3>
+<p>The hexagon map of ADS-B integrity values (GPSJAM). The transition-point and radio-horizon-circle idea (Schaefer and colleagues). Robust z-scores and Isolation Forests. No claim here beats any of that work, and a comparison on the same data has not been run.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">How is this different from GPSJAM?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>GPSJAM makes the daily map, and I use its colour classes. I add a coverage-aware map, a detector for new events scored against sourced incidents, a separate spoofing layer, and location estimates with stated uncertainty. I did not compare results with GPSJAM's on the same days.</p></div></div>
+</div>
+<nav class="pager measure"><a href="run.html">&larr; 21 · How to run everything from scratch</a><a href="index.html">Contents &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

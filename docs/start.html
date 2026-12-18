@@ -26,7 +26,7 @@
 <p>Satellite navigation is used by ships, phones, power grids and aircraft. It can be disturbed on purpose: <em>jamming</em> drowns the signal in noise, and <em>spoofing</em> sends a convincing fake. This project looks for both in data that aircraft broadcast anyway.</p>
 <p>The data comes from <a href="https://www.adsb.lol/docs/open-data/historical/">adsb.lol</a>, a network of volunteer radio receivers. The idea of turning it into a daily hexagon map is not new: <a href="https://gpsjam.org">GPSJAM</a> has done it for years. This project adds a filter for broken aircraft equipment, automatic detection of new events, and location estimates with stated uncertainty.</p>
 <h3>What it found</h3>
-<p><span class="prov">Provisional: <span data-n="n_days">11</span> days, not yet checked against documented incidents</span></p>
+<p>The processed days are <span data-n="window_start">12 June 2025</span> to <span data-n="window_end">22 June 2025</span> (<span data-n="n_days">11</span> days) and a single day in November 2025. Everything else is unsampled, which means unknown. The numbers below come from those days only.</p>
 <p>On <span data-n="day">15 June 2025</span>, <span data-n="red">896</span> hexagons with enough traffic had more than 10% of aircraft reporting poor accuracy, after removing faulty transponders. In the Baltic box that was <span data-n="red_baltic">56%</span> of judged hexagons and in the Black Sea box <span data-n="red_black">55%</span>, against <span data-n="red_us">0.7%</span> in the contiguous United States and <span data-n="red_iberia">0.2%</span> in Iberia and France.</p>
 </div><figure class="fig" data-fig="daymap">
   <span class="fig-label">FIG_000</span>
@@ -34,6 +34,8 @@
   <figcaption><b>One day</b>Pick a region, then tap a hexagon to read it. Hatched space is where nobody was listening.</figcaption>
 </figure><div class="prose measure">
 <p>Between <span data-n="window_start">12 June 2025</span> and <span data-n="window_end">22 June 2025</span> the detector found <span data-n="events">56</span> events of at least three hexagons. The largest ran from <span data-n="big_start">16 June 2025</span> to <span data-n="big_end">21 June 2025</span> over the southern Persian Gulf and Strait of Hormuz: <span data-n="big_hexes">17</span> hexagons and <span data-n="big_aircraft">6,444</span> aircraft, with up to <span data-n="big_peak">44%</span> degraded. Whether public reports support it is checked in a later chapter.</p>
+<p>Checked against documented incidents: <span data-n="labels_n">18</span> were collected from sources that were read, but only <span data-n="labels_scored">4</span> have a date and a place inside the window, all at Hormuz. The statistical detector found all four, with a false alarm rate of <span data-n="ctl_fa_stat">0.046%</span> in quiet control regions. That is a weak test, and chapter 17 says why. A separate spoofing layer flagged <span data-n="spoof_baltic">84</span> hexagon-days in the Baltic, <span data-n="spoof_emed">39</span> off the Eastern Mediterranean coast and none in the controls, with no label to confirm them.</p>
+<p>Four case studies cover the Baltic, the Eastern Mediterranean with Hormuz, the Black Sea and India. In the Baltic and the Black Sea interference is steady and high, so a detector for new events stays quiet. At Hormuz the advisories and the data agree on place and days. In India the reports cannot be checked: Amritsar and Jammu have no aircraft data at all.</p>
 <p>A machine learning detector was tried against the simple statistical one. At <span data-n="ml_alerts">940</span> alerts each they shared only <span data-n="ml_shared">132</span>, and the simple one is kept.</p>
 <h3>What it cannot tell you</h3>
 <ul>
@@ -47,6 +49,7 @@
   <li><a href="adsb.html">04, ADS-B</a>: where that number comes from and why the map has holes.</li>
   <li><a href="jamming-spoofing.html">03, Jamming and spoofing</a>: what is being looked for.</li>
   <li><a href="signals.html">02</a> and <a href="gnss.html">01</a>: the physics underneath.</li>
+  <li><a href="limitations.html">20, Limitations</a> before you quote any result, and <a href="run.html">21, how to run everything</a> when you need to redo it.</li>
   <li>The <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B#readme">README</a>, then <a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B/blob/main/docs/LEARNING.md">LEARNING.md</a> for the build log.</li>
 </ol>
 </div><div class="qa measure">
