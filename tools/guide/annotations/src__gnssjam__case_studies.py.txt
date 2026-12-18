@@ -1,0 +1,40 @@
+@title  Per-region coverage, interference, events and localisation
+@group  Case studies
+
+== """Case studies: for each named region, coverage, interference level over time, events, spoofing flags,
+Case studies: for each named region, coverage, interference level over time, events, spoofing flags, localisation and the sources, from the processed days.
+
+Usage: `python -m gnssjam.case_studies`
+
+== def processed_days():
+The days that have a per-day hexagon table. Everything else is unsampled.
+
+== def level(series, box, day):
+(share of aircraft degraded in judged hexagons, red hexagons, judged hexagons) for a box and day.
+
+== def full_res_jumps(day, box):
+Distinct aircraft with an impossible-speed jump inside box on a backfilled day (full-resolution track data).
+
+== def box_of(hx, boxes):
+Names of the boxes that contain a hexagon's centre.
+
+== def build():
+For each case-study box and processed day: degraded share, red hexagons, coverage, spoofing flags, jump counts, events, and localisation for the days that have transitions.
+
+== LOCALISE_DAYS = [date(2025, 6, 12), date(2025, 11, 5)]  # days with full-resolution transition tables
+Module-level code that runs after the definitions above.
+
+== def _near(t, m, tol_km=45.0):
+Transitions whose horizon circle passes within tol_km (3 sigma) of the cluster estimate.
+
+== def localise_box(day, box, pad=PAD_DEG):
+Transition-point localisation for one box and day. Returns None when too few transitions.
+
+== def _events():
+Reads the event table from `data/demo/events.parquet` so each box can list the events that touch it.
+
+== def main():
+Writes `docs/assets/data/case_studies.json` and prints one line per box.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

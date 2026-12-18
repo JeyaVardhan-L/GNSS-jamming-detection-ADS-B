@@ -1,0 +1,25 @@
+@title  The event detector: robust z-score against a hexagon's own past
+@group  Detection
+
+== """Event detection, statistical baseline: a robust z-score of each hex against its own past.
+Event detection, statistical baseline: a robust z-score of each hex against its own past.
+
+Usage: `python -m gnssjam.detect_stat`
+
+== def load_hex_days(pattern="hex_day_clean_*.parquet"):
+Return {hex: {day: (pct_bad, n_aircraft)}} plus {hex: (lat, lon)}.
+
+== MAX_BASELINE_GAP = 21   # "processed" baseline: ignore history older than this many calendar days
+Module-level code that runs after the definitions above.
+
+== def baseline_values(days, d, window, min_aircraft, mode="calendar", processed=None):
+Degraded shares used as the baseline for hex-day d.
+
+== def flag_hex_days(series, window=WINDOW, z_min=Z_MIN, min_aircraft=MIN_AIRCRAFT_PER_HEX, baseline="calendar"):
+Return a list of dicts: one per flagged hex-day.
+
+== def group_events(flags, pos):
+Merge flagged hex-days that touch in space (adjacent hexes) and time (same or next day).
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

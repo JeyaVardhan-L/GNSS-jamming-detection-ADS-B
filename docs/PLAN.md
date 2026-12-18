@@ -137,8 +137,8 @@ are recalculated when those sessions start.
 | 18 | 3 | 2026-12-19 00:05 | Chapters 13-16 and 19 (written in chunks 16 and 17) | `docs/` | Those chapters | 2 | [x] |
 | 19 | 3 | 2026-12-19 00:05 | Demo data, app with case-study picker, deploy steps, README | `app/`, `data/demo/`, `README.md`, `docs/DEPLOY.md` | The deploy steps | 3 | [x] |
 | 20 | 3 | 2026-12-19 00:45 | Chapters 20 (limitations ledger), 21 (run everything), 22 (comparison with existing work); update chapter 00 | `docs/`, `scripts/guide_data.py` | Chapters 20 to 22 | 2 | [x] |
-| 21 | 3 | 2026-12-19 01:30 | `tools/guide/build.py`, annotations, `source.html`, `questions.html`, glossary, CI `--check` | `tools/`, `docs/`, `.github/` | `questions.html` | 3 | [ ] |
-| 22 | 3 | 2026-12-19 02:25 | Final checks at 1440 and 400 px, CI, "Phase 3 done" and "What I need to do now" | `docs/PLAN.md` | PLAN.md top | 1-2 | [ ] |
+| 21 | 3 | 2026-12-19 01:10 | `tools/guide/build.py`, annotations, `source.html`, `questions.html`, glossary, CI `--check` | `tools/`, `docs/`, `.github/` | `questions.html` | 3 | [x] |
+| 22 | 3 | 2026-12-19 02:00 | Final checks at 1440 and 400 px, CI, "Phase 3 done" and "What I need to do now" | `docs/PLAN.md` | PLAN.md top | 1-2 | [ ] |
 
 ## Decisions
 
@@ -172,6 +172,7 @@ are recalculated when those sessions start.
 - **Baseline for sampled blocks (A2).** Default unchanged: the previous 7 calendar days that were processed, at least 3 valid. Added `baseline="processed"` in `detect_stat` (previous 7 processed days within 21 days). Tested on the 11 days: identical when days are consecutive; with 15 and 16 June removed the two modes flag 714 and 711 hex-days against 940 with all days, so the choice matters little and the missing days matter a lot. Tests in `tests/test_trends.py`.
 - **App localisation layer (18 Dec 2026).** The Streamlit app now draws the transition-point estimates with their bootstrap 90% regions (`data/demo/localisation.parquet`) instead of the old likelihood estimates, because the old method was not repeatable on real data (459 km between two runs). `jammers.parquet` is still built but no longer read.
 - **Case-study regions are ours.** Boxes in `region_coverage.REGIONS` are drawn for summaries only; sources name regions, they do not draw them.
+- **Guide tooling.** `tools/guide/build.py` builds `docs/assets/source-data.js` from `tools/guide/annotations/*.txt` and, with `--check`, fails CI when notes are missing, an anchor moved, the data is stale, or a question points at code that is gone. Questions are written in `scripts/guide_questions.py` and generated into `docs/assets/questions-data.js` with numbers from `guide.json`. The annotation files were first generated from the code structure (docstrings plus hand-written notes for functions without one) and are now plain text to edit by hand.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.

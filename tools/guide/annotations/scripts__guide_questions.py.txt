@@ -1,0 +1,11 @@
+@title  The interview questions, with numbers filled from the outputs
+@group  Scripts
+
+== """The interview questions of the field guide (questions.html), with numbers filled from guide.json.
+Each question has a topic, the question, an HTML answer and a pointer to code. The pointer is `path#name`: the file and a name that must appear in it. `tools/guide/build.py --check` fails if either moves, so a refactor cannot leave a question pointing at nothing.
+
+== def questions(n: dict) -> list:
+Returns the list. `n` is the numbers dictionary from `guide.json`, so every figure in an answer comes from a repository output and not from typing.
+
+== return Q
+`guide_data.py` writes the list to `docs/assets/questions-data.js`, which the questions page reads.

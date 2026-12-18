@@ -1,0 +1,25 @@
+@title  What each detector flags and how much they overlap
+@group  Detection
+
+== """What does the Isolation Forest flag instead of the statistical detector?
+What does the Isolation Forest flag instead of the statistical detector?
+
+Usage: `python -m gnssjam.compare_ml`
+
+== def jaccard(a, b):
+Overlap of two sets: shared items divided by all items. 1 means identical, 0 means nothing shared.
+
+== def describe(X) -> dict:
+Typical values of a group of hex-days. Columns follow detect_ml.FEATURES.
+
+== def matched_flags(series, rows, n_target, seed=0):
+Forest flags with the alert rate set so that the count is as close as possible to n_target.
+
+== def compare(series, seeds=(0, 1, 2)):
+Runs the statistical rule and the forest at the same alert count and describes what each flags that the other does not. Repeats over seeds to check the forest is stable.
+
+== def main():
+Writes `compare_ml.json`.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

@@ -1,0 +1,11 @@
+@title  Command line for the backfill
+@group  Scripts
+
+== """Command line for the backfill. See gnssjam/backfill.py for what it does.
+Command line for the backfill. See gnssjam/backfill.py for what it does.
+
+== def main():
+Parses the command line and hands over to `gnssjam.backfill`. Flags: `--dates`, `--max-days`, `--retry-missing`, `--min-free-gb`.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

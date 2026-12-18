@@ -1,0 +1,8 @@
+@title  DuckDB connection with the timezone pinned to UTC
+@group  Core
+
+== """One place to open DuckDB, always in UTC.
+One place to open DuckDB, always in UTC.
+
+== def connect() -> "duckdb.DuckDBPyConnection":
+A DuckDB connection with `TimeZone` set to UTC. Without it, date bucketing depends on the computer's timezone and a day can land in the wrong table. A test guards this.

@@ -1,0 +1,26 @@
+@title  Recall, control false alarms and time to detect
+@group  Labels and validation
+
+== """Score detectors against the labels in data/labels (see docs/LABELS.md).
+Score detectors against the labels in data/labels (see docs/LABELS.md).
+
+== def _in_box(h, row):
+Whether a hexagon's centre lies inside a label's region.
+
+== def _ctl_row(c):
+Turns a control-region row into the same shape as a label so one containment test serves both.
+
+== def naive_flags(series, min_aircraft=MIN_AIRCRAFT_PER_HEX):
+Baseline: every hex-day above the map's red level (the gpsjam-style rule, no history).
+
+== def score(flags, series, days, rows=None, controls=None, min_aircraft=MIN_AIRCRAFT_PER_HEX):
+Metrics for one set of flagged (hex, day) pairs. `flags` is any collection of such pairs.
+
+== def window_days():
+The 11 processed June days. Labels outside this window are listed, not scored.
+
+== def main():
+Write docs/assets/data/validation.json: per-incident table for the statistical detector, control rates, context rates for aggregate labels, and the three detectors side by side.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

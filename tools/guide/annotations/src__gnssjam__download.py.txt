@@ -1,0 +1,16 @@
+@title  Download one day of the adsb.lol archive
+@group  Data pipeline
+
+== """Download one day of the adsb.lol open ADS-B archive (ODbL 1.0).
+Download one day of the adsb.lol open ADS-B archive (ODbL 1.0).
+
+Usage: `python -m gnssjam.download 2025-06-15`
+
+== def day_dir(day: date, raw_dir: Path = RAW_DIR) -> Path:
+Where the raw files for one day are stored.
+
+== def download_day(day: date, raw_dir: Path = RAW_DIR, instance: str = "prod") -> Path:
+Download all tar parts for ``day``. Skips parts already fully downloaded.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

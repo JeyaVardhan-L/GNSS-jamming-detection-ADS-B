@@ -1,0 +1,25 @@
+@title  Combine checks into the suspected-spoofing hexagon-day flag
+@group  Spoofing
+
+== """Summaries of the spoofing scan: where the flags are, compared with quiet control regions.
+Summaries of the spoofing scan: where the flags are, compared with quiet control regions.
+
+Usage: `python -m gnssjam.spoof_report`
+
+== def hex_days(days=None):
+{(day, hex): (n_suspected, n_aircraft, n_jump, n_altitude, n_cluster, n_confident)} from the scan outputs.
+
+== def suspected(rec) -> bool:
+Jump and cluster flags count. The altitude check is reported but not used here: it fired for 22,000 aircraft-hours in the US control against 400 in the Baltic, so it does not separate quiet from disturbed.
+
+== def region_table(records):
+Counts flags per region and check, and the suspected hexagon-days.
+
+== def write_demo(records):
+data/demo/spoofing.parquet: one row per suspected hexagon-day, for the app's separate spoofing layer.
+
+== def main():
+Writes `spoofing.json` and the small demo table, and prints the region summary.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

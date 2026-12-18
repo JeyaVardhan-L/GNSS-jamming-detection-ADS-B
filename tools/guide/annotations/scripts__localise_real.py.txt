@@ -1,0 +1,7 @@
+@title  Run both localisation methods on a real backfilled day
+@group  Scripts
+
+== """Run old and new localisation on real backfilled days (transition tables exist for 2025-06-12 and 2025-11-05).
+Run old and new localisation on real backfilled days (transition tables exist for 2025-06-12 and 2025-11-05).
+
+Usage: `python scripts/localise_real.py 2025-06-12 52 60 12 32`

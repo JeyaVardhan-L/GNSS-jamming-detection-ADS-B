@@ -1,0 +1,19 @@
+@title  How much of a named box can be seen at all
+@group  Coverage and maps
+
+== """How much of a region can we actually see? Coverage numbers for named boxes, from the per-day tables.
+How much of a region can we actually see? Coverage numbers for named boxes, from the per-day tables.
+
+Usage: `python -m gnssjam.region_coverage`
+
+== def box_cells(box, res=H3_RESOLUTION):
+All H3 hexagons whose centres fall inside a latitude and longitude box.
+
+== def day_coverage(day_dir: Path, box, min_aircraft=MIN_AIRCRAFT_PER_HEX) -> dict:
+Coverage of one box on one day, counting distinct aircraft per hexagon over the whole day.
+
+== def coverage_table(days_dir: Path = DAYS_DIR, regions=REGIONS) -> dict:
+Coverage for every box and every processed day.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

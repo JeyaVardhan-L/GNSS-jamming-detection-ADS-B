@@ -1,0 +1,19 @@
+@title  Case-study files for the app picker
+@group  Coverage and maps
+
+== """Small files for the app's case-study picker, built from the analysis outputs (data/demo/, committed to git).
+Small files for the app's case-study picker, built from the analysis outputs (data/demo/, committed to git).
+
+Usage: `python -m gnssjam.demo_extras`
+
+== def localisation_rows(cs: dict) -> list:
+Flattens the per-box localisation results into one row per estimated cluster for the app's table and map.
+
+== def sources(rows: list) -> list:
+Keeps the citation fields of each labelled incident so the app can show what the sources say.
+
+== def main():
+Copies the case-study and validation JSON into `data/demo/`, writes the localisation table and the source list, and prints file sizes.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

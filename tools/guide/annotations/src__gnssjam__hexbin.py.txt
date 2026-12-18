@@ -1,0 +1,22 @@
+@title  Aircraft per H3 hexagon and the share that are degraded
+@group  Data pipeline
+
+== """Baseline (no ML): bin aircraft reports into H3 hexagons and count degraded aircraft.
+Baseline (no ML): bin aircraft reports into H3 hexagons and count degraded aircraft.
+
+Usage: `python -m gnssjam.hexbin 2025-06-15`
+
+== def _cell_table(con, res):
+Map each distinct ~2 km lat/lon grid point to an H3 cell (much faster than per report).
+
+== def aggregate(path, res=H3_RESOLUTION, grain="day", nacp_below=DEGRADED_NACP_BELOW,
+Return a DuckDB relation with one row per (time window, hex).
+
+== def classify(pct_bad, n_aircraft):
+gpsjam-style colour class; hexes with too few aircraft are 'unknown'.
+
+== def day_table(day: date, clean=False, **kw):
+Daily hex table for one processed day, as a pyarrow Table with a 'cls' column.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

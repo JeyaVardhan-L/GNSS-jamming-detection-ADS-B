@@ -1,0 +1,5 @@
+@title  Package marker with the version
+@group  Core
+
+== """GNSS jamming detection from ADS-B navigation integrity fields."""
+GNSS jamming detection from ADS-B navigation integrity fields.

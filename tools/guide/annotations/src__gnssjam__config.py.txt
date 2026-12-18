@@ -1,0 +1,5 @@
+@title  Every threshold and path in one place
+@group  Core
+
+== """Paths and constants shared by the whole project.
+Paths and constants shared by the whole project.

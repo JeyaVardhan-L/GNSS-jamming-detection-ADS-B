@@ -1,0 +1,16 @@
+@title  Build the hexagon table for every parsed day
+@group  Data pipeline
+
+== """Build the per-day hex tables (noise-filtered) for every parsed day found in data/processed.
+Build the per-day hex tables (noise-filtered) for every parsed day found in data/processed.
+
+Usage: `python -m gnssjam.pipeline`
+
+== def parsed_days():
+The days that have a parsed file.
+
+== def build_day(d: date, force=False):
+Builds the faulty-transponder verdicts and the hexagon table for one day, unless they exist already.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

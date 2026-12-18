@@ -1,0 +1,31 @@
+@title  Turn raw aircraft traces into one row per aircraft per minute
+@group  Data pipeline
+
+== """Parse one day of adsb.lol readsb traces into a clean Parquet table.
+Parse one day of adsb.lol readsb traces into a clean Parquet table.
+
+Usage: `python -m gnssjam.parse 2025-06-15`
+
+== class ChainReader:
+File-like object that reads several files back to back (the .aa, .ab ... parts).
+
+== def _num(x):
+Keeps a value only if it is a number. ADS-B fields can be the text `ground`, which must not be read as a number.
+
+== def _code(x):
+NIC / NACp / SIL are small integer codes; anything outside 0-11 is a decoding glitch.
+
+== def parse_trace(raw: bytes, step_s: int = 60, t_min: float = 0, t_max: float = float("inf")):
+Turn one aircraft file into a list of row tuples (see COLS).
+
+== def _work(args):
+Worker for a batch of aircraft traces: expands each trace into points and keeps one per aircraft per minute.
+
+== def _batches(tar, size=200):
+Groups the trace files from the tar into batches of 200 for the worker pool.
+
+== def parse_day(day: date, raw_dir: Path = RAW_DIR, out_dir: Path = PROCESSED_DIR) -> Path:
+Parses a downloaded day into `adsb_<day>.parquet`. It uses several processes and writes in pieces so memory stays bounded.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

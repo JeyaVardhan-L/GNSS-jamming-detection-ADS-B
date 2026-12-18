@@ -1,0 +1,44 @@
+@title  Resumable day-by-day processing with a disk guard and a log
+@group  Data pipeline
+
+== """Process many days, one at a time, keeping only small per-day tables.
+Process many days, one at a time, keeping only small per-day tables.
+
+== def read_log(log: Path = LOG) -> dict:
+{date: last logged row}.
+
+== def append_log(row: dict, log: Path = LOG) -> None:
+Adds one row per day to `data/backfill_log.csv`. This log is what makes the run resumable and auditable.
+
+== def free_gb(path: Path) -> float:
+Free disk space at a path in gigabytes. The run refuses to start a day when this is below the guard.
+
+== def is_done(day: date, log_rows: dict, days_dir: Path = DAYS_DIR, retry_missing: bool = False) -> bool:
+A day counts as done if the log says so and its output exists. Days logged as missing are skipped unless you ask to retry them.
+
+== def read_day_list(path: Path) -> list:
+Lines are `YYYY-MM-DD` or `YYYY-MM-DD..YYYY-MM-DD`; # starts a comment. Order is priority order.
+
+== def clean_raw(raw_dir: Path = RAW_DIR, keep: date | None = None) -> None:
+Delete downloaded day folders (YYYY.MM.DD), for example leftovers from an interrupted run.
+
+== def _work(args):
+Worker for one batch of aircraft traces: returns the per-hour aggregates, transition points and jumps for those aircraft.
+
+== def _table(rows, schema):
+Builds a PyArrow table from rows with a fixed schema, including when there are no rows.
+
+== def aggregate(points_path: Path, out_dir: Path, res: int = H3_RESOLUTION) -> int:
+points -> ac_hex_hour.parquet and hex_hour.parquet. Returns the number of ac_hex_hour rows.
+
+== def process_parts(day: date, parts: list, out_dir: Path, workers: int | None = None) -> int:
+Stream the tar parts of one day into the four per-day tables.
+
+== def backfill_day(day: date, raw_dir: Path = RAW_DIR, days_dir: Path = DAYS_DIR, log: Path = LOG,
+Download, process and delete one day. Returns the status written to the log.
+
+== def run(days: list, *, max_days=None, retry_missing=False, min_free_gb=MIN_FREE_GB, raw_dir: Path = RAW_DIR,
+Process the listed days in order. Returns [(day, status)] for the days attempted.
+
+== def fold_existing(processed: Path = PROCESSED_DIR, days_dir: Path = DAYS_DIR, log: Path = LOG) -> list:
+Build the per-day hex tables from already-parsed one-minute tables (adsb_<date>.parquet).

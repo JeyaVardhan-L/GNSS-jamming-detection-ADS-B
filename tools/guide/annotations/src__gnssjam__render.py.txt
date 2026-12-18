@@ -1,0 +1,34 @@
+@title  Static maps with the coverage states
+@group  Coverage and maps
+
+== """Render the baseline hex map (static PNGs for docs/ and an interactive Folium HTML).
+Render the baseline hex map (static PNGs for docs/ and an interactive Folium HTML).
+
+Usage: `python -m gnssjam.render 2025-06-15`
+
+== def hatch_background(ax):
+Hatch the whole plot: anywhere no hexagon is drawn is "no coverage", never "clean".
+
+== def legend(ax, **kw):
+Draws the map legend, including the hatched no-coverage entry.
+
+== REGIONS = {
+Module-level code that runs after the definitions above.
+
+== def _polys(hexes):
+Hexagon outlines for drawing.
+
+== def draw(ax, tbl, bbox=None, show_unknown=True):
+Draws hexagons by class. Unknown (too few aircraft) is drawn first so measured hexagons sit on top.
+
+== def save_pngs(day, tbl):
+Saves the world and per-region maps for one day.
+
+== def save_folium(day, tbl):
+Interactive map. Only coloured hexes with >= 5 aircraft that are yellow/red are drawn (green would be tens of thousands of polygons and hide the point).
+
+== def validate(tbl):
+Share of red / yellow hexes (among hexes with enough aircraft) per region.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

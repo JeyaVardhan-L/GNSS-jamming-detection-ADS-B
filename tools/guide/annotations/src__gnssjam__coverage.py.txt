@@ -1,0 +1,17 @@
+@title  The five map states and the hatching for no coverage
+@group  Coverage and maps
+
+== """Map states: what we know about a hexagon, including "we know nothing".
+Map states: what we know about a hexagon, including "we know nothing".
+
+== def state(n_aircraft, pct_bad, spoofing=False, min_aircraft=MIN_AIRCRAFT_PER_HEX):
+State of one hexagon in one time window. n_aircraft of 0 or None means nothing was heard.
+
+== def compact(cells):
+Lossless shrink of a set of same-resolution H3 cells: seven full children become their parent.
+
+== def uncovered_cells(data_hexes, res=3):
+Cells with no data at all, for hatching. Returned compacted (mixed resolutions).
+
+== def hatch_segments(cell):
+Three parallel lines inside a hexagon as [[lon, lat], [lon, lat]] pairs. Pentagons and cells crossing the antimeridian are skipped.

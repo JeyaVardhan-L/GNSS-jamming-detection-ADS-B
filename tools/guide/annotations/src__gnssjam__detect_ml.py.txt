@@ -1,0 +1,16 @@
+@title  Isolation Forest, kept as a comparison
+@group  Detection
+
+== """Event detection, ML version: Isolation Forest on per-hex-day features.
+Event detection, ML version: Isolation Forest on per-hex-day features.
+
+Usage: `python -m gnssjam.detect_ml`
+
+== def features(series, rows):
+Feature matrix for (hex, day) rows. Rows without enough history are dropped.
+
+== class MLDetector:
+An Isolation Forest on four features per hexagon-day. `fit` learns what ordinary hexagon-days look like; `flag` returns the most unusual ones at a chosen alert rate. It is kept to compare against the statistical rule, not as a feature.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

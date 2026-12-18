@@ -1,0 +1,13 @@
+@title  Find faulty transponders by comparing each aircraft with its peers
+@group  Data pipeline
+
+== """Noise filtering: separate faulty transponders from real regional interference.
+Noise filtering: separate faulty transponders from real regional interference.
+
+Usage: `python -m gnssjam.noise 2025-06-15`
+
+== def aircraft_stats(path, nacp_below=DEGRADED_NACP_BELOW, res=H3_RESOLUTION):
+One row per aircraft: reports, bad_share, peer_rate, n_hexes, version, verdict.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

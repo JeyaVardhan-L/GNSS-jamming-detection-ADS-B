@@ -1,0 +1,59 @@
+@title  The Streamlit demo with the case-study picker
+@group  App
+
+== """Streamlit demo: where is GNSS-band interference around the world, seen through ADS-B?
+The whole app reads only the small files in `data/demo/`, so it starts quickly on a free host. It needs no raw data and no DuckDB. Run it with `streamlit run app/streamlit_app.py`.
+
+== @st.cache_data
+Loads the hexagon, event, old-jammer and coverage tables once. Streamlit caches the result, so moving a slider does not re-read the files.
+
+== STUDY_NAMES = {"baltic": "Baltic / Kaliningrad", "emed_mideast": "Eastern Mediterranean and Hormuz",
+The four case studies, in the order of the View box. The keys match the `case_study` column of the label file.
+
+== @st.cache_data
+Loads the case-study summary, the validation results, the list of sources and the localisation estimates. These are the files `gnssjam.demo_extras` writes.
+
+== @st.cache_data
+The spoofing layer is optional. If its file is missing the app draws no violet hexagons instead of failing.
+
+== @st.cache_data
+Builds the hatch lines for areas where nothing at all was heard on the chosen day. Large empty regions are stored as a few big hexagons, so they are split again to keep the hatching evenly dense.
+
+== hexes, events, jam, meta, cov = load()
+Load everything, then list the days that have data.
+
+== def swatch(css, text):
+One legend row: a small colour square and its meaning. The legend has to name every map state, including no coverage and too few aircraft.
+
+== LEGEND = "".join([
+The legend text. Hatched grey means nobody heard any aircraft, light grey means too few to judge, green is clean, yellow and red are degraded, violet is suspected spoofing.
+
+== with st.sidebar:
+The controls: the View box (World or one case study), the day, one checkbox per layer, and the day the source estimates come from. Layers are separate so spoofing never mixes with jamming.
+
+== # ---- data for the chosen day
+Select the chosen day's hexagons and the events active on it, mark hexagons that belong to an event, and give each its colour.
+
+== layers = []
+Layers are drawn in order: coverage first (hatching, too few, clean), then degraded hexagons on top, then source estimates, then the spoofing layer.
+
+== if show_jam:
+Source estimates: a blue circle with the bootstrap 90% radius and a white dot at the estimate. If the radius was not computed (too few transitions) only the dot is drawn, and the tooltip says so.
+
+== tooltip = {"html": "<b>{pct_txt}%</b> of {n_aircraft} aircraft degraded<br/>{tip}", "style": {"color": "white"}}
+The tooltip text and the map view. A case study centres the map on its boxes.
+
+== c1, c2, c3 = st.columns(3)
+Three counts for the chosen day: red hexagons, yellow hexagons and active new events.
+
+== left, right = st.columns([3, 2])
+Events active on the day, and the table of source estimates with a plain caption that they are estimates under strong assumptions and not confirmed sites.
+
+== if study != "world":
+The case-study section. Four tabs: the degraded share over time (a missing point means not judged), coverage and spoofing per day, what the sources say with their confidence and whether they are aggregates, and the validation table. A line above the tabs says every unprocessed day is unknown, not clean.
+
+== with st.expander("How to read this, and limits"):
+The limits in plain words: no data is not no jamming, results are candidates and not confirmed, and ADS-B cannot say which constellation is affected.
+
+== st.caption("Credit: idea after [GPSJAM](https://gpsjam.org) by John Wiseman. Data © adsb.lol contributors, ODbL 1.0.")
+The data credit the ODbL licence asks for.

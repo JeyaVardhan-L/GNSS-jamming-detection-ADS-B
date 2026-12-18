@@ -1,0 +1,32 @@
+@title  The labelled incident file and its checks
+@group  Labels and validation
+
+== """Labelled incidents and control regions, with schema checks.
+Labelled incidents and control regions, with schema checks.
+
+== def _date(s: str):
+Parses an ISO date, or returns nothing for an empty cell.
+
+== def _float(s: str):
+Parses a number, or returns nothing for an empty cell.
+
+== def read_incidents(path: Path = LABEL_DIR / "incidents.csv") -> list:
+Reads `incidents.csv` and fails loudly if the columns are not exactly the expected ones.
+
+== def problems(rows: list) -> list:
+Every schema violation as a readable string; empty means the file is valid.
+
+== def read_controls(path: Path = LABEL_DIR / "controls.csv") -> list:
+Reads `controls.csv` with the same column check.
+
+== def km(lat1, lon1, lat2, lon2) -> float:
+Great-circle distance between two points in kilometres.
+
+== def contains(row: dict, lat: float, lon: float) -> bool:
+Is a point inside the label's region?
+
+== def active_on(row: dict, day: date) -> bool:
+Whether a label with dates covers a day. Aggregates without dates are never active.
+
+== def classify(rows: list, days: list) -> dict:
+Split labels by how far they can be used against the processed days.

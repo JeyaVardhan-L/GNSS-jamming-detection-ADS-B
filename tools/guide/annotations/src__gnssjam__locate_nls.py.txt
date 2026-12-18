@@ -1,0 +1,41 @@
+@title  New localisation: transition points, least squares, bootstrap
+@group  Localisation
+
+== """Localisation from transition points: non-linear least squares on radio-horizon circles.
+Localisation from transition points: non-linear least squares on radio-horizon circles.
+
+== def horizon_km(alt_m, jammer_height_m=10.0):
+Radio horizon between an aircraft at a given altitude and a jammer 10 m above the ground: 4.12 times the sum of the square roots of the two heights in metres. This is the circle radius each transition point gives.
+
+== def _xy(lat, lon, lat0, lon0):
+Converts latitude and longitude to kilometres east and north of a reference point.
+
+== def to_latlon(x, y, lat0, lon0):
+The inverse of `_xy`.
+
+== def haversine_km(lat1, lon1, lat2, lon2):
+Great-circle distance in kilometres. The fit uses it, not a flat map, because a flat map bent the circles over a 400 km radius.
+
+== def fit_nls(lat, lon, alt_m, sigma_km=15.0, fit_scale=False, scale_bounds=(0.3, 1.1), n_starts=24, seed=0):
+Fit one jammer to transition points. Returns dict(lat, lon, scale, rms_km, n, cost) or None.
+
+== def simulate_transitions(truth, scale=1.0, n_aircraft=60, box=(-6.0, 6.0, -9.0, 9.0), noise_km=8.0, horizon_noise=0.05,
+Straight-line aircraft across a box around the truth; returns transition points (lat, lon, alt_m, kind).
+
+== def drop_blips(icao, ts, kind, max_s=240.0):
+Mask of transitions to keep. A loss followed by a recovery of the same aircraft within max_s seconds is a single bad report (or a brief receiver glitch), not a horizon crossing, so both are dropped.
+
+== def load_transitions(day, bbox, min_alt_ft=15000, max_gap_s=120):
+Real transitions inside bbox=(lat_min, lat_max, lon_min, lon_max) from a backfilled day.
+
+== def _intersections(lat, lon, R, rng, n_pairs=4000):
+Intersection points of random pairs of horizon circles, in a local flat map per pair (good to a few km).
+
+== def fit_multi(lat, lon, alt_m, sigma_km=15.0, eps_km=40.0, min_cluster=6, min_inliers=6, max_jammers=4, seed=0):
+Find several jammers. Cluster the pairwise circle intersections with DBSCAN, refit each cluster with fit_nls on the transitions that agree with it, remove those transitions, and repeat.
+
+== def bootstrap_region(lat, lon, alt_m, n_boot=100, level=0.90, sigma_km=15.0, seed=0):
+Bootstrap the transitions and refit. Returns the point estimate, the radius around it holding `level` of the resampled estimates, and the resampled estimates (lat, lon). The region is a circle: simple, and it is what the calibration check below tests.
+
+== def simulate(jammers, n_aircraft=60, box_km=(700.0, 1000.0), noise_km=8.0, horizon_noise=0.05, seed=0, step_s=60,
+Simulate straight flights past one or more jammers and return both data sets the two methods need.

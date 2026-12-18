@@ -641,6 +641,29 @@
     });
   };
 
+  // ---------- glossary (glossary.html) ----------
+  figures.glossary = function (body) {
+    return json('assets/data/glossary.json').then(function (terms) {
+      var input = el('input', { type: 'search', class: 'field', placeholder: 'Search terms', 'aria-label': 'Search terms', style: 'width:100%;box-sizing:border-box;margin-bottom:12px' }),
+        list = el('dl'), count = el('p', { class: 's-text-sm' });
+      function show() {
+        var q = input.value.toLowerCase(), n = 0;
+        list.innerHTML = '';
+        terms.forEach(function (t) {
+          if (q && (t.term + ' ' + t.def).toLowerCase().indexOf(q) < 0) return;
+          n++;
+          list.appendChild(el('dt', { style: 'font:500 13px var(--mono);margin-top:14px' }, [el('a', { href: t.ch, text: t.term })]));
+          list.appendChild(el('dd', { style: 'margin:2px 0 0;font-size:16px', text: t.def }));
+        });
+        count.textContent = n + ' of ' + terms.length + ' terms';
+        if (!n) list.appendChild(el('p', { text: 'No term matches.' }));
+      }
+      input.addEventListener('input', show);
+      body.appendChild(input); body.appendChild(count); body.appendChild(list);
+      show();
+    });
+  };
+
   // ---------- loader ----------
   function fail(body, err) {
     body.innerHTML = '';

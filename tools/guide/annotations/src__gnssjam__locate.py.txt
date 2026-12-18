@@ -1,0 +1,28 @@
+@title  Old localisation: likelihood over all reports
+@group  Localisation
+
+== """Jammer localization: estimate WHERE a ground jammer is, with an uncertainty radius.
+Jammer localization: estimate WHERE a ground jammer is, with an uncertainty radius.
+
+Usage: `python -m gnssjam.locate 2025-06-15 54 57 17 25`
+
+== def load_reports(day, bbox, hours=(0, 24), max_n=15000, seed=0, exclude_faulty=True):
+Airborne reports in bbox=(lat_min, lat_max, lon_min, lon_max): arrays lat, lon, alt_m, bad, icao.
+
+== def weighted_centroid(rep):
+Baseline: average position of the degraded reports. Biased toward where planes happen to fly.
+
+== def _dist_km(lat, lon, lat0, lon0):
+Distance on a flat local map, in kilometres. Good enough for the small boxes this old method uses.
+
+== def _loglik_grid(rep, lats, lons):
+Log-likelihood on a lat x lon x k grid (max over k is taken afterwards).
+
+== def fit(rep, bbox, coarse=0.25, fine=0.05):
+Return dict with lat, lon, k, radius_km (95% region), n_reports, n_aircraft, n_bad.
+
+== def validate(trials=10, seed=1, misspecified=False):
+Simulation: take REAL flight geometry over the Baltic, place a fake jammer, regenerate the bad flags, and see whether fit() recovers it. Reports error and 95%-region coverage.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

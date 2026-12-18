@@ -1,0 +1,16 @@
+@title  The animated daily map used in the README
+@group  Coverage and maps
+
+== """Render an animated GIF of the hotspot map, one frame per day (for the README).
+Render an animated GIF of the hotspot map, one frame per day (for the README).
+
+Usage: `python -m gnssjam.make_gif`
+
+== def _ring(h):
+The outline of a hexagon as longitude and latitude pairs, skipping any that cross the date line.
+
+== def main():
+Draws one frame per day from the demo files and saves the GIF for the README.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

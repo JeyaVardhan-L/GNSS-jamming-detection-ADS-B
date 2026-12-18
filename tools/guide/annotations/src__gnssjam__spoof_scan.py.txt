@@ -1,0 +1,19 @@
+@title  Run the spoofing checks over one day in SQL
+@group  Spoofing
+
+== """Run the spoofing checks over a whole day of one-minute reports and keep compact summaries.
+Run the spoofing checks over a whole day of one-minute reports and keep compact summaries.
+
+Usage: `python -m gnssjam.spoof_scan`
+
+== def scan(points_path, res=H3_RESOLUTION):
+Return (hex_hour table, examples table) for one day of one-minute reports.
+
+== def _cell_table_for(con, res):
+Maps each report to its H3 cell inside DuckDB.
+
+== def scan_day(day: date, out_dir=PROCESSED_DIR):
+Runs the checks over one parsed day and writes the per-hexagon summary and a small set of example tracks.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

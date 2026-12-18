@@ -1,0 +1,29 @@
+@title  Compute every number the guide shows and fill the pages
+@group  Scripts
+
+== """Compute every number the field guide shows, and write it into the pages.
+Compute every number the field guide shows, and write it into the pages.
+
+== def excerpt(path: str, anchor: str, n: int) -> str:
+n lines of a repository file, starting at the first line that contains anchor, HTML-escaped.
+
+== def fill(page: str, numbers: dict) -> str:
+Put numbers[key] inside every <span data-n="key"> and real code inside every <pre data-code>.
+
+== def pretty_date(iso: str) -> str:
+Formats an ISO date as `15 June 2025` for the guide text.
+
+== def compute() -> tuple[dict, dict]:
+Returns (guide.json content, map.json content). Needs data/processed.
+
+== def fill_pages(numbers: dict) -> int:
+Writes each number into its `data-n` span and each code excerpt into its `data-code` block, page by page. Returns how many pages changed.
+
+== def runbook(numbers: dict) -> list:
+Steps of chapter 21: command, what to expect, cost. Observed figures come from the backfill log and guide numbers.
+
+== def main():
+Computes `guide.json`, `map.json` and `runbook.json`, then fills the pages. With `--fill` it skips the computation and only fills.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

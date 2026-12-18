@@ -36,7 +36,7 @@
 <li><code>src/gnssjam/</code> holds the library. <code>scripts/</code> holds the command-line tools. <code>app/</code> holds the Streamlit app. <code>docs/</code> holds this guide and the written studies.</li>
 <li><code>data/raw</code> and <code>data/processed</code> are not in git. <code>data/demo</code>, <code>data/sample</code> and <code>data/labels</code> are.</li>
 <li><code>docs/PLAN.md</code> has the schedule, the decisions, the backfill command and the list of what to do next.</li>
-<li>The annotated source reader (<code>source.html</code>, being added) will explain every file in <code>src/gnssjam/</code>, <code>scripts/</code> and <code>app/</code>.</li>
+<li>The <a href="source.html">annotated source reader</a> explains every file in <code>src/gnssjam/</code>, <code>scripts/</code> and <code>app/</code>.</li>
 </ul>
 <h3>When something fails</h3>
 <p>A run that stops because of low disk is safe: rerun it and it resumes. A day logged as <code>missing</code> is a 404 from the archive and is not retried unless you pass <code>--retry-missing</code>. If the numbers in a guide page show as three dots, run <code>python scripts/guide_data.py</code>. If a test fails after you change a threshold, read the failing test: several check the documented defaults.</p>

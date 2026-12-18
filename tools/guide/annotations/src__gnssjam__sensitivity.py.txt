@@ -1,0 +1,43 @@
+@title  Sweep every threshold and record what moves
+@group  Detection
+
+== """How much do the results depend on the thresholds?
+How much do the results depend on the thresholds?
+
+Usage: `python -m gnssjam.sensitivity`
+
+== def jaccard(a, b):
+Overlap of two lists of hexagons.
+
+== def load(days):
+One row per (day, hex, aircraft) with report counts below each NACp cutoff, faulty aircraft removed.
+
+== def hex_days(con, nacp_below, bad_share):
+{hex: {day: (pct_bad, n_aircraft)}} for the given thresholds.
+
+== def hotspots(series, min_aircraft, top=TOP_HOTSPOTS):
+The hexes that are red on the most days; ties broken by mean degraded share, then id.
+
+== def region_of(h, boxes=BOXES):
+Which case-study boxes contain a hexagon.
+
+== def evaluate(series, params):
+All outputs for one setting: {'all': {...}, region: {...}}.
+
+== def run(days=None):
+Runs the default setting, each one-at-a-time sweep and the joint grid, and records flagged hex-days, events, red hex-days, hotspot overlap, recall and control false alarms.
+
+== LABEL = {"nacp_below": "NACp cutoff", "bad_share": "share of reports", "min_aircraft": "min aircraft",
+Module-level code that runs after the definitions above.
+
+== def plot(data, path):
+Draws the sweep figure for the README.
+
+== def markdown(data):
+Writes the sweep tables into `docs/SENSITIVITY.md`.
+
+== def main():
+Runs the sweeps and writes the JSON, the image and the tables.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

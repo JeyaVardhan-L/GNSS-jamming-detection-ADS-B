@@ -1,0 +1,16 @@
+@title  Plots to check the parsed data looks right
+@group  Coverage and maps
+
+== """Sanity-check plots for a parsed day, and a tiny sample file for the repo.
+Sanity-check plots for a parsed day, and a tiny sample file for the repo.
+
+Usage: `python -m gnssjam.sanity 2025-06-15`
+
+== def make_plots(day: date) -> None:
+Plots aircraft per hour and the NACp distribution of a parsed day, to check nothing is wrong before trusting it.
+
+== def make_sample(day: date) -> None:
+Write a small committed sample: one 6-hour window over three known-jamming regions.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

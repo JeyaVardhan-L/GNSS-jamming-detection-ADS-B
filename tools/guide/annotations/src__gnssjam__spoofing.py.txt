@@ -1,0 +1,29 @@
+@title  Explainable per-track spoofing checks
+@group  Spoofing
+
+== """Simple, explainable spoofing checks.
+Simple, explainable spoofing checks.
+
+== @dataclass
+Result of one check.
+
+== def implied_speed_kt(ts, lat, lon):
+Speed implied by consecutive positions: (km, seconds, knots) arrays of length n-1.
+
+== def check_jumps(ts, lat, lon, gs_kt=None, source=None) -> Evidence:
+Impossible movement between consecutive reports.
+
+== def check_altitude(own_diff_ft: float, peer_diffs_ft) -> Evidence:
+GNSS-minus-barometric altitude against the neighbours at the same place and time.
+
+== def check_clusters(lat, lon, min_aircraft=CLUSTER_MIN_AIRCRAFT, radius_km=CLUSTER_KM) -> list:
+Aircraft reporting nearly the same position at the same minute.
+
+== def check_ring(lat, lon) -> Evidence:
+Do these reported positions lie on one circle? Least-squares circle fit in a local flat frame.
+
+== def confident_but_wrong(evidence: dict, nac_p, nic=None) -> bool:
+Any physical-inconsistency check fired while the aircraft claims good accuracy.
+
+== def assess(jumps: Evidence | None = None, altitude: Evidence | None = None, cluster: bool = False,
+Combine the checks for one aircraft into a suspected-spoofing flag with its reasons.

@@ -1,0 +1,11 @@
+@title  Stream a day into the compact per-day tables
+@group  Data pipeline
+
+== """Turn one aircraft's full-resolution trace into the three things the backfill keeps.
+Turn one aircraft's full-resolution trace into the three things the backfill keeps.
+
+== def distance_km(lat1, lon1, lat2, lon2):
+Great-circle distance (haversine).
+
+== def extract_trace(raw: bytes, t_min: float, t_max: float, step_s: int = 60):
+Return (points, transitions, jumps) lists of tuples for one aircraft file.

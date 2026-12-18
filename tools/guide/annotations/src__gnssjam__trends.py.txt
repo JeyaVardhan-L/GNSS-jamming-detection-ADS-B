@@ -1,0 +1,43 @@
+@title  Weekly counts, durations, recurring hotspots and the calendar
+@group  Detection
+
+== """Trends over the processed days: events per sampled week, event durations, recurring hotspots, a calendar.
+Trends over the processed days: events per sampled week, event durations, recurring hotspots, a calendar.
+
+Usage: `python -m gnssjam.trends`
+
+== def blocks(days):
+Runs of consecutive processed days: [(first, last), ...].
+
+== def week_start(d):
+The Monday of a date's week.
+
+== def sampled_weeks(days):
+{Monday: number of processed days in that week}.
+
+== def events_per_week(events, days, regions):
+Per region and week: events starting that week, processed days, and events per processed day.
+
+== def _in(e, box):
+Whether an event's centre lies inside a box.
+
+== def duration_distribution(events, blks):
+Histogram of event length in days, with how many touch the edge of a block (so are lower bounds).
+
+== def recurring_hotspots(series, blks, min_aircraft=MIN_AIRCRAFT_PER_HEX, top=15):
+Hexagons red on at least half the days of a block, counted over blocks. Returns those found in the most blocks.
+
+== def calendar(series, days, start=CAL_START, end=CAL_END):
+One entry per calendar day: processed or not, and for processed days the share of judged hexagons that are red.
+
+== def _flags(series, baseline, drop=()):
+Detector flags with some days removed, used to simulate gaps in sampling.
+
+== def baseline_effect(series, days):
+Flagged hex-days under both baselines, on the real days and with two inner days removed (to simulate a gap).
+
+== def build(days=None):
+Builds blocks, the calendar, events per week, durations, recurring hotspots and the baseline comparison from the processed days.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

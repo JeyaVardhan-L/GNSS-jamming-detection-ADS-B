@@ -1,0 +1,302 @@
+[
+ {
+  "term": "ADS-B",
+  "def": "Automatic Dependent Surveillance-Broadcast: aircraft broadcast their position, speed and accuracy values about once a second.",
+  "ch": "adsb.html"
+ },
+ {
+  "term": "Aggregate report",
+  "def": "A source that gives counts or a period for a region without per-incident dates. Context only.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "Backfill",
+  "def": "Processing many past days one at a time and keeping only compact tables.",
+  "ch": "results-over-time.html"
+ },
+ {
+  "term": "Baseline",
+  "def": "A hexagon's own recent past, used to decide whether today is unusual. Here, up to the previous seven days.",
+  "ch": "events.html"
+ },
+ {
+  "term": "BeiDou",
+  "def": "The Chinese satellite navigation system.",
+  "ch": "gnss.html"
+ },
+ {
+  "term": "Block",
+  "def": "A run of consecutive processed days, so the seven-day baseline is full.",
+  "ch": "results-over-time.html"
+ },
+ {
+  "term": "Bootstrap",
+  "def": "Resampling the data and refitting to see how much the answer moves. Gives the 90% region.",
+  "ch": "localising.html"
+ },
+ {
+  "term": "Calibration",
+  "def": "Checking that a 90% region contains the truth about 90% of the time, on simulations.",
+  "ch": "localising.html"
+ },
+ {
+  "term": "Censored duration",
+  "def": "An event touching the first or last day of a block, so its true length is at least what is seen.",
+  "ch": "results-over-time.html"
+ },
+ {
+  "term": "Circularity",
+  "def": "When a label source and the detector use the same signal, so agreement is not independent evidence.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "Confident but wrong",
+  "def": "A track that reports good accuracy while other evidence says its position is inconsistent.",
+  "ch": "spoofing.html"
+ },
+ {
+  "term": "Control region",
+  "def": "A place with good coverage and no reported interference, used to measure false alarms: the contiguous US, Iberia with France, and Germany.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "Dated and located event",
+  "def": "A label whose source gives both a date and a place. Only these score recall.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "DBSCAN",
+  "def": "A clustering method that finds dense groups of points. Used to separate several jammers.",
+  "ch": "localising.html"
+ },
+ {
+  "term": "Degraded",
+  "def": "In this project: an aircraft whose NACp is below 8 for at least half of its reports in a hexagon.",
+  "ch": "nacp.html"
+ },
+ {
+  "term": "DGCA",
+  "def": "India's Directorate General of Civil Aviation.",
+  "ch": "india.html"
+ },
+ {
+  "term": "DuckDB",
+  "def": "An in-process database used to query Parquet files with SQL.",
+  "ch": "pipeline.html"
+ },
+ {
+  "term": "EASA SIB",
+  "def": "European Union Aviation Safety Agency safety information bulletin. SIB 2022-02R3 covers GNSS outages and alterations.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "Event",
+  "def": "Neighbouring flagged hexagon-days on the same or consecutive days, merged. Reported when at least three hexagons.",
+  "ch": "events.html"
+ },
+ {
+  "term": "False alarm rate",
+  "def": "Flagged hexagon-days divided by measured hexagon-days in control regions.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "Faulty transponder",
+  "def": "An aircraft that reports bad accuracy while the other aircraft near it are fine, so the fault is likely its own equipment.",
+  "ch": "faulty.html"
+ },
+ {
+  "term": "Galileo",
+  "def": "The European satellite navigation system.",
+  "ch": "gnss.html"
+ },
+ {
+  "term": "GLONASS",
+  "def": "The Russian satellite navigation system.",
+  "ch": "gnss.html"
+ },
+ {
+  "term": "GNSS",
+  "def": "Global navigation satellite system: the general name for GPS, GLONASS, Galileo, BeiDou and NavIC.",
+  "ch": "gnss.html"
+ },
+ {
+  "term": "GPS",
+  "def": "The United States' satellite navigation system. One of several GNSS.",
+  "ch": "gnss.html"
+ },
+ {
+  "term": "GPSJAM",
+  "def": "A public site by John Wiseman that maps GNSS interference from ADS-B in hexagons.",
+  "ch": "related-work.html"
+ },
+ {
+  "term": "H3",
+  "def": "Uber's hexagonal grid on the globe. Resolution 4 cells are about 22 km on an edge.",
+  "ch": "pipeline.html"
+ },
+ {
+  "term": "Hexagon",
+  "def": "One H3 cell. The unit of every map and table here.",
+  "ch": "pipeline.html"
+ },
+ {
+  "term": "ICAO address",
+  "def": "The 24-bit code that identifies an aircraft's transponder in ADS-B messages. Test addresses such as 123456 are shared by many aircraft.",
+  "ch": "spoofing.html"
+ },
+ {
+  "term": "Isolation Forest",
+  "def": "A machine-learning method that isolates unusual points. Kept here as a comparison with the statistical rule.",
+  "ch": "ml.html"
+ },
+ {
+  "term": "Jaccard overlap",
+  "def": "Shared items divided by all items of two sets. 1 means identical, 0 means nothing shared.",
+  "ch": "ml.html"
+ },
+ {
+  "term": "Jamming",
+  "def": "Transmitting noise so receivers cannot lock on to satellite signals. Aircraft report degraded accuracy.",
+  "ch": "jamming-spoofing.html"
+ },
+ {
+  "term": "JMIC",
+  "def": "Joint Maritime Information Center: issues maritime security updates.",
+  "ch": "emed-hormuz.html"
+ },
+ {
+  "term": "Judged hexagon",
+  "def": "A hexagon with at least five aircraft, so a degraded share can be calculated.",
+  "ch": "coverage.html"
+ },
+ {
+  "term": "L1 band",
+  "def": "The radio band around 1575 MHz that GPS, Galileo and BeiDou all use, so one jammer can disturb several systems at once.",
+  "ch": "signals.html"
+ },
+ {
+  "term": "Label",
+  "def": "A sourced public report of an interference incident, in data/labels/incidents.csv.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "Least squares",
+  "def": "Choosing the position that makes the total squared mismatch with all the circles smallest. Robust versions down-weight outliers.",
+  "ch": "localising.html"
+ },
+ {
+  "term": "Leave-one-out",
+  "def": "Comparing each aircraft with all the others in the same hexagon and hour, without counting itself.",
+  "ch": "faulty.html"
+ },
+ {
+  "term": "MAD",
+  "def": "Median absolute deviation: the typical distance of values from their median.",
+  "ch": "events.html"
+ },
+ {
+  "term": "NACp",
+  "def": "Navigation accuracy category for position: a number the aircraft broadcasts for how well it believes its position is known. Higher is better.",
+  "ch": "nacp.html"
+ },
+ {
+  "term": "NavIC",
+  "def": "The Indian regional satellite navigation system.",
+  "ch": "gnss.html"
+ },
+ {
+  "term": "NIC",
+  "def": "Navigation integrity category: a bound on the position error the aircraft claims, related to NACp.",
+  "ch": "nacp.html"
+ },
+ {
+  "term": "No coverage",
+  "def": "No aircraft was heard in the hexagon at all. Drawn hatched grey. It is not the same as clean.",
+  "ch": "coverage.html"
+ },
+ {
+  "term": "ODbL",
+  "def": "Open Database Licence: the licence of the adsb.lol data. Derived aggregates keep it, with credit.",
+  "ch": "limitations.html"
+ },
+ {
+  "term": "Parquet",
+  "def": "A compact column file format used for every table here.",
+  "ch": "pipeline.html"
+ },
+ {
+  "term": "Radio horizon",
+  "def": "How far a radio signal reaches over the curve of the Earth. About 4.12 km times the sum of the square roots of the two heights in metres.",
+  "ch": "localising.html"
+ },
+ {
+  "term": "Recall",
+  "def": "The share of labelled incidents the detector found.",
+  "ch": "validation.html"
+ },
+ {
+  "term": "Red hexagon",
+  "def": "More than 10% of aircraft degraded.",
+  "ch": "coverage.html"
+ },
+ {
+  "term": "Robust z-score",
+  "def": "How far a value is above the median, measured in median absolute deviations, so single odd days do not distort it.",
+  "ch": "events.html"
+ },
+ {
+  "term": "Spoofing",
+  "def": "Transmitting a fake satellite signal so a receiver computes a wrong position, possibly while reporting good accuracy.",
+  "ch": "jamming-spoofing.html"
+ },
+ {
+  "term": "Spoofing check",
+  "def": "One of four track tests: impossible jump, clustered false positions, altitude disagreement, confident but wrong.",
+  "ch": "spoofing.html"
+ },
+ {
+  "term": "Suspected spoofing",
+  "def": "A hexagon-day with at least three aircraft flagged by the jump or cluster checks, at least 10% of its aircraft.",
+  "ch": "spoofing.html"
+ },
+ {
+  "term": "Threshold sweep",
+  "def": "Changing one setting at a time and recording what moves.",
+  "ch": "thresholds.html"
+ },
+ {
+  "term": "Too few aircraft",
+  "def": "Fewer than five aircraft, so no judgement is made. Drawn light grey.",
+  "ch": "coverage.html"
+ },
+ {
+  "term": "Transition point",
+  "def": "Where an aircraft loses or regains integrity. It marks where the aircraft crossed the edge of the interference's reach.",
+  "ch": "localising.html"
+ },
+ {
+  "term": "Transponder",
+  "def": "The aircraft radio that sends ADS-B messages.",
+  "ch": "adsb.html"
+ },
+ {
+  "term": "UKMTO",
+  "def": "UK Maritime Trade Operations: issues maritime security advisories.",
+  "ch": "emed-hormuz.html"
+ },
+ {
+  "term": "Unsampled",
+  "def": "A day never processed. Unknown, not clean.",
+  "ch": "results-over-time.html"
+ },
+ {
+  "term": "UTC day",
+  "def": "A day from 00:00 to 24:00 Coordinated Universal Time. All days here are UTC days.",
+  "ch": "pipeline.html"
+ },
+ {
+  "term": "Yellow hexagon",
+  "def": "Between 2% and 10% of aircraft degraded.",
+  "ch": "coverage.html"
+ }
+]

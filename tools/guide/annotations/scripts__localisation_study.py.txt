@@ -1,0 +1,28 @@
+@title  Simulations that compare the two localisation methods
+@group  Scripts
+
+== """Compare the old likelihood method (locate.py) with transition-point NLS (locate_nls.py).
+Compare the old likelihood method (locate.py) with transition-point NLS (locate_nls.py).
+
+Usage: `python scripts/localisation_study.py [n_trials]`
+
+== def old_fit(rep, truth):
+Runs the old likelihood method on simulated reports. It subsamples 5,000 reports with a fixed seed so the simulation itself is repeatable.
+
+== def clean(t):
+Transitions as the real pipeline would use them: single-report blips removed.
+
+== def jam(offset_km, scale=1.0):
+Builds a simulated jammer at an offset in kilometres from the study centre, with a strength scale (1 means the full radio horizon).
+
+== def nearest(est, jammers):
+Distance from an estimate to the nearest true jammer, used as the error when there are several.
+
+== def stats(x):
+Median and 90th percentile error over trials, ignoring failed fits.
+
+== def main():
+Runs the four scenarios (strong, weak, moving, two jammers) and the calibration check, then writes `localisation.json`.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

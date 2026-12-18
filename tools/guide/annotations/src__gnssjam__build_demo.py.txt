@@ -1,0 +1,16 @@
+@title  Small precomputed files for the app
+@group  Coverage and maps
+
+== """Build the small pre-processed dataset used by the Streamlit app (data/demo/, committed to git).
+Build the small pre-processed dataset used by the Streamlit app (data/demo/, committed to git).
+
+Usage: `python -m gnssjam.build_demo`
+
+== def _fit_job(job):
+Fits one old-method location estimate for the demo. Failures are printed and skipped so one bad fit does not stop the build.
+
+== def main():
+Writes the hexagon, coverage, event and old-jammer tables into `data/demo/`. The app reads only those files.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.

@@ -1,0 +1,16 @@
+@title  Statistical versus forest detector on injected events
+@group  Detection
+
+== """Compare the statistical and ML detectors honestly.
+Compare the statistical and ML detectors honestly.
+
+Usage: `python -m gnssjam.benchmark`
+
+== def inject(series, hexes, day, pct):
+Copies the series and adds a synthetic rise to chosen hexagons on a chosen day, so a detector's recall can be measured against a known answer.
+
+== def main(rate=None):
+Injects events of several sizes, runs both detectors and prints what each finds.
+
+== if __name__ == "__main__":
+Entry point: runs when the file is executed as a script.
