@@ -496,6 +496,86 @@
     });
   };
 
+  // ---------- calendar of processed and unsampled days (chapter 19) ----------
+  figures.calendar = function (body) {
+    return json('assets/data/trends.json').then(function (d) {
+      var out = readout('This day'), grid = el('div', { role: 'group', 'aria-label': 'Calendar, one square per day', style: 'display:grid;grid-template-columns:48px repeat(7,minmax(0,1fr));gap:2px;max-width:560px' });
+      var max = 1; d.calendar.forEach(function (c) { if (c.red_share > max) max = c.red_share; });
+      var cells = d.calendar, first = new Date(cells[0].day + 'T00:00:00Z'), pad = (first.getUTCDay() + 6) % 7, i, row = -1;
+      ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(function (t) { grid.appendChild(el('span', { class: 's-text-sm', text: t })); });
+      for (i = -pad; i < cells.length; i++) {
+        if ((i + pad) % 7 === 0) {
+          var mon = new Date(first.getTime() + i * 864e5).toISOString().slice(5, 10);
+          grid.appendChild(el('span', { class: 's-text-sm', text: mon }));
+        }
+        if (i < 0) { grid.appendChild(el('span')); continue; }
+        (function (c) {
+          var on = c.state === 'processed';
+          var shade = on ? 'background:color-mix(in srgb,var(--blue) ' + Math.round(12 + 80 * (c.red_share || 0) / max) + '%,var(--card));border:1px solid var(--blue)'
+            : 'background:repeating-linear-gradient(45deg,var(--rule) 0 2px,var(--card) 2px 4px);border:1px solid var(--rule)';
+          var b = el('button', { type: 'button', style: 'height:22px;padding:0;cursor:pointer;' + shade, 'aria-label': c.day + (on ? ', processed, ' + c.red_share + ' percent of judged hexagons red' : ', not sampled') });
+          b.addEventListener('click', function () {
+            out.body.textContent = c.day + (on ? ': processed. ' + c.red_hexes + ' of ' + c.judged_hexes + ' judged hexagons were red (' + c.red_share + '%).'
+              : ': not sampled. Nobody looked at this day, so it is unknown, not clean.');
+          });
+          grid.appendChild(b);
+        })(cells[i]);
+      }
+      body.appendChild(grid);
+      body.appendChild(el('div', { class: 'legend', html: '<span><i style="background:repeating-linear-gradient(45deg,var(--rule) 0 2px,var(--card) 2px 4px)"></i>not sampled (unknown)</span><span><i style="background:var(--blue)"></i>processed, darker means more red hexagons</span>' }));
+      body.appendChild(out.node);
+      out.body.textContent = 'Pick a square. Hatched squares were never processed.';
+    });
+  };
+
+  // ---------- how long events last (chapter 19) ----------
+  figures.durations = function (body) {
+    return json('assets/data/trends.json').then(function (d) {
+      var hist = d.durations.days, keys = Object.keys(hist), max = 1, out = readout('Duration');
+      keys.forEach(function (k) { if (hist[k] > max) max = hist[k]; });
+      var list = el('div', { role: 'list' });
+      keys.forEach(function (k) {
+        var row = el('button', { type: 'button', class: 'btn', style: 'display:flex;align-items:center;width:100%;text-align:left;margin:2px 0' }, [
+          el('span', { style: 'display:inline-block;width:72px', text: k + (k === '1' ? ' day' : ' days') }),
+          el('span', { 'aria-hidden': 'true', style: 'display:inline-block;height:10px;background:var(--blue);margin-right:8px;width:' + Math.round(260 * hist[k] / max) + 'px' }),
+          el('span', { text: String(hist[k]) })]);
+        row.addEventListener('click', function () {
+          out.body.textContent = hist[k] + ' events lasted ' + k + (k === '1' ? ' day' : ' days') + '. In total ' + d.durations.touching_block_edge + ' of ' + d.durations.events +
+            ' events touch the first or last day of a block, so their true length is at least what is shown. The sample has one block of 11 days and one single day.';
+        });
+        list.appendChild(row);
+      });
+      body.appendChild(list); body.appendChild(out.node);
+      out.body.textContent = 'Pick a bar.';
+    });
+  };
+
+  // ---------- events per sampled week by region (chapter 19) ----------
+  figures.weekly = function (body) {
+    return json('assets/data/trends.json').then(function (d) {
+      var regions = Object.keys(d.events_per_week), holder = el('div'), out = readout('This week');
+      function show(name) {
+        var weeks = d.events_per_week[name], rows = el('div', { role: 'list' });
+        Object.keys(weeks).forEach(function (wk) {
+          var w = weeks[wk];
+          var row = el('button', { type: 'button', class: 'btn', style: 'display:flex;gap:12px;width:100%;text-align:left;margin:2px 0' }, [
+            el('span', { style: 'display:inline-block;width:96px', text: 'week of ' + wk.slice(5) }),
+            el('span', { text: w.events + ' events in ' + w.days + ' sampled ' + (w.days === 1 ? 'day' : 'days') })]);
+          row.addEventListener('click', function () {
+            out.body.textContent = name + ', week starting ' + wk + ': ' + w.events + ' events started in ' + w.days + ' processed days of the 7, ' + w.per_day +
+              ' per processed day. The other ' + (7 - w.days) + ' days were not sampled, so a low count here can mean fewer days looked at.';
+          });
+          rows.appendChild(row);
+        });
+        holder.innerHTML = ''; holder.appendChild(rows);
+        out.body.textContent = 'Pick a week.';
+      }
+      body.appendChild(segmented(regions.map(function (r) { return [r, r]; }), regions[0], show));
+      body.appendChild(holder); body.appendChild(out.node);
+      show(regions[0]);
+    });
+  };
+
   // ---------- loader ----------
   function fail(body, err) {
     body.innerHTML = '';

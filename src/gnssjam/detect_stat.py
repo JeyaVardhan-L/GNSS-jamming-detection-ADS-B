@@ -46,15 +46,33 @@ def load_hex_days(pattern="hex_day_clean_*.parquet"):
     return series, pos
 
 
-def flag_hex_days(series, window=WINDOW, z_min=Z_MIN, min_aircraft=MIN_AIRCRAFT_PER_HEX):
+MAX_BASELINE_GAP = 21   # "processed" baseline: ignore history older than this many calendar days
+
+
+def baseline_values(days, d, window, min_aircraft, mode="calendar", processed=None):
+    """Degraded shares used as the baseline for hex-day d.
+
+    calendar:  the previous `window` calendar days that were processed (a gap shortens the baseline).
+    processed: the previous `window` processed days within MAX_BASELINE_GAP days, however far apart, for sampled
+               blocks where a gap would otherwise leave too little history. Same arithmetic, older data."""
+    if mode == "calendar":
+        cand = [d - timedelta(k) for k in range(1, window + 1)]
+    elif mode == "processed":  # `processed`: every day that was processed for any hexagon
+        cand = sorted((x for x in processed if 0 < (d - x).days <= MAX_BASELINE_GAP), reverse=True)[:window]
+    else:
+        raise ValueError(mode)
+    return [days[x][0] for x in cand if x in days and days[x][1] >= min_aircraft]
+
+
+def flag_hex_days(series, window=WINDOW, z_min=Z_MIN, min_aircraft=MIN_AIRCRAFT_PER_HEX, baseline="calendar"):
     """Return a list of dicts: one per flagged hex-day."""
     out = []
+    processed = sorted({d for days in series.values() for d in days})
     for h, days in series.items():
         for d, (pct, n) in days.items():
             if n < min_aircraft or pct < MIN_PCT:
                 continue
-            past = [days[d - timedelta(k)][0] for k in range(1, window + 1)
-                    if (d - timedelta(k)) in days and days[d - timedelta(k)][1] >= min_aircraft]
+            past = baseline_values(days, d, window, min_aircraft, baseline, processed)
             if len(past) < MIN_HISTORY:
                 continue
             med = float(np.median(past))

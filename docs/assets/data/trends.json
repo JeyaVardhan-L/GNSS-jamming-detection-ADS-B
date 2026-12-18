@@ -1,0 +1,1102 @@
+{
+ "days": [
+  "2025-06-12",
+  "2025-06-13",
+  "2025-06-14",
+  "2025-06-15",
+  "2025-06-16",
+  "2025-06-17",
+  "2025-06-18",
+  "2025-06-19",
+  "2025-06-20",
+  "2025-06-21",
+  "2025-06-22",
+  "2025-11-05"
+ ],
+ "blocks": [
+  {
+   "first": "2025-06-12",
+   "last": "2025-06-22",
+   "days": 11
+  },
+  {
+   "first": "2025-11-05",
+   "last": "2025-11-05",
+   "days": 1
+  }
+ ],
+ "unsampled_days_in_calendar": 171,
+ "calendar": [
+  {
+   "day": "2025-06-01",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-02",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-03",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-04",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-05",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-06",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-07",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-08",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-09",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-10",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-11",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-12",
+   "state": "processed",
+   "judged_hexes": 20740,
+   "red_hexes": 882,
+   "red_share": 4.25
+  },
+  {
+   "day": "2025-06-13",
+   "state": "processed",
+   "judged_hexes": 20615,
+   "red_hexes": 992,
+   "red_share": 4.81
+  },
+  {
+   "day": "2025-06-14",
+   "state": "processed",
+   "judged_hexes": 20685,
+   "red_hexes": 925,
+   "red_share": 4.47
+  },
+  {
+   "day": "2025-06-15",
+   "state": "processed",
+   "judged_hexes": 20784,
+   "red_hexes": 896,
+   "red_share": 4.31
+  },
+  {
+   "day": "2025-06-16",
+   "state": "processed",
+   "judged_hexes": 21048,
+   "red_hexes": 873,
+   "red_share": 4.15
+  },
+  {
+   "day": "2025-06-17",
+   "state": "processed",
+   "judged_hexes": 20879,
+   "red_hexes": 785,
+   "red_share": 3.76
+  },
+  {
+   "day": "2025-06-18",
+   "state": "processed",
+   "judged_hexes": 21031,
+   "red_hexes": 978,
+   "red_share": 4.65
+  },
+  {
+   "day": "2025-06-19",
+   "state": "processed",
+   "judged_hexes": 21162,
+   "red_hexes": 1099,
+   "red_share": 5.19
+  },
+  {
+   "day": "2025-06-20",
+   "state": "processed",
+   "judged_hexes": 20899,
+   "red_hexes": 1023,
+   "red_share": 4.89
+  },
+  {
+   "day": "2025-06-21",
+   "state": "processed",
+   "judged_hexes": 20915,
+   "red_hexes": 866,
+   "red_share": 4.14
+  },
+  {
+   "day": "2025-06-22",
+   "state": "processed",
+   "judged_hexes": 21308,
+   "red_hexes": 963,
+   "red_share": 4.52
+  },
+  {
+   "day": "2025-06-23",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-24",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-25",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-26",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-27",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-28",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-29",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-06-30",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-01",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-02",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-03",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-04",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-05",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-06",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-07",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-08",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-09",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-10",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-11",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-12",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-13",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-14",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-15",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-16",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-17",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-18",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-19",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-20",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-21",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-22",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-23",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-24",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-25",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-26",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-27",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-28",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-29",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-30",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-07-31",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-01",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-02",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-03",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-04",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-05",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-06",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-07",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-08",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-09",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-10",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-11",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-12",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-13",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-14",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-15",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-16",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-17",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-18",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-19",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-20",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-21",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-22",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-23",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-24",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-25",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-26",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-27",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-28",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-29",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-30",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-08-31",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-01",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-02",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-03",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-04",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-05",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-06",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-07",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-08",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-09",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-10",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-11",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-12",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-13",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-14",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-15",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-16",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-17",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-18",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-19",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-20",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-21",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-22",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-23",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-24",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-25",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-26",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-27",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-28",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-29",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-09-30",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-01",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-02",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-03",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-04",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-05",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-06",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-07",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-08",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-09",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-10",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-11",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-12",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-13",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-14",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-15",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-16",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-17",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-18",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-19",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-20",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-21",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-22",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-23",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-24",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-25",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-26",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-27",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-28",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-29",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-30",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-10-31",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-01",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-02",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-03",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-04",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-05",
+   "state": "processed",
+   "judged_hexes": 21815,
+   "red_hexes": 654,
+   "red_share": 3.0
+  },
+  {
+   "day": "2025-11-06",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-07",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-08",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-09",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-10",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-11",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-12",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-13",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-14",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-15",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-16",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-17",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-18",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-19",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-20",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-21",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-22",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-23",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-24",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-25",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-26",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-27",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-28",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-29",
+   "state": "unsampled"
+  },
+  {
+   "day": "2025-11-30",
+   "state": "unsampled"
+  }
+ ],
+ "events_per_week": {
+  "Amritsar / Jammu": {
+   "2025-06-09": {
+    "events": 0,
+    "days": 4,
+    "per_day": 0.0
+   },
+   "2025-06-16": {
+    "events": 0,
+    "days": 7,
+    "per_day": 0.0
+   },
+   "2025-11-03": {
+    "events": 0,
+    "days": 1,
+    "per_day": 0.0
+   }
+  },
+  "Delhi IGI": {
+   "2025-06-09": {
+    "events": 0,
+    "days": 4,
+    "per_day": 0.0
+   },
+   "2025-06-16": {
+    "events": 0,
+    "days": 7,
+    "per_day": 0.0
+   },
+   "2025-11-03": {
+    "events": 0,
+    "days": 1,
+    "per_day": 0.0
+   }
+  },
+  "Baltic": {
+   "2025-06-09": {
+    "events": 3,
+    "days": 4,
+    "per_day": 0.75
+   },
+   "2025-06-16": {
+    "events": 0,
+    "days": 7,
+    "per_day": 0.0
+   },
+   "2025-11-03": {
+    "events": 0,
+    "days": 1,
+    "per_day": 0.0
+   }
+  },
+  "Eastern Mediterranean": {
+   "2025-06-09": {
+    "events": 0,
+    "days": 4,
+    "per_day": 0.0
+   },
+   "2025-06-16": {
+    "events": 1,
+    "days": 7,
+    "per_day": 0.14
+   },
+   "2025-11-03": {
+    "events": 0,
+    "days": 1,
+    "per_day": 0.0
+   }
+  },
+  "Black Sea": {
+   "2025-06-09": {
+    "events": 0,
+    "days": 4,
+    "per_day": 0.0
+   },
+   "2025-06-16": {
+    "events": 1,
+    "days": 7,
+    "per_day": 0.14
+   },
+   "2025-11-03": {
+    "events": 0,
+    "days": 1,
+    "per_day": 0.0
+   }
+  },
+  "Strait of Hormuz": {
+   "2025-06-09": {
+    "events": 0,
+    "days": 4,
+    "per_day": 0.0
+   },
+   "2025-06-16": {
+    "events": 1,
+    "days": 7,
+    "per_day": 0.14
+   },
+   "2025-11-03": {
+    "events": 0,
+    "days": 1,
+    "per_day": 0.0
+   }
+  },
+  "Germany (comparison)": {
+   "2025-06-09": {
+    "events": 0,
+    "days": 4,
+    "per_day": 0.0
+   },
+   "2025-06-16": {
+    "events": 1,
+    "days": 7,
+    "per_day": 0.14
+   },
+   "2025-11-03": {
+    "events": 0,
+    "days": 1,
+    "per_day": 0.0
+   }
+  }
+ },
+ "durations": {
+  "days": {
+   "1": 21,
+   "2": 23,
+   "3": 5,
+   "4": 4,
+   "5": 2,
+   "6": 1
+  },
+  "events": 56,
+  "touching_block_edge": 11
+ },
+ "recurring": {
+  "n_blocks": 2,
+  "hexes_in_every_block": 260,
+  "hexes_in_any_block": 1099,
+  "top": [
+   {
+    "hex": "8408925ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 56.85,
+    "lon": 20.3,
+    "regions": [
+     "Baltic"
+    ]
+   },
+   {
+    "hex": "8408935ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 57.63,
+    "lon": 21.28,
+    "regions": [
+     "Baltic"
+    ]
+   },
+   {
+    "hex": "840898dffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 59.25,
+    "lon": 22.64,
+    "regions": [
+     "Baltic"
+    ]
+   },
+   {
+    "hex": "84089a3ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 58.92,
+    "lon": 24.65,
+    "regions": [
+     "Baltic"
+    ]
+   },
+   {
+    "hex": "84089a9ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 58.81,
+    "lon": 23.45,
+    "regions": [
+     "Baltic"
+    ]
+   },
+   {
+    "hex": "84089b3ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 59.85,
+    "lon": 25.4,
+    "regions": [
+     "Baltic"
+    ]
+   },
+   {
+    "hex": "84089e7ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 58.6,
+    "lon": 22.87,
+    "regions": [
+     "Baltic"
+    ]
+   },
+   {
+    "hex": "840c543ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 60.74,
+    "lon": -151.75,
+    "regions": []
+   },
+   {
+    "hex": "840c551ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 60.44,
+    "lon": -150.59,
+    "regions": []
+   },
+   {
+    "hex": "840c555ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 60.43,
+    "lon": -151.38,
+    "regions": []
+   },
+   {
+    "hex": "840c557ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 60.12,
+    "lon": -151.02,
+    "regions": []
+   },
+   {
+    "hex": "840c55dffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 60.76,
+    "lon": -150.95,
+    "regions": []
+   },
+   {
+    "hex": "840c707ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 62.07,
+    "lon": -149.96,
+    "regions": []
+   },
+   {
+    "hex": "840c715ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 61.75,
+    "lon": -148.77,
+    "regions": []
+   },
+   {
+    "hex": "840c731ffffffff",
+    "blocks": 2,
+    "red_days": 12,
+    "lat": 61.42,
+    "lon": -150.06,
+    "regions": []
+   }
+  ]
+ },
+ "baseline_effect": {
+  "all_days": {
+   "days_removed": [],
+   "calendar": {
+    "flagged_hex_days": 940,
+    "days_with_flags": 8
+   },
+   "processed": {
+    "flagged_hex_days": 940,
+    "days_with_flags": 8
+   }
+  },
+  "two_days_removed": {
+   "days_removed": [
+    "2025-06-15",
+    "2025-06-16"
+   ],
+   "calendar": {
+    "flagged_hex_days": 714,
+    "days_with_flags": 6
+   },
+   "processed": {
+    "flagged_hex_days": 711,
+    "days_with_flags": 6
+   }
+  }
+ },
+ "n_events": 56,
+ "note": "Blocks are runs of consecutive processed days. Unsampled days are unknown, not clean."
+}

@@ -96,6 +96,7 @@ def compute() -> tuple[dict, dict]:
         v = cs_vals(study, box, lo, hi, key)
         return sum(v) / len(v)
 
+    tr = json.loads((DATA / "trends.json").read_text(encoding="utf-8"))
     real = json.loads((DATA / "localisation_real.json").read_text(encoding="utf-8"))
 
     def pct(x, d=3):
@@ -199,6 +200,17 @@ def compute() -> tuple[dict, dict]:
         "cs_black_peak": f"{max(e['peak_pct'] for e in cs_box('black_sea', 'Black Sea')['events']):.0f}%",
         "cs_india_other_min": f"{min(sum(x for k, x in v.items() if k < '2025-07' and x is not None) / sum(1 for k, x in v.items() if k < '2025-07' and x is not None) for v in cs['india_others'].values()):.1f}%",
         "cs_india_other_max": f"{max(sum(x for k, x in v.items() if k < '2025-07' and x is not None) / sum(1 for k, x in v.items() if k < '2025-07' and x is not None) for v in cs['india_others'].values()):.1f}%",
+        "tr_days": len(tr["days"]), "tr_blocks": len(tr["blocks"]), "tr_unsampled": tr["unsampled_days_in_calendar"],
+        "tr_cal_days": len(tr["calendar"]), "tr_events": tr["n_events"], "tr_edge": tr["durations"]["touching_block_edge"],
+        "tr_dur_1": tr["durations"]["days"].get("1", 0), "tr_dur_2": tr["durations"]["days"].get("2", 0),
+        "tr_dur_max": max(int(k) for k in tr["durations"]["days"]),
+        "tr_top_baltic": sum("Baltic" in r["regions"] for r in tr["recurring"]["top"]),
+        "tr_top_other": sum(not r["regions"] for r in tr["recurring"]["top"]),
+        "tr_top_n": len(tr["recurring"]["top"]),
+        "tr_rec_every": tr["recurring"]["hexes_in_every_block"], "tr_rec_any": f"{tr['recurring']['hexes_in_any_block']:,}",
+        "tr_base_cal": tr["baseline_effect"]["two_days_removed"]["calendar"]["flagged_hex_days"],
+        "tr_base_proc": tr["baseline_effect"]["two_days_removed"]["processed"]["flagged_hex_days"],
+        "tr_base_all": tr["baseline_effect"]["all_days"]["calendar"]["flagged_hex_days"],
         "cs_us_june": f"{sum(v for d, v in cs['controls']['Contiguous US'].items() if d < '2025-07') / 11:.1f}%",
         "ml_jaccard": f"{cmp['jaccard']:.2f}", "ml_seed_overlap": f"{cmp['forest_seed_overlap'][0]:.2f}",
         "ml_forest_usual": f"{100 * cmp['forest_only']['share_usually_degraded']:.0f}%",

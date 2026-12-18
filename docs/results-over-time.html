@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Results over time · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">19 · Results over time</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 19</span>
+  <h2>Results over time</h2>
+  <p class="lede">What the sampled days say about trends, and why they say so little yet.</p>
+</header>
+<div class="prose measure">
+<p>The plan was to sample one to three days a week for six months or more, in blocks of eight to ten consecutive days so the seven-day baseline is always full. That backfill has not been run, so the processed data is <span data-n="tr_blocks">2</span> blocks and <span data-n="tr_days">12</span> days: 12 to 22 June 2025 (11 days) and the single day 5 November 2025. The calendar below covers 1 June to 30 November 2025. <span data-n="tr_unsampled">171</span> of its <span data-n="tr_cal_days">183</span> days were never processed. They are unknown, not clean.</p>
+</div>
+<figure class="fig" data-fig="calendar">
+  <span class="fig-label">FIG_015</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Calendar of processed and unsampled days</b>Hatched squares were never looked at. Blue squares were processed; a darker blue means more red hexagons that day.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>Events per sampled week</h3>
+<p>Counts are per week and per processed day in that week, so a week with four sampled days is not compared with a week of seven by raw count. An event is placed in a region by its centre. With one block, three weeks carry any data, and most regions have a handful of events at most, so no trend can be read from them.</p>
+</div>
+<figure class="fig" data-fig="weekly">
+  <span class="fig-label">FIG_016</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Events per sampled week</b>Choose a region, then a week. The readout says how many days were actually looked at.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>How long events last</h3>
+<p>The detector found <span data-n="tr_events">56</span> events of at least three hexagons. <span data-n="tr_dur_1">21</span> lasted one day, <span data-n="tr_dur_2">23</span> two days, and the longest <span data-n="tr_dur_max">6</span> days. Durations are censored: <span data-n="tr_edge">11</span> of the events touch the first or last day of a block, so they may have started earlier or ended later. In a block of 11 days nothing can last longer than 11, and the detector's seven-day baseline slowly absorbs a long event, which shortens it further.</p>
+</div>
+<figure class="fig" data-fig="durations">
+  <span class="fig-label">FIG_017</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Event durations</b>Pick a bar for the count and the censoring caveat.</figcaption>
+</figure>
+<div class="prose measure">
+<h3>Recurring hotspots</h3>
+<p>A hexagon counts as recurring for a block if it was red (over 10% of aircraft degraded, five or more aircraft) on at least half of that block's days. With two blocks, <span data-n="tr_rec_every">260</span> hexagons were recurring in both, out of <span data-n="tr_rec_any">1,099</span> that were recurring in at least one. Two blocks, one of them a single day, cannot say how often a place is bad across months. Of the top <span data-n="tr_top_n">15</span> (most red days, in <code>docs/assets/data/trends.json</code>), <span data-n="tr_top_baltic">7</span> are in the Baltic box and <span data-n="tr_top_other">8</span> are outside every case-study box: a group of hexagons in southern Alaska, red on every processed day. I did not investigate them. They could be real interference, or aircraft equipment that reports low NACp there, and no label covers the area, so they stay unexplained.</p>
+<h3>Baselines for sampled blocks</h3>
+<p>The detector compares a hexagon-day with that hexagon's previous days. The default uses the previous seven calendar days that were processed, so a gap shortens the baseline. A second mode uses the previous seven processed days within 21 days, however far apart. On all 11 days both flag <span data-n="tr_base_all">940</span> hexagon-days, since the days are consecutive. With 15 and 16 June removed, the calendar version flags <span data-n="tr_base_cal">714</span> and the processed version <span data-n="tr_base_proc">711</span>. The mode matters little here. Having the days matters a lot: removing two days changed the flags from <span data-n="tr_base_all">940</span> to <span data-n="tr_base_cal">714</span>. That is why the backfill uses blocks and why the default stays as it is.</p>
+<h3>What a finished backfill would add</h3>
+<p>Run the backfill command at the top of <code>docs/PLAN.md</code>, then <code>python -m gnssjam.trends</code> and <code>python scripts/guide_data.py</code>. This page and its numbers update from the new days.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">What do your trend results show?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>Very little yet, and I say so. The processed data is one block of 11 days and one day in November. I built the weekly, duration and recurring-hotspot code and marked unsampled days as unknown. The long backfill would turn them into real trends.</p></div></div>
+</div>
+<nav class="pager measure"><a href="ml.html">&larr; 18 · ML and statistics</a><a href="index.html">Contents &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>
