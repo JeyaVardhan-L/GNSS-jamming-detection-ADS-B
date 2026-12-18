@@ -460,6 +460,42 @@
     draw();
   };
 
+  // ---------- one case study over the processed days (chapters 13 to 16) ----------
+  figures.casestudy = function (body) {
+    var fig = body.closest('figure'), names = (fig.getAttribute('data-boxes') || '').split('|').filter(Boolean);
+    return json('assets/data/case_studies.json').then(function (d) {
+      var study = fig.getAttribute('data-study'), boxes = d.studies[study].boxes, out = readout('This day'), holder = el('div');
+      var ctl = d.controls['Contiguous US'];
+      function show(name) {
+        var b = boxes[name], days = Object.keys(b.per_day), max = 5;
+        days.forEach(function (k) { var v = b.per_day[k].degraded_pct; if (v !== null && v > max) max = v; });
+        var rows = el('div', { class: 'bars', role: 'list' }), btns = [];
+        days.forEach(function (k, i) {
+          var v = b.per_day[k], pct = v.degraded_pct, cov = v.coverage;
+          var gap = (i > 0 && Math.round((new Date(k) - new Date(days[i - 1])) / 864e5) > 1);
+          var bar = el('span', { 'aria-hidden': 'true', style: 'display:inline-block;height:10px;background:' + (pct === null ? 'var(--rule)' : 'var(--blue)') + ';width:' + (pct === null ? 4 : Math.max(2, Math.round(300 * pct / max))) + 'px;margin-right:8px' });
+          var row = el('button', { type: 'button', class: 'btn', style: 'display:flex;align-items:center;width:100%;text-align:left;margin:2px 0' }, [
+            el('span', { style: 'display:inline-block;width:72px', text: k.slice(5) }), bar, el('span', { text: pct === null ? 'not judged' : pct.toFixed(1) + '%' })]);
+          function pick() {
+            btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === row)); });
+            out.body.textContent = k + ': ' + (pct === null ? 'no hexagon here had enough aircraft to judge, so nothing can be said.' :
+              pct.toFixed(1) + '% of aircraft in judged hexagons were degraded, ' + v.red_hexes + ' of ' + v.judged_hexes + ' judged hexagons were red.') +
+              (cov ? ' Coverage: ' + cov.no_coverage_pct + '% of the box heard nothing, ' + cov.too_few_pct + '% too few aircraft, ' + cov.judged_pct + '% judged.' : '') +
+              ' Suspected spoofing hexagons: ' + v.suspected_spoofing_hexes + '. Contiguous US control that day: ' + (ctl[k] === null ? 'n/a' : ctl[k].toFixed(1) + '%') + '.' +
+              (k > '2025-07' ? ' This day stands alone: the detector has no 7-day history for it.' : '');
+          }
+          row.addEventListener('click', pick);
+          if (gap) rows.appendChild(el('p', { class: 's-text-sm', text: 'DAYS BETWEEN THESE WERE NOT PROCESSED. THEY ARE NOT CLEAN, THEY ARE UNKNOWN.' }));
+          btns.push(row); rows.appendChild(row);
+        });
+        holder.innerHTML = ''; holder.appendChild(rows); btns[0].click();
+      }
+      if (names.length > 1) body.appendChild(segmented(names.map(function (n) { return [n, n]; }), names[0], show));
+      body.appendChild(holder); body.appendChild(out.node);
+      show(names[0]);
+    });
+  };
+
   // ---------- loader ----------
   function fail(body, err) {
     body.innerHTML = '';

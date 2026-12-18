@@ -132,11 +132,11 @@ are recalculated when those sessions start.
 | 13 | 2 | 2026-12-17 13:20 | Multiple jammers, bootstrap regions, calibration, method comparison | `locate_nls.py`, `docs/` | What a 90% region means | 2 | [x] |
 | 14 | 2 | 2026-12-17 14:30 | Label metrics, rerun sensitivity and ML comparison, chapters 06-09 | `docs/` | Recall, false alarms, time to detect | 2-3 | [x] |
 | 15 | 2 | 2026-12-17 15:40 | Chapters 10-12, 17, 18, phase 2 report | `docs/` | Chapters 06-12, 17, 18 | 2 | [x] |
-| 16 | 3 | 2026-12-19 10:02 | Case studies: Baltic, Eastern Mediterranean / Hormuz | `case_studies.py`, `docs/` | What the sources say versus our data | 2 | [ ] |
-| 17 | 3 | 2026-12-19 11:11 | Case studies: Black Sea, India; trends and calendar heatmap | `trends.py`, `docs/` | Limits of aggregate labels | 2-3 | [ ] |
-| 18 | 3 | 2026-12-19 12:23 | Chapters 13-16, 19, 20 | `docs/` | Those chapters | 2 | [ ] |
-| 19 | 3 | 2026-12-19 13:31 | Demo data, app with case-study picker, deploy steps, README | `app/`, `data/demo/`, `README.md`, `docs/DEPLOY.md` | The deploy steps | 2 | [ ] |
-| 20 | 3 | 2026-12-19 14:24 | `tools/guide/build.py`, source reader, questions, glossary, chapters 21-22, final checks | `tools/`, `docs/`, CI | `questions.html` | 3 | [ ] |
+| 16 | 3 | 2026-12-18 23:10 | Case studies: Baltic, Eastern Mediterranean / Hormuz | `case_studies.py`, `docs/` | What the sources say versus our data | 2 | [x] |
+| 17 | 3 | 2026-12-18 23:58 | Case studies: Black Sea, India; trends and calendar heatmap | `trends.py`, `docs/` | Limits of aggregate labels | 2-3 | [ ] |
+| 18 | 3 | 2026-12-19 00:50 | Chapters 13-16, 19, 20 | `docs/` | Those chapters | 2 | [ ] |
+| 19 | 3 | 2026-12-19 01:40 | Demo data, app with case-study picker, deploy steps, README | `app/`, `data/demo/`, `README.md`, `docs/DEPLOY.md` | The deploy steps | 2 | [ ] |
+| 20 | 3 | 2026-12-19 02:25 | `tools/guide/build.py`, source reader, questions, glossary, chapters 21-22, final checks | `tools/`, `docs/`, CI | `questions.html` | 3 | [ ] |
 
 ## Decisions
 
@@ -165,6 +165,7 @@ are recalculated when those sessions start.
 - **Localisation sources (A6).** The Schaefer (ION GNSS+ 2023) paper was read in full. The Stanford NAVIGATION 2025 NLLS paper was read only through its section 2.3.2, so its results are not described. No EUROCONTROL document was opened. Details in `docs/LOCALISATION_LITERATURE.md`. The transition-point method follows Schaefer, and the Stanford power-model NLLS is not re-implemented.
 - **Schedule (chunk 13).** Started 12:31 instead of 13:20: the 21-minute minimum gap since chunk 12 (12:10) was met. Later chunks keep their planned times unless the same applies.
 - **Label metrics (A4, A7).** Recall is over 4 labels and not informative; false alarms in controls are. Guide chapters 06-09 are the next commit of chunk 14 and 10-12, 17, 18 follow in chunk 15.
+- **Phase 3 schedule (18 Dec 2026, 23:05).** Rescheduled from the current time with at least 21 minutes between starts. The backfill was not run by the user, so `data/backfill_log.csv` still has only 12 days (11 June days plus 2025-11-05). Case studies and trends use the 12 to 22 June 2025 window and say so. 2025-11-05 stands alone, with no 7-day baseline.
 - **Licence.** MIT for the code (owner name: the GitHub handle). Data from adsb.lol stays under ODbL 1.0. You can
   change the licence before anyone else reuses the code.
 - **CI Python.** 3.14, the version used to build and test locally. Pinned versions were read from that environment.

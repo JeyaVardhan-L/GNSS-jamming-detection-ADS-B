@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: Baltic and Kaliningrad · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">13 · Case study: Baltic and Kaliningrad</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 13</span>
+  <h2>Case study: Baltic and Kaliningrad</h2>
+  <p class="lede">The best-covered, best-documented region. It is always bad, so the new-event detector mostly stays quiet there.</p>
+</header>
+<div class="prose measure">
+<p><strong>What the sources say.</strong> A note by Lithuania, Estonia and Finland to the Council of the EU (21 May 2025) says jamming and spoofing have been observed in Baltic Sea Region airspace since 2022 and rose sharply from August 2024. It attributes them mainly to Russia and Belarus, which is the three states' view, and gives monthly counts of affected aircraft, for example Lithuania 556 in March 2024 and 1,185 in January 2025. EASA's bulletin 2022-02R3 names the Baltic among affected regions. Schäfer and colleagues (ION GNSS+ 2023) describe two Baltic events from their own receivers: 9 January 2023 and a jammer active 26 to 28 July 2023. None of these gives dated, located events inside our 11 days, so the label rows are aggregates and sit outside the data window (<code>docs/LABELS.md</code>).</p>
+<p><strong>What our data shows.</strong> The Baltic box (54 to 60 N, 17 to 28 E) had about <span data-n="cs_baltic_judged">204</span> judged hexagons a day. The share of aircraft that were degraded ran from <span data-n="cs_baltic_min">12%</span> to <span data-n="cs_baltic_max">21%</span> on every day from 12 to 22 June 2025. On the single day of 5 November 2025 it was <span data-n="cs_baltic_nov">6.5%</span>. That is far above the contiguous US control (<span data-n="cs_us_june">0.8%</span>).</p>
+</div>
+<figure class="fig" data-fig="casestudy" data-study="baltic" data-boxes="Baltic">
+  <span class="fig-label">FIG_011</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Degraded share per day</b>Pick a day to read coverage, red hexagons, spoofing flags and the control that day.</figcaption>
+</figure>
+<div class="prose measure">
+<p><strong>Events.</strong> The new-event detector found <span data-n="cs_baltic_events">3</span> events inside the box, all on 15 to 17 June. Persistent interference has a high baseline, so the detector does not flag it, by design (chapter 08). The right reading of this region is the hotspot layer, not the event list.</p>
+<p><strong>Spoofing flags.</strong> <span data-n="spoof_baltic">84</span> suspected hexagon-days, clustered around Kaliningrad, none in the quiet controls (chapter 11). The sources report spoofing in the region in general terms; none of them dates a spoofing event in these days, so this is consistent, not confirmed.</p>
+<p><strong>Localisation.</strong> On 12 June, the one day with full-resolution transition points, <span data-n="cs_baltic_trans">1,232</span> transitions give a single-jammer fit with an rms residual of <span data-n="cs_baltic_rms">175</span> km, which says one jammer does not explain them. The multi-jammer fit finds <span data-n="cs_baltic_clusters">4</span> clusters between 54.9 and 56.3 N, 19.4 and 19.8 E, in the open sea west of Kaliningrad and Lithuania. They are estimates under a strong-jammer assumption, with no ground truth, and are not jammer sites. The old likelihood method gave unrepeatable answers on the same data (chapter 12).</p>
+<h3>What this case study cannot do</h3>
+<p>It cannot validate the detector, because the best-documented facts here are aggregate and outside the window. It can show that the interference level is high and steady, that coverage is dense, and that the method and the sources agree in general terms. A longer backfill with dated events would be the proper test.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Why does the event detector find so little in the most jammed region?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>Because it looks for hexagons that got worse than their own recent past. In the Baltic the past is already bad. A hotspot map shows that region; an event list shows where something just changed.</p></div></div>
+</div>
+<nav class="pager measure"><a href="localising.html">&larr; 12 · Locating a jammer</a><a href="emed-hormuz.html">14 · Case study: Eastern Mediterranean and the Strait of Hormuz &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>

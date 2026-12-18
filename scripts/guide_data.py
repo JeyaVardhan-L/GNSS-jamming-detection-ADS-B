@@ -84,6 +84,18 @@ def compute() -> tuple[dict, dict]:
     spoof = json.loads((DATA / "spoofing.json").read_text(encoding="utf-8"))
     loc = json.loads((DATA / "localisation.json").read_text(encoding="utf-8"))
     det = val["detectors"]
+    cs = json.loads((DATA / "case_studies.json").read_text(encoding="utf-8"))
+
+    def cs_box(study, box):
+        return cs["studies"][study]["boxes"][box]
+
+    def cs_vals(study, box, lo="2025-06-12", hi="2025-06-22", key="degraded_pct"):
+        return [v[key] for d, v in cs_box(study, box)["per_day"].items() if lo <= d <= hi and v[key] is not None]
+
+    def cs_mean(study, box, lo, hi, key="degraded_pct"):
+        v = cs_vals(study, box, lo, hi, key)
+        return sum(v) / len(v)
+
     real = json.loads((DATA / "localisation_real.json").read_text(encoding="utf-8"))
 
     def pct(x, d=3):
@@ -157,6 +169,28 @@ def compute() -> tuple[dict, dict]:
         "loc_real_raw": f"{real['transitions_raw']:,}", "loc_real_clean": f"{real['transitions_clean']:,}", "loc_real_aircraft": real["aircraft"],
         "loc_real_rms": f"{real['single']['rms_km']:.0f}", "loc_real_dist": f"{real['old_vs_new_km']:.0f}",
         "loc_real_n_multi": len(real["multi"]),
+        "cs_baltic_min": f"{min(cs_vals('baltic', 'Baltic')):.0f}%", "cs_baltic_max": f"{max(cs_vals('baltic', 'Baltic')):.0f}%",
+        "cs_baltic_nov": f"{cs_box('baltic', 'Baltic')['per_day']['2025-11-05']['degraded_pct']:.1f}%",
+        "cs_baltic_events": len(cs_box("baltic", "Baltic")["events"]),
+        "cs_baltic_clusters": len(cs_box("baltic", "Baltic")["localisation"][0]["clusters"]),
+        "cs_baltic_trans": f"{cs_box('baltic', 'Baltic')['localisation'][0]['transitions']:,}",
+        "cs_baltic_rms": f"{cs_box('baltic', 'Baltic')['localisation'][0]['single_rms_km']:.0f}",
+        "cs_baltic_judged": f"{cs_mean('baltic', 'Baltic', '2025-06-12', '2025-06-22', 'judged_hexes'):.0f}",
+        "cs_hormuz_early": f"{cs_mean('emed_mideast', 'Strait of Hormuz', '2025-06-12', '2025-06-15'):.1f}%",
+        "cs_hormuz_late": f"{cs_mean('emed_mideast', 'Strait of Hormuz', '2025-06-18', '2025-06-22'):.1f}%",
+        "cs_hormuz_judged": f"{cs_mean('emed_mideast', 'Strait of Hormuz', '2025-06-12', '2025-06-22', 'judged_hexes'):.0f}",
+        "cs_emed_min": f"{min(cs_vals('emed_mideast', 'Eastern Mediterranean', '2025-06-13')):.0f}%",
+        "cs_emed_max": f"{max(cs_vals('emed_mideast', 'Eastern Mediterranean')):.0f}%",
+        "cs_emed_events": len(cs_box("emed_mideast", "Eastern Mediterranean")["events"]),
+        "cs_black_min": f"{min(cs_vals('black_sea', 'Black Sea')):.0f}%", "cs_black_max": f"{max(cs_vals('black_sea', 'Black Sea')):.0f}%",
+        "cs_black_nov": f"{cs_box('black_sea', 'Black Sea')['per_day']['2025-11-05']['degraded_pct']:.0f}%",
+        "cs_black_events": len(cs_box("black_sea", "Black Sea")["events"]),
+        "cs_black_clusters": len(cs_box("black_sea", "Black Sea")["localisation"][0]["clusters"]),
+        "cs_delhi_june": f"{cs_mean('india', 'Delhi IGI', '2025-06-12', '2025-06-22'):.1f}%",
+        "cs_delhi_nov": f"{cs_box('india', 'Delhi IGI')['per_day']['2025-11-05']['degraded_pct']:.1f}%",
+        "cs_delhi_june_max": f"{max(cs_vals('india', 'Delhi IGI')):.1f}%",
+        "cs_delhi_events": len(cs_box("india", "Delhi IGI")["events"]),
+        "cs_us_june": f"{sum(v for d, v in cs['controls']['Contiguous US'].items() if d < '2025-07') / 11:.1f}%",
         "ml_jaccard": f"{cmp['jaccard']:.2f}", "ml_seed_overlap": f"{cmp['forest_seed_overlap'][0]:.2f}",
         "ml_forest_usual": f"{100 * cmp['forest_only']['share_usually_degraded']:.0f}%",
         "ml_stat_usual": f"{100 * cmp['statistics_only']['share_usually_degraded']:.0f}%",

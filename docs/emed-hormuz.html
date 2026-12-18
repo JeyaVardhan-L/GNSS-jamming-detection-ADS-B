@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study: Eastern Mediterranean and the Strait of Hormuz · GNSSJAM field guide</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html">GNSSJAM / field guide</a>
+  <nav><a href="index.html">Contents</a><a href="start.html">Start</a><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Code</a></nav>
+</div></div>
+<main class="page">
+<div class="divider">14 · Case study: Eastern Mediterranean and the Strait of Hormuz</div>
+<header class="chapter-head measure">
+  <span class="num">CHAPTER 14</span>
+  <h2>Case study: Eastern Mediterranean and the Strait of Hormuz</h2>
+  <p class="lede">The Hormuz period in June 2025 is the one place where a dated document and our data overlap.</p>
+</header>
+<div class="prose measure">
+<p><strong>What the sources say.</strong> UKMTO advisory 023-25 (16 June 2025) reports increasing electronic interference in the Gulf and the Strait of Hormuz, with effects on AIS position reporting, and cites AIS monitoring. JMIC updates 006, 007 and 009 (17, 18 and 20 June) describe persistently high GNSS interference near Bandar Abbas and the Strait, wider in the central Gulf on 20 June. EASA's bulletin 2022-02R3 names the south and eastern Mediterranean and the Middle East in general. The JMIC notes show maps from gpsjam.org, which are built from ADS-B like this project, so they are not independent. UKMTO's AIS monitoring is a separate kind of evidence, but its data was not seen here.</p>
+<p><strong>What our data shows at Hormuz.</strong> The box (24 to 28 N, 54 to 58 E) had about <span data-n="cs_hormuz_judged">50</span> judged hexagons a day. The degraded share averaged <span data-n="cs_hormuz_early">2.5%</span> on 12 to 15 June and <span data-n="cs_hormuz_late">10.6%</span> on 18 to 22 June. The detector's largest event runs from <span data-n="big_start">16 June 2025</span> to <span data-n="big_end">21 June 2025</span>: <span data-n="big_hexes">17</span> hexagons and <span data-n="big_aircraft">6,444</span> aircraft. So the documents and the data agree on timing and place. The label test in chapter 17 rests on this one agreement.</p>
+</div>
+<figure class="fig" data-fig="casestudy" data-study="emed_mideast" data-boxes="Strait of Hormuz|Eastern Mediterranean">
+  <span class="fig-label">FIG_012</span>
+  <div class="fig-body"><p class="s-text-sm">This figure needs JavaScript.</p></div>
+  <figcaption><b>Degraded share per day</b>Switch between the two boxes, then pick a day.</figcaption>
+</figure>
+<div class="prose measure">
+<p><strong>Eastern Mediterranean.</strong> The box (31 to 36 N, 30 to 36 E) ran from <span data-n="cs_emed_min">3%</span> to <span data-n="cs_emed_max">10%</span> degraded on 13 to 22 June, with <span data-n="cs_emed_events">2</span> detected events, on 17 to 21 June. <span data-n="spoof_emed">39</span> hexagon-days were flagged as suspected spoofing, off the coast of Lebanon and northern Israel and on most days. The only source for this region is EASA's general statement, so there is no dated label to test it against.</p>
+<p><strong>Localisation.</strong> Full-resolution transition points exist only for 12 June, which is before the Hormuz advisories, so a Hormuz fit would not describe the documented period. The Eastern Mediterranean fit on that day gives one cluster off the Egyptian and Israeli coast, an estimate with no ground truth. The 5 November points were also fitted and are in <code>case_studies.json</code>.</p>
+<h3>Honest verdict</h3>
+<p>For Hormuz in June 2025 the evidence supports the existing event: dates and place agree with two maritime advisories. The caveat is that the advisories lean partly on ADS-B maps, so this is agreement, not independent proof. For the Eastern Mediterranean the evidence is general only.</p>
+</div>
+<div class="qa measure">
+  <div class="row"><span class="lab">IN:</span><span class="q">Does a regulator's document prove your event is real?</span></div>
+  <div class="row"><span class="lab">OUT:</span><div class="a"><p>It supports it. The advisories were written at the same time and place as our largest event, and one of them also cites ship-position data, which is independent of aircraft. But their maps come from aircraft data too, so I say agreement, not proof.</p></div></div>
+</div>
+<nav class="pager measure"><a href="baltic.html">&larr; 13 · Case study: Baltic and Kaliningrad</a><a href="validation.html">17 · Validation &rarr;</a></nav>
+</main>
+<footer><div class="foot-in"><span>GNSSJAM field guide</span><span><a href="https://github.com/JeyaVardhan-L/GNSS-jamming-detection-ADS-B">Repository</a> · data: adsb.lol (ODbL)</span></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/figures.js"></script>
+</body>
+</html>
