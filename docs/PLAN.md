@@ -5,7 +5,7 @@
 ## What I need to do now
 
 1. **Deploy the app.** Follow `docs/DEPLOY.md` click by click (Streamlit Community Cloud, main file `app/streamlit_app.py`, Python 3.13 under advanced settings). It needs your GitHub login, so I did not do it. When it is live, put the URL at the top of `README.md`.
-2. **Turn on GitHub Pages** for the guide: repository Settings, Pages, Source "Deploy from a branch", branch `main`, folder `/docs`. The guide is then at `https://jeyavardhan-l.github.io/GNSS-jamming-detection-ADS-B/`. Add that link to the README too.
+2. **GitHub Pages is on** (main, /docs, enabled 19 December 2026). The guide is live at https://jeyavardhan-l.github.io/GNSS-jamming-detection-ADS-B/
 3. **Run the long backfill** from your own PowerShell window, using the block under "Run the backfill" below. It takes 16 to 28 hours for 156 days and I did not run it. Until it has run, only 12 to 22 June 2025 (11 days) and 5 November 2025 (one day) are processed, and 171 of the 183 days from 1 June to 30 November 2025 are shown as unsampled.
 4. **After the backfill, rerun the analyses** in this order, each from the repository folder with the venv Python:
    `-X utf8 -m gnssjam.label_metrics` (about 6 minutes), `-m gnssjam.sensitivity`, `-m gnssjam.compare_ml`, `-X utf8 -m gnssjam.case_studies`, `-X utf8 -m gnssjam.trends`, `-m gnssjam.build_demo`, `-m gnssjam.demo_extras`, then `scripts\guide_data.py` and `scripts\guide_data.py --fill`. Read the new numbers before trusting the guide text: some sentences state results for the current 12 days and may need rewording.
