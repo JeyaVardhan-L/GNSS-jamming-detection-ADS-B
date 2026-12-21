@@ -1,0 +1,20 @@
+name: Feature or analysis idea
+description: A new check, a better method, or an improvement to the app or guide
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How would we know it works?
+      description: Which labels, control regions, simulations or days would show it helps.
+  - type: textarea
+    id: limits
+    attributes:
+      label: Known limits
+      description: What it could not show, or where it could be wrong.
