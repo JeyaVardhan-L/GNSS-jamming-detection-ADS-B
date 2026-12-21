@@ -1,0 +1,42 @@
+name: New incident label
+description: Propose a documented GNSS interference or spoofing incident for data/labels/incidents.csv
+labels: [labels, data]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Source URL
+      description: A source you have read yourself.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: Date(s), UTC
+      placeholder: "2025-06-16 to 2025-06-18"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Place
+      description: A point with radius, or a lat/lon box.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [jamming, spoofing, unknown]
+  - type: dropdown
+    id: independent
+    attributes:
+      label: Is the source independent of ADS-B maps?
+      options: ["yes", "no (it cites GPSJAM or similar)", "not sure"]
+    validations:
+      required: true
+  - type: textarea
+    id: quote
+    attributes:
+      label: What the source says
+      description: A short quote or summary.

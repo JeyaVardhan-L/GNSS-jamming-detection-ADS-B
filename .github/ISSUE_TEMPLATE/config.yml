@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Field guide
+    url: https://jeyavardhan-l.github.io/GNSS-jamming-detection-ADS-B/
+    about: Read how every part works before asking. Chapter 20 lists the known limitations.
